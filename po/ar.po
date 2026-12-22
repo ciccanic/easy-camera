@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easy-camera 0.1.0\n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: easyCamera translators\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: easy-camera\n"
+
+msgid "easyCamera"
+msgstr "easyCamera"
+
+msgid "Detecting devices…"
+msgstr "جارٍ اكتشاف الأجهزة…"
+
+msgid "Looking for cameras and microphones."
+msgstr "البحث عن الكاميرات والميكروفونات."
+
+msgid "File"
+msgstr "ملف"
+
+msgid "Quit"
+msgstr "خروج"
+
+msgid "Edit"
+msgstr "تحرير"
+
+msgid "Settings…"
+msgstr "الإعدادات…"
+
+msgid "View"
+msgstr "عرض"
+
+msgid "Gallery"
+msgstr "المعرض"
+
+msgid "Fullscreen"
+msgstr "ملء الشاشة"
+
+msgid "No camera detected"
+msgstr "لم يتم اكتشاف أي كاميرا"
+
+msgid "Connect a webcam and restart the application, or press S (or open Settings from the menu bar) to configure a source."
+msgstr "وصّل كاميرا ويب وأعد تشغيل التطبيق، أو اضغط S (أو افتح الإعدادات من شريط القوائم) لإعداد مصدر."
+
+msgid "Could not prepare the preview"
+msgstr "تعذر تحضير المعاينة"
+
+msgid "Could not create folder"
+msgstr "تعذر إنشاء المجلد"
+
+msgid "No camera is available for recording."
+msgstr "لا توجد كاميرا متاحة للتسجيل."
+
+msgid "No microphone detected. Connect a microphone, select one in Settings, or record a video without audio."
+msgstr "لم يتم اكتشاف أي ميكروفون. وصّل ميكروفونًا أو اختره من الإعدادات أو سجّل فيديو بدون صوت."
+
+msgid "Could not prepare the recording"
+msgstr "تعذر تحضير التسجيل"
+
+msgid "Could not start the recording."
+msgstr "تعذر بدء التسجيل."
+
+msgid "Recording interrupted before it started"
+msgstr "تم قطع التسجيل قبل أن يبدأ"
+
+msgid "Video file not found ({path}): {err}"
+msgstr "لم يتم العثور على ملف الفيديو ({path}): {err}"
+
+msgid "The recording is empty: no frames received"
+msgstr "التسجيل فارغ: لم يتم استلام أي إطارات"
+
+msgid "Could not save the settings"
+msgstr "تعذر حفظ الإعدادات"
+
+msgid "Photo capture failed"
+msgstr "فشل التقاط الصورة"
+
+msgid "Recording failed"
+msgstr "فشل التسجيل"
+
+msgid "Webcam error"
+msgstr "خطأ في كاميرا الويب"
+
+msgid "Recording error"
+msgstr "خطأ أثناء التسجيل"
+
+msgid "Could not open “{name}”: {err}"
+msgstr "تعذر فتح «{name}»: {err}"
+
+msgid "No photos or videos yet."
+msgstr "لا توجد صور أو فيديوهات بعد."
+
+msgid "Photo"
+msgstr "صورة"
+
+msgid "Video"
+msgstr "فيديو"
+
+msgid "Frame without caps"
+msgstr "إطار بدون caps"
+
+msgid "Invalid video caps: {err}"
+msgstr "caps فيديو غير صالحة: {err}"
+
+msgid "Unexpected video format: {format:?} (expected RGB)"
+msgstr "تنسيق فيديو غير متوقع: {format:?} (المتوقع RGB)"
+
+msgid "Negative video stride not supported"
+msgstr "خطوة الفيديو السالبة غير مدعومة"
+
+msgid "Video stride shorter than the row"
+msgstr "خطوة الفيديو أقصر من الصف"
+
+msgid "Frame without buffer"
+msgstr "إطار بدون مخزن مؤقت"
+
+msgid "Could not map the video frame"
+msgstr "تعذر تعيين إطار الفيديو"
+
+msgid "RGB plane: {err}"
+msgstr "مستوى RGB: {err}"
+
+msgid "Truncated RGB frame"
+msgstr "إطار RGB مقطوع"
+
+msgid "WebP encoding failed: {err}"
+msgstr "فشل ترميز WebP: {err}"
+
+msgid "Could not create {path}: {err}"
+msgstr "تعذر إنشاء {path}: {err}"
+
+msgid "Could not write {path}: {err}"
+msgstr "تعذر الكتابة إلى {path}: {err}"
+
+msgid "Could not save {path}: {err}"
+msgstr "تعذر حفظ {path}: {err}"
+
+msgid "No frame received from the webcam for the photo"
+msgstr "لم يتم استلام إطار من كاميرا الويب للصورة"
+
+msgid "GStreamer bus not available"
+msgstr "ناقل GStreamer غير متاح"
+
+msgid "Timeout while finalizing the video"
+msgstr "انتهت المهلة أثناء إنهاء الفيديو"
+
+msgid "GStreamer element “{factory}” not available: {err}"
+msgstr "عنصر GStreamer «{factory}» غير متاح: {err}"
+
+msgid "Could not add “{name}” to the pipeline: {err}"
+msgstr "تعذرت إضافة «{name}» إلى خط الأنابيب: {err}"
+
+msgid "GStreamer link failed: {source} → {sink}"
+msgstr "فشل ربط GStreamer: {source} → {sink}"
+
+msgid "Could not add the video source: {err}"
+msgstr "تعذرت إضافة مصدر الفيديو: {err}"
+
+msgid "The GStreamer sink did not provide a GTK widget"
+msgstr "لم يوفر وحدة GStreamer أداة GTK"
+
+msgid "appsink not available: {err}"
+msgstr "appsink غير متاح: {err}"
+
+msgid "Could not add appsink: {err}"
+msgstr "تعذرت إضافة appsink: {err}"
+
+msgid "Invalid appsink"
+msgstr "appsink غير صالح"
+
+msgid "webmmux did not provide the video pad"
+msgstr "لم يوفر webmmux لوحة الفيديو"
+
+msgid "Video queue has no src pad"
+msgstr "قائمة الفيديو ليس لها src pad"
+
+msgid "Could not link video to webmmux: {err}"
+msgstr "تعذر ربط الفيديو بـ webmmux: {err}"
+
+msgid "Could not add the audio source: {err}"
+msgstr "تعذرت إضافة مصدر الصوت: {err}"
+
+msgid "webmmux did not provide the audio pad"
+msgstr "لم يوفر webmmux لوحة الصوت"
+
+msgid "Audio queue has no src pad"
+msgstr "قائمة الصوت ليس لها src pad"
+
+msgid "Could not link audio to webmmux: {err}"
+msgstr "تعذر ربط الصوت بـ webmmux: {err}"
+
+msgid "Lossless"
+msgstr "بدون فقدان"
+
+msgid "Lossy"
+msgstr "مع فقدان"
+
+msgid "Choose folder…"
+msgstr "اختر مجلدًا…"
+
+msgid "Automatic (recommended)"
+msgstr "تلقائي (موصى به)"
+
+msgid "Preferences — easyCamera"
+msgstr "الإعدادات — easyCamera"
+
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Sources"
+msgstr "المصادر"
+
+msgid "Automatic detection"
+msgstr "الكشف التلقائي"
+
+msgid "Camera"
+msgstr "الكاميرا"
+
+msgid "Resolution"
+msgstr "الدقة"
+
+msgid "Microphone"
+msgstr "الميكروفون"
+
+msgid "Capture and saving"
+msgstr "الالتقاط والحفظ"
+
+msgid "seconds (0 = no countdown)"
+msgstr "ثوانٍ (0 = بدون عد تنازلي)"
+
+msgid "Photo countdown"
+msgstr "العد التنازلي للصورة"
+
+msgid "Photos folder"
+msgstr "مجلد الصور"
+
+msgid "Videos folder"
+msgstr "مجلد الفيديوهات"
+
+msgid "WebP photos"
+msgstr "صور WebP"
+
+msgid "Compression"
+msgstr "الضغط"
+
+msgid "Quality (1–100)"
+msgstr "الجودة (1–100)"
+
+msgid "Lossless uses WebP VP8L (bit-exact RGB). Lossy uses VP8 with the selected quality."
+msgstr "بدون فقدان يستخدم WebP VP8L (RGB مطابق تمامًا). مع فقدان يستخدم VP8 بالجودة المحددة."
+
+msgid "AV1 video (WebM)"
+msgstr "فيديو AV1 (WebM)"
+
+msgid "Level (quantizer 0–63)"
+msgstr "المستوى (المكمم 0–63)"
+
+msgid "0 = slower and better, 5 = faster"
+msgstr "0 = أبطأ وأفضل، 5 = أسرع"
+
+msgid "Encoding speed (0–5)"
+msgstr "سرعة الترميز (0–5)"
+
+msgid "Lossless sets the AV1 quantizer to 0 (mathematically lossless, much larger files). With lossy compression, lower levels mean higher quality; 30–35 is a good compromise."
+msgstr "بدون فقدان يضبط مكمم AV1 على 0 (بدون فقدان رياضي، ملفات أكبر بكثير). مع الضغط بفقدان، المستويات الأقل تعني جودة أعلى؛ 30–35 حل وسط جيد."
+
+msgid "Opus audio (WebM)"
+msgstr "صوت Opus (WebM)"
+
+msgid "Maximum quality (510 kbit/s)"
+msgstr "أقصى جودة (510 kbit/s)"
+
+msgid "Lossy (custom bitrate)"
+msgstr "مع فقدان (معدل بت مخصص)"
+
+msgid "Mode"
+msgstr "الوضع"
+
+msgid "Bitrate (32–510 kbit/s)"
+msgstr "معدل البت (32–510 kbit/s)"
+
+msgid "Complexity (0–10)"
+msgstr "التعقيد (0–10)"
+
+msgid "Opus is a lossy codec: “maximum quality” uses the 510 kbit/s stereo transparent preset (VBR, complexity 10). There is no true lossless Opus."
+msgstr "Opus هو ترميز بفقدان: «أقصى جودة» يستخدم الإعداد الشفاف 510 kbit/s ستيريو (VBR، تعقيد 10). لا يوجد Opus بدون فقدان حقيقي."
+
+msgid "Error"
+msgstr "خطأ"
+
+msgid "Open"
+msgstr "فتح"
+
+msgid "Save As…"
+msgstr "حفظ باسم…"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Delete “{name}”?"
+msgstr "حذف «{name}»؟"
+
+msgid "This action cannot be undone."
+msgstr "لا يمكن التراجع عن هذا الإجراء."
+
+msgid "Could not open the file: {err}"
+msgstr "تعذر فتح الملف: {err}"
+
+msgid "Could not save the file: {err}"
+msgstr "تعذر حفظ الملف: {err}"
+
+msgid "Could not delete the file: {err}"
+msgstr "تعذر حذف الملف: {err}"
+
+msgid "Initial setup"
+msgstr "الإعداد الأولي"
+
+msgid "Choose the default sources and folders. You can change them later from Settings."
+msgstr "اختر المصادر والمجلدات الافتراضية. يمكنك تغييرها لاحقًا من الإعدادات."
+
+msgid "Start"
+msgstr "بدء"
+
+msgid "Show framerate"
+msgstr "إظهار معدل الإطارات"
+
+msgid "General"
+msgstr "عام"
+
+msgid "Codec"
+msgstr "الترميز"
+
+msgid "Device"
+msgstr "الجهاز"
+
+msgid "Audio"
+msgstr "الصوت"

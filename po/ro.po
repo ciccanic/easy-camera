@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easy-camera 0.1.0\n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: easyCamera translators\n"
+"Language-Team: Romanian\n"
+"Language: ro\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: easy-camera\n"
+
+msgid "easyCamera"
+msgstr "easyCamera"
+
+msgid "Detecting devices…"
+msgstr "Se detectează dispozitivele…"
+
+msgid "Looking for cameras and microphones."
+msgstr "Se caută camere și microfoane."
+
+msgid "File"
+msgstr "Fișier"
+
+msgid "Quit"
+msgstr "Ieși"
+
+msgid "Edit"
+msgstr "Editare"
+
+msgid "Settings…"
+msgstr "Setări…"
+
+msgid "View"
+msgstr "Vizualizare"
+
+msgid "Gallery"
+msgstr "Galerie"
+
+msgid "Fullscreen"
+msgstr "Ecran complet"
+
+msgid "No camera detected"
+msgstr "Nicio cameră detectată"
+
+msgid "Connect a webcam and restart the application, or press S (or open Settings from the menu bar) to configure a source."
+msgstr "Conectați o webcam și reporniți aplicația sau apăsați S (sau deschideți Setări din bara de meniuri) pentru a configura o sursă."
+
+msgid "Could not prepare the preview"
+msgstr "Previzualizarea nu a putut fi pregătită"
+
+msgid "Could not create folder"
+msgstr "Folderul nu a putut fi creat"
+
+msgid "No camera is available for recording."
+msgstr "Nicio cameră disponibilă pentru înregistrare."
+
+msgid "No microphone detected. Connect a microphone, select one in Settings, or record a video without audio."
+msgstr "Niciun microfon detectat. Conectați un microfon, selectați-l din Setări sau înregistrați un video fără audio."
+
+msgid "Could not prepare the recording"
+msgstr "Înregistrarea nu a putut fi pregătită"
+
+msgid "Could not start the recording."
+msgstr "Înregistrarea nu a putut fi pornită."
+
+msgid "Recording interrupted before it started"
+msgstr "Înregistrare întreruptă înainte de a începe"
+
+msgid "Video file not found ({path}): {err}"
+msgstr "Fișierul video nu a fost găsit ({path}): {err}"
+
+msgid "The recording is empty: no frames received"
+msgstr "Înregistrarea este goală: nu s-au primit cadre"
+
+msgid "Could not save the settings"
+msgstr "Setările nu au putut fi salvate"
+
+msgid "Photo capture failed"
+msgstr "Capturarea fotografiei a eșuat"
+
+msgid "Recording failed"
+msgstr "Înregistrarea a eșuat"
+
+msgid "Webcam error"
+msgstr "Eroare webcam"
+
+msgid "Recording error"
+msgstr "Eroare în timpul înregistrării"
+
+msgid "Could not open “{name}”: {err}"
+msgstr "Nu s-a putut deschide „{name}”: {err}"
+
+msgid "No photos or videos yet."
+msgstr "Încă nu există fotografii sau videoclipuri."
+
+msgid "Photo"
+msgstr "Fotografie"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Frame without caps"
+msgstr "Cadru fără caps"
+
+msgid "Invalid video caps: {err}"
+msgstr "Caps video nevalide: {err}"
+
+msgid "Unexpected video format: {format:?} (expected RGB)"
+msgstr "Format video neașteptat: {format:?} (se aștepta RGB)"
+
+msgid "Negative video stride not supported"
+msgstr "Stride video negativ nesuportat"
+
+msgid "Video stride shorter than the row"
+msgstr "Stride video mai scurt decât rândul"
+
+msgid "Frame without buffer"
+msgstr "Cadru fără buffer"
+
+msgid "Could not map the video frame"
+msgstr "Nu s-a putut mapa cadrul video"
+
+msgid "RGB plane: {err}"
+msgstr "Plan RGB: {err}"
+
+msgid "Truncated RGB frame"
+msgstr "Cadru RGB trunchiat"
+
+msgid "WebP encoding failed: {err}"
+msgstr "Codificarea WebP a eșuat: {err}"
+
+msgid "Could not create {path}: {err}"
+msgstr "Nu s-a putut crea {path}: {err}"
+
+msgid "Could not write {path}: {err}"
+msgstr "Nu s-a putut scrie {path}: {err}"
+
+msgid "Could not save {path}: {err}"
+msgstr "Nu s-a putut salva {path}: {err}"
+
+msgid "No frame received from the webcam for the photo"
+msgstr "Nu s-a primit niciun cadru de la webcam pentru fotografie"
+
+msgid "GStreamer bus not available"
+msgstr "Magistrala GStreamer nu este disponibilă"
+
+msgid "Timeout while finalizing the video"
+msgstr "Depășire de timp la finalizarea videoclipului"
+
+msgid "GStreamer element “{factory}” not available: {err}"
+msgstr "Elementul GStreamer „{factory}” nu este disponibil: {err}"
+
+msgid "Could not add “{name}” to the pipeline: {err}"
+msgstr "Nu s-a putut adăuga „{name}” în pipeline: {err}"
+
+msgid "GStreamer link failed: {source} → {sink}"
+msgstr "Conectarea GStreamer a eșuat: {source} → {sink}"
+
+msgid "Could not add the video source: {err}"
+msgstr "Nu s-a putut adăuga sursa video: {err}"
+
+msgid "The GStreamer sink did not provide a GTK widget"
+msgstr "Sinkul GStreamer nu a furnizat un widget GTK"
+
+msgid "appsink not available: {err}"
+msgstr "appsink nu este disponibil: {err}"
+
+msgid "Could not add appsink: {err}"
+msgstr "Nu s-a putut adăuga appsink: {err}"
+
+msgid "Invalid appsink"
+msgstr "appsink nevalid"
+
+msgid "webmmux did not provide the video pad"
+msgstr "webmmux nu a furnizat padul video"
+
+msgid "Video queue has no src pad"
+msgstr "Coada video nu are pad src"
+
+msgid "Could not link video to webmmux: {err}"
+msgstr "Nu s-a putut conecta video la webmmux: {err}"
+
+msgid "Could not add the audio source: {err}"
+msgstr "Nu s-a putut adăuga sursa audio: {err}"
+
+msgid "webmmux did not provide the audio pad"
+msgstr "webmmux nu a furnizat padul audio"
+
+msgid "Audio queue has no src pad"
+msgstr "Coada audio nu are pad src"
+
+msgid "Could not link audio to webmmux: {err}"
+msgstr "Nu s-a putut conecta audio la webmmux: {err}"
+
+msgid "Lossless"
+msgstr "Fără pierderi"
+
+msgid "Lossy"
+msgstr "Cu pierderi"
+
+msgid "Choose folder…"
+msgstr "Alege folderul…"
+
+msgid "Automatic (recommended)"
+msgstr "Automată (recomandată)"
+
+msgid "Preferences — easyCamera"
+msgstr "Setări — easyCamera"
+
+msgid "Cancel"
+msgstr "Anulează"
+
+msgid "Save"
+msgstr "Salvează"
+
+msgid "Sources"
+msgstr "Surse"
+
+msgid "Automatic detection"
+msgstr "Detectare automată"
+
+msgid "Camera"
+msgstr "Cameră"
+
+msgid "Resolution"
+msgstr "Rezoluție"
+
+msgid "Microphone"
+msgstr "Microfon"
+
+msgid "Capture and saving"
+msgstr "Captură și salvare"
+
+msgid "seconds (0 = no countdown)"
+msgstr "secunde (0 = fără numărătoare inversă)"
+
+msgid "Photo countdown"
+msgstr "Numărătoare inversă foto"
+
+msgid "Photos folder"
+msgstr "Folder fotografii"
+
+msgid "Videos folder"
+msgstr "Folder videoclipuri"
+
+msgid "WebP photos"
+msgstr "Fotografii WebP"
+
+msgid "Compression"
+msgstr "Compresie"
+
+msgid "Quality (1–100)"
+msgstr "Calitate (1–100)"
+
+msgid "Lossless uses WebP VP8L (bit-exact RGB). Lossy uses VP8 with the selected quality."
+msgstr "Fără pierderi folosește WebP VP8L (RGB exact). Cu pierderi folosește VP8 cu calitatea selectată."
+
+msgid "AV1 video (WebM)"
+msgstr "Video AV1 (WebM)"
+
+msgid "Level (quantizer 0–63)"
+msgstr "Nivel (cuantizator 0–63)"
+
+msgid "0 = slower and better, 5 = faster"
+msgstr "0 = mai lent și mai bun, 5 = mai rapid"
+
+msgid "Encoding speed (0–5)"
+msgstr "Viteză de codare (0–5)"
+
+msgid "Lossless sets the AV1 quantizer to 0 (mathematically lossless, much larger files). With lossy compression, lower levels mean higher quality; 30–35 is a good compromise."
+msgstr "Fără pierderi setează cuantizatorul AV1 la 0 (fără pierderi matematice, fișiere mult mai mari). Cu pierderi, nivelurile mai mici înseamnă calitate mai bună; 30–35 este un compromis bun."
+
+msgid "Opus audio (WebM)"
+msgstr "Audio Opus (WebM)"
+
+msgid "Maximum quality (510 kbit/s)"
+msgstr "Calitate maximă (510 kbit/s)"
+
+msgid "Lossy (custom bitrate)"
+msgstr "Cu pierderi (debit personalizat)"
+
+msgid "Mode"
+msgstr "Mod"
+
+msgid "Bitrate (32–510 kbit/s)"
+msgstr "Debit (32–510 kbit/s)"
+
+msgid "Complexity (0–10)"
+msgstr "Complexitate (0–10)"
+
+msgid "Opus is a lossy codec: “maximum quality” uses the 510 kbit/s stereo transparent preset (VBR, complexity 10). There is no true lossless Opus."
+msgstr "Opus este un codec cu pierderi: „calitate maximă” folosește presetarea transparentă de 510 kbit/s stereo (VBR, complexitate 10). Nu există Opus cu adevărat fără pierderi."
+
+msgid "Error"
+msgstr "Eroare"
+
+msgid "Open"
+msgstr "Deschide"
+
+msgid "Save As…"
+msgstr "Salvează ca…"
+
+msgid "Delete"
+msgstr "Șterge"
+
+msgid "Delete “{name}”?"
+msgstr "Ștergi „{name}”?"
+
+msgid "This action cannot be undone."
+msgstr "Această acțiune nu poate fi anulată."
+
+msgid "Could not open the file: {err}"
+msgstr "Fișierul nu a putut fi deschis: {err}"
+
+msgid "Could not save the file: {err}"
+msgstr "Fișierul nu a putut fi salvat: {err}"
+
+msgid "Could not delete the file: {err}"
+msgstr "Fișierul nu a putut fi șters: {err}"
+
+msgid "Initial setup"
+msgstr "Configurare inițială"
+
+msgid "Choose the default sources and folders. You can change them later from Settings."
+msgstr "Alege sursele și folderele implicite. Le poți modifica mai târziu din Setări."
+
+msgid "Start"
+msgstr "Începe"
+
+msgid "Show framerate"
+msgstr "Afișează rata cadrelor"
+
+msgid "General"
+msgstr "General"
+
+msgid "Codec"
+msgstr "Codec"
+
+msgid "Device"
+msgstr "Dispozitiv"
+
+msgid "Audio"
+msgstr "Audio"

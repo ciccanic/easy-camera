@@ -1,0 +1,15 @@
+mod app;
+mod devices;
+mod events;
+mod gallery;
+mod i18n;
+mod media;
+mod overlay;
+mod pipeline;
+mod settings;
+mod settings_dialog;
+mod setup;
+
+fn main() {
+    app::run();
+}

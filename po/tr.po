@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easy-camera 0.1.0\n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: easyCamera translators\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: easy-camera\n"
+
+msgid "easyCamera"
+msgstr "easyCamera"
+
+msgid "Detecting devices…"
+msgstr "Cihazlar algılanıyor…"
+
+msgid "Looking for cameras and microphones."
+msgstr "Kameralar ve mikrofonlar aranıyor."
+
+msgid "File"
+msgstr "Dosya"
+
+msgid "Quit"
+msgstr "Çıkış"
+
+msgid "Edit"
+msgstr "Düzenle"
+
+msgid "Settings…"
+msgstr "Ayarlar…"
+
+msgid "View"
+msgstr "Görünüm"
+
+msgid "Gallery"
+msgstr "Galeri"
+
+msgid "Fullscreen"
+msgstr "Tam ekran"
+
+msgid "No camera detected"
+msgstr "Kamera algılanmadı"
+
+msgid "Connect a webcam and restart the application, or press S (or open Settings from the menu bar) to configure a source."
+msgstr "Bir web kamerası bağlayıp uygulamayı yeniden başlatın veya bir kaynak yapılandırmak için S tuşuna basın (ya da menü çubuğundan Ayarlar'ı açın)."
+
+msgid "Could not prepare the preview"
+msgstr "Önizleme hazırlanamadı"
+
+msgid "Could not create folder"
+msgstr "Klasör oluşturulamadı"
+
+msgid "No camera is available for recording."
+msgstr "Kayıt için kullanılabilir kamera yok."
+
+msgid "No microphone detected. Connect a microphone, select one in Settings, or record a video without audio."
+msgstr "Mikrofon algılanmadı. Bir mikrofon bağlayın, Ayarlar'dan birini seçin veya ses olmadan video kaydedin."
+
+msgid "Could not prepare the recording"
+msgstr "Kayıt hazırlanamadı"
+
+msgid "Could not start the recording."
+msgstr "Kayıt başlatılamadı."
+
+msgid "Recording interrupted before it started"
+msgstr "Kayıt başlamadan önce kesildi"
+
+msgid "Video file not found ({path}): {err}"
+msgstr "Video dosyası bulunamadı ({path}): {err}"
+
+msgid "The recording is empty: no frames received"
+msgstr "Kayıt boş: hiç kare alınmadı"
+
+msgid "Could not save the settings"
+msgstr "Ayarlar kaydedilemedi"
+
+msgid "Photo capture failed"
+msgstr "Fotoğraf çekimi başarısız"
+
+msgid "Recording failed"
+msgstr "Kayıt başarısız"
+
+msgid "Webcam error"
+msgstr "Web kamerası hatası"
+
+msgid "Recording error"
+msgstr "Kayıt sırasında hata"
+
+msgid "Could not open “{name}”: {err}"
+msgstr "“{name}” açılamadı: {err}"
+
+msgid "No photos or videos yet."
+msgstr "Henüz fotoğraf veya video yok."
+
+msgid "Photo"
+msgstr "Fotoğraf"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Frame without caps"
+msgstr "Caps içermeyen kare"
+
+msgid "Invalid video caps: {err}"
+msgstr "Geçersiz video caps: {err}"
+
+msgid "Unexpected video format: {format:?} (expected RGB)"
+msgstr "Beklenmeyen video biçimi: {format:?} (RGB bekleniyordu)"
+
+msgid "Negative video stride not supported"
+msgstr "Negatif video adımı desteklenmiyor"
+
+msgid "Video stride shorter than the row"
+msgstr "Video adımı satırdan kısa"
+
+msgid "Frame without buffer"
+msgstr "Arabelleksiz kare"
+
+msgid "Could not map the video frame"
+msgstr "Video karesi eşlenemedi"
+
+msgid "RGB plane: {err}"
+msgstr "RGB düzlemi: {err}"
+
+msgid "Truncated RGB frame"
+msgstr "Kesilmiş RGB karesi"
+
+msgid "WebP encoding failed: {err}"
+msgstr "WebP kodlaması başarısız: {err}"
+
+msgid "Could not create {path}: {err}"
+msgstr "{path} oluşturulamadı: {err}"
+
+msgid "Could not write {path}: {err}"
+msgstr "{path} yazılamadı: {err}"
+
+msgid "Could not save {path}: {err}"
+msgstr "{path} kaydedilemedi: {err}"
+
+msgid "No frame received from the webcam for the photo"
+msgstr "Fotoğraf için web kamerasından kare alınamadı"
+
+msgid "GStreamer bus not available"
+msgstr "GStreamer veriyolu kullanılamıyor"
+
+msgid "Timeout while finalizing the video"
+msgstr "Videoyu sonlandırırken zaman aşımı"
+
+msgid "GStreamer element “{factory}” not available: {err}"
+msgstr "GStreamer öğesi “{factory}” kullanılamıyor: {err}"
+
+msgid "Could not add “{name}” to the pipeline: {err}"
+msgstr "“{name}” işlem hattına eklenemedi: {err}"
+
+msgid "GStreamer link failed: {source} → {sink}"
+msgstr "GStreamer bağlantısı başarısız: {source} → {sink}"
+
+msgid "Could not add the video source: {err}"
+msgstr "Video kaynağı eklenemedi: {err}"
+
+msgid "The GStreamer sink did not provide a GTK widget"
+msgstr "GStreamer sink'i bir GTK bileşeni sağlamadı"
+
+msgid "appsink not available: {err}"
+msgstr "appsink kullanılamıyor: {err}"
+
+msgid "Could not add appsink: {err}"
+msgstr "appsink eklenemedi: {err}"
+
+msgid "Invalid appsink"
+msgstr "Geçersiz appsink"
+
+msgid "webmmux did not provide the video pad"
+msgstr "webmmux video pad'i sağlamadı"
+
+msgid "Video queue has no src pad"
+msgstr "Video kuyruğunun src pad'i yok"
+
+msgid "Could not link video to webmmux: {err}"
+msgstr "Video webmmux'a bağlanamadı: {err}"
+
+msgid "Could not add the audio source: {err}"
+msgstr "Ses kaynağı eklenemedi: {err}"
+
+msgid "webmmux did not provide the audio pad"
+msgstr "webmmux ses pad'i sağlamadı"
+
+msgid "Audio queue has no src pad"
+msgstr "Ses kuyruğunun src pad'i yok"
+
+msgid "Could not link audio to webmmux: {err}"
+msgstr "Ses webmmux'a bağlanamadı: {err}"
+
+msgid "Lossless"
+msgstr "Kayıpsız"
+
+msgid "Lossy"
+msgstr "Kayıplı"
+
+msgid "Choose folder…"
+msgstr "Klasör seç…"
+
+msgid "Automatic (recommended)"
+msgstr "Otomatik (önerilen)"
+
+msgid "Preferences — easyCamera"
+msgstr "Ayarlar — easyCamera"
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Save"
+msgstr "Kaydet"
+
+msgid "Sources"
+msgstr "Kaynaklar"
+
+msgid "Automatic detection"
+msgstr "Otomatik algılama"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Resolution"
+msgstr "Çözünürlük"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Capture and saving"
+msgstr "Yakalama ve kaydetme"
+
+msgid "seconds (0 = no countdown)"
+msgstr "saniye (0 = geri sayım yok)"
+
+msgid "Photo countdown"
+msgstr "Fotoğraf geri sayımı"
+
+msgid "Photos folder"
+msgstr "Fotoğraf klasörü"
+
+msgid "Videos folder"
+msgstr "Video klasörü"
+
+msgid "WebP photos"
+msgstr "WebP fotoğraflar"
+
+msgid "Compression"
+msgstr "Sıkıştırma"
+
+msgid "Quality (1–100)"
+msgstr "Kalite (1–100)"
+
+msgid "Lossless uses WebP VP8L (bit-exact RGB). Lossy uses VP8 with the selected quality."
+msgstr "Kayıpsız WebP VP8L kullanır (bit düzeyinde tam RGB). Kayıplı seçili kaliteyle VP8 kullanır."
+
+msgid "AV1 video (WebM)"
+msgstr "AV1 video (WebM)"
+
+msgid "Level (quantizer 0–63)"
+msgstr "Düzey (niceleyici 0–63)"
+
+msgid "0 = slower and better, 5 = faster"
+msgstr "0 = daha yavaş ve daha iyi, 5 = daha hızlı"
+
+msgid "Encoding speed (0–5)"
+msgstr "Kodlama hızı (0–5)"
+
+msgid "Lossless sets the AV1 quantizer to 0 (mathematically lossless, much larger files). With lossy compression, lower levels mean higher quality; 30–35 is a good compromise."
+msgstr "Kayıpsız, AV1 niceleyicisini 0'a ayarlar (matematiksel olarak kayıpsız, çok daha büyük dosyalar). Kayıplı sıkıştırmada düşük düzeyler daha yüksek kalite demektir; 30–35 iyi bir uzlaşmadır."
+
+msgid "Opus audio (WebM)"
+msgstr "Opus ses (WebM)"
+
+msgid "Maximum quality (510 kbit/s)"
+msgstr "En yüksek kalite (510 kbit/s)"
+
+msgid "Lossy (custom bitrate)"
+msgstr "Kayıplı (özel bit hızı)"
+
+msgid "Mode"
+msgstr "Mod"
+
+msgid "Bitrate (32–510 kbit/s)"
+msgstr "Bit hızı (32–510 kbit/s)"
+
+msgid "Complexity (0–10)"
+msgstr "Karmaşıklık (0–10)"
+
+msgid "Opus is a lossy codec: “maximum quality” uses the 510 kbit/s stereo transparent preset (VBR, complexity 10). There is no true lossless Opus."
+msgstr "Opus kayıplı bir kodektir: “en yüksek kalite” 510 kbit/s stereo şeffaf ön ayarını kullanır (VBR, karmaşıklık 10). Gerçekten kayıpsız bir Opus yoktur."
+
+msgid "Error"
+msgstr "Hata"
+
+msgid "Open"
+msgstr "Aç"
+
+msgid "Save As…"
+msgstr "Farklı kaydet…"
+
+msgid "Delete"
+msgstr "Sil"
+
+msgid "Delete “{name}”?"
+msgstr "“{name}” silinsin mi?"
+
+msgid "This action cannot be undone."
+msgstr "Bu işlem geri alınamaz."
+
+msgid "Could not open the file: {err}"
+msgstr "Dosya açılamadı: {err}"
+
+msgid "Could not save the file: {err}"
+msgstr "Dosya kaydedilemedi: {err}"
+
+msgid "Could not delete the file: {err}"
+msgstr "Dosya silinemedi: {err}"
+
+msgid "Initial setup"
+msgstr "İlk kurulum"
+
+msgid "Choose the default sources and folders. You can change them later from Settings."
+msgstr "Varsayılan kaynakları ve klasörleri seçin. Bunları daha sonra Ayarlar'dan değiştirebilirsiniz."
+
+msgid "Start"
+msgstr "Başla"
+
+msgid "Show framerate"
+msgstr "Kare hızını göster"
+
+msgid "General"
+msgstr "Genel"
+
+msgid "Codec"
+msgstr "Codec"
+
+msgid "Device"
+msgstr "Aygıt"
+
+msgid "Audio"
+msgstr "Ses"

@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easy-camera 0.1.0\n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: easyCamera translators\n"
+"Language-Team: Hungarian\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: easy-camera\n"
+
+msgid "easyCamera"
+msgstr "easyCamera"
+
+msgid "Detecting devices…"
+msgstr "Eszközök felderítése…"
+
+msgid "Looking for cameras and microphones."
+msgstr "Kamerák és mikrofonok keresése."
+
+msgid "File"
+msgstr "Fájl"
+
+msgid "Quit"
+msgstr "Kilépés"
+
+msgid "Edit"
+msgstr "Szerkesztés"
+
+msgid "Settings…"
+msgstr "Beállítások…"
+
+msgid "View"
+msgstr "Nézet"
+
+msgid "Gallery"
+msgstr "Galéria"
+
+msgid "Fullscreen"
+msgstr "Teljes képernyő"
+
+msgid "No camera detected"
+msgstr "Nem található kamera"
+
+msgid "Connect a webcam and restart the application, or press S (or open Settings from the menu bar) to configure a source."
+msgstr "Csatlakoztasson webkamerát és indítsa újra az alkalmazást, vagy nyomja meg az S gombot (illetve nyissa meg a Beállításokat a menüsorból) egy forrás beállításához."
+
+msgid "Could not prepare the preview"
+msgstr "Az előnézet nem készíthető el"
+
+msgid "Could not create folder"
+msgstr "A mappa nem hozható létre"
+
+msgid "No camera is available for recording."
+msgstr "Nincs elérhető kamera a felvételhez."
+
+msgid "No microphone detected. Connect a microphone, select one in Settings, or record a video without audio."
+msgstr "Nem található mikrofon. Csatlakoztasson mikrofont, válasszon egyet a Beállításokban, vagy készítsen hang nélküli videót."
+
+msgid "Could not prepare the recording"
+msgstr "A felvétel nem készíthető el"
+
+msgid "Could not start the recording."
+msgstr "A felvétel nem indítható el."
+
+msgid "Recording interrupted before it started"
+msgstr "A felvétel megszakadt az indulás előtt"
+
+msgid "Video file not found ({path}): {err}"
+msgstr "A videófájl nem található ({path}): {err}"
+
+msgid "The recording is empty: no frames received"
+msgstr "A felvétel üres: nem érkezett képkocka"
+
+msgid "Could not save the settings"
+msgstr "A beállítások nem menthetők"
+
+msgid "Photo capture failed"
+msgstr "A fotó rögzítése sikertelen"
+
+msgid "Recording failed"
+msgstr "A felvétel sikertelen"
+
+msgid "Webcam error"
+msgstr "Webkamera hiba"
+
+msgid "Recording error"
+msgstr "Hiba a felvétel közben"
+
+msgid "Could not open “{name}”: {err}"
+msgstr "A(z) „{name}” nem nyitható meg: {err}"
+
+msgid "No photos or videos yet."
+msgstr "Még nincsenek fotók vagy videók."
+
+msgid "Photo"
+msgstr "Fotó"
+
+msgid "Video"
+msgstr "Videó"
+
+msgid "Frame without caps"
+msgstr "Képkocka caps nélkül"
+
+msgid "Invalid video caps: {err}"
+msgstr "Érvénytelen videó caps: {err}"
+
+msgid "Unexpected video format: {format:?} (expected RGB)"
+msgstr "Váratlan videóformátum: {format:?} (RGB várható)"
+
+msgid "Negative video stride not supported"
+msgstr "A negatív videó-stride nem támogatott"
+
+msgid "Video stride shorter than the row"
+msgstr "A videó-stride rövidebb a sornál"
+
+msgid "Frame without buffer"
+msgstr "Képkocka puffer nélkül"
+
+msgid "Could not map the video frame"
+msgstr "A videóképkocka nem mappelhető"
+
+msgid "RGB plane: {err}"
+msgstr "RGB sík: {err}"
+
+msgid "Truncated RGB frame"
+msgstr "Csonkított RGB képkocka"
+
+msgid "WebP encoding failed: {err}"
+msgstr "A WebP kódolás sikertelen: {err}"
+
+msgid "Could not create {path}: {err}"
+msgstr "A(z) {path} nem hozható létre: {err}"
+
+msgid "Could not write {path}: {err}"
+msgstr "A(z) {path} nem írható: {err}"
+
+msgid "Could not save {path}: {err}"
+msgstr "A(z) {path} nem menthető: {err}"
+
+msgid "No frame received from the webcam for the photo"
+msgstr "A webkamera nem küldött képkockát a fotóhoz"
+
+msgid "GStreamer bus not available"
+msgstr "A GStreamer busz nem érhető el"
+
+msgid "Timeout while finalizing the video"
+msgstr "Időtúllépés a videó véglegesítésekor"
+
+msgid "GStreamer element “{factory}” not available: {err}"
+msgstr "A(z) „{factory}” GStreamer elem nem érhető el: {err}"
+
+msgid "Could not add “{name}” to the pipeline: {err}"
+msgstr "A(z) „{name}” nem adható hozzá a pipeline-hoz: {err}"
+
+msgid "GStreamer link failed: {source} → {sink}"
+msgstr "A GStreamer összekapcsolás sikertelen: {source} → {sink}"
+
+msgid "Could not add the video source: {err}"
+msgstr "A videóforrás nem adható hozzá: {err}"
+
+msgid "The GStreamer sink did not provide a GTK widget"
+msgstr "A GStreamer sink nem biztosított GTK widgetet"
+
+msgid "appsink not available: {err}"
+msgstr "Az appsink nem érhető el: {err}"
+
+msgid "Could not add appsink: {err}"
+msgstr "Az appsink nem adható hozzá: {err}"
+
+msgid "Invalid appsink"
+msgstr "Érvénytelen appsink"
+
+msgid "webmmux did not provide the video pad"
+msgstr "A webmmux nem biztosított videó padet"
+
+msgid "Video queue has no src pad"
+msgstr "A videósor nem rendelkezik src paddel"
+
+msgid "Could not link video to webmmux: {err}"
+msgstr "A videó nem kapcsolható a webmmux-hoz: {err}"
+
+msgid "Could not add the audio source: {err}"
+msgstr "A hangforrás nem adható hozzá: {err}"
+
+msgid "webmmux did not provide the audio pad"
+msgstr "A webmmux nem biztosított audió padet"
+
+msgid "Audio queue has no src pad"
+msgstr "A hangsort nem rendelkezik src paddel"
+
+msgid "Could not link audio to webmmux: {err}"
+msgstr "A hang nem kapcsolható a webmmux-hoz: {err}"
+
+msgid "Lossless"
+msgstr "Veszteségmentes"
+
+msgid "Lossy"
+msgstr "Veszteséges"
+
+msgid "Choose folder…"
+msgstr "Mappa kiválasztása…"
+
+msgid "Automatic (recommended)"
+msgstr "Automatikus (ajánlott)"
+
+msgid "Preferences — easyCamera"
+msgstr "Beállítások — easyCamera"
+
+msgid "Cancel"
+msgstr "Mégse"
+
+msgid "Save"
+msgstr "Mentés"
+
+msgid "Sources"
+msgstr "Források"
+
+msgid "Automatic detection"
+msgstr "Automatikus felismerés"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Resolution"
+msgstr "Felbontás"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Capture and saving"
+msgstr "Rögzítés és mentés"
+
+msgid "seconds (0 = no countdown)"
+msgstr "másodperc (0 = nincs visszaszámlálás)"
+
+msgid "Photo countdown"
+msgstr "Fotó visszaszámlálás"
+
+msgid "Photos folder"
+msgstr "Fotók mappája"
+
+msgid "Videos folder"
+msgstr "Videók mappája"
+
+msgid "WebP photos"
+msgstr "WebP fotók"
+
+msgid "Compression"
+msgstr "Tömörítés"
+
+msgid "Quality (1–100)"
+msgstr "Minőség (1–100)"
+
+msgid "Lossless uses WebP VP8L (bit-exact RGB). Lossy uses VP8 with the selected quality."
+msgstr "A veszteségmentes WebP VP8L-t használ (bitpontos RGB). A veszteséges VP8-at használ a kiválasztott minőséggel."
+
+msgid "AV1 video (WebM)"
+msgstr "AV1 videó (WebM)"
+
+msgid "Level (quantizer 0–63)"
+msgstr "Szint (kvantizáló 0–63)"
+
+msgid "0 = slower and better, 5 = faster"
+msgstr "0 = lassabb és jobb, 5 = gyorsabb"
+
+msgid "Encoding speed (0–5)"
+msgstr "Kódolási sebesség (0–5)"
+
+msgid "Lossless sets the AV1 quantizer to 0 (mathematically lossless, much larger files). With lossy compression, lower levels mean higher quality; 30–35 is a good compromise."
+msgstr "A veszteségmentes az AV1 kvantizálót 0-ra állítja (matematikailag veszteségmentes, sokkal nagyobb fájlok). Veszteséges tömörítésnél az alacsonyabb szintek jobb minőséget jelentenek; a 30–35 jó kompromisszum."
+
+msgid "Opus audio (WebM)"
+msgstr "Opus hang (WebM)"
+
+msgid "Maximum quality (510 kbit/s)"
+msgstr "Maximális minőség (510 kbit/s)"
+
+msgid "Lossy (custom bitrate)"
+msgstr "Veszteséges (egyéni bitráta)"
+
+msgid "Mode"
+msgstr "Mód"
+
+msgid "Bitrate (32–510 kbit/s)"
+msgstr "Bitráta (32–510 kbit/s)"
+
+msgid "Complexity (0–10)"
+msgstr "Bonyolultság (0–10)"
+
+msgid "Opus is a lossy codec: “maximum quality” uses the 510 kbit/s stereo transparent preset (VBR, complexity 10). There is no true lossless Opus."
+msgstr "Az Opus veszteséges kodek: a „maximális minőség” a 510 kbit/s sztereó átlátszó beállítást használja (VBR, 10-es bonyolultság). Valóban veszteségmentes Opus nem létezik."
+
+msgid "Error"
+msgstr "Hiba"
+
+msgid "Open"
+msgstr "Megnyitás"
+
+msgid "Save As…"
+msgstr "Mentés másként…"
+
+msgid "Delete"
+msgstr "Törlés"
+
+msgid "Delete “{name}”?"
+msgstr "Törli a következőt: „{name}”?"
+
+msgid "This action cannot be undone."
+msgstr "Ez a művelet nem vonható vissza."
+
+msgid "Could not open the file: {err}"
+msgstr "A fájl nem nyitható meg: {err}"
+
+msgid "Could not save the file: {err}"
+msgstr "A fájl nem menthető: {err}"
+
+msgid "Could not delete the file: {err}"
+msgstr "A fájl nem törölhető: {err}"
+
+msgid "Initial setup"
+msgstr "Kezdeti beállítás"
+
+msgid "Choose the default sources and folders. You can change them later from Settings."
+msgstr "Válassza ki az alapértelmezett forrásokat és mappákat. Később a Beállításokban módosíthatja őket."
+
+msgid "Start"
+msgstr "Kezdés"
+
+msgid "Show framerate"
+msgstr "Képkockasebesség megjelenítése"
+
+msgid "General"
+msgstr "Általános"
+
+msgid "Codec"
+msgstr "Kodek"
+
+msgid "Device"
+msgstr "Eszköz"
+
+msgid "Audio"
+msgstr "Hang"

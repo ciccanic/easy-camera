@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easy-camera 0.1.0\n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: easyCamera translators\n"
+"Language-Team: Lithuanian\n"
+"Language: lt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: easy-camera\n"
+
+msgid "easyCamera"
+msgstr "easyCamera"
+
+msgid "Detecting devices…"
+msgstr "Nustatomi aptinkami įrenginiai…"
+
+msgid "Looking for cameras and microphones."
+msgstr "Ieškoma kamerų ir mikrofonų."
+
+msgid "File"
+msgstr "Failas"
+
+msgid "Quit"
+msgstr "Išeiti"
+
+msgid "Edit"
+msgstr "Redaguoti"
+
+msgid "Settings…"
+msgstr "Nustatymai…"
+
+msgid "View"
+msgstr "Vaizdas"
+
+msgid "Gallery"
+msgstr "Galerija"
+
+msgid "Fullscreen"
+msgstr "Visas ekranas"
+
+msgid "No camera detected"
+msgstr "Kamera nerasta"
+
+msgid "Connect a webcam and restart the application, or press S (or open Settings from the menu bar) to configure a source."
+msgstr "Prijunkite interneto kamerą ir paleiskite programą iš naujo arba paspauskite S (arba atidarykite Nustatymus meniu juostoje), kad sukonfigūruotumėte šaltinį."
+
+msgid "Could not prepare the preview"
+msgstr "Nepavyko paruošti peržiūros"
+
+msgid "Could not create folder"
+msgstr "Nepavyko sukurti aplanko"
+
+msgid "No camera is available for recording."
+msgstr "Nėra kameros, kurią būtų galima naudoti įrašymui."
+
+msgid "No microphone detected. Connect a microphone, select one in Settings, or record a video without audio."
+msgstr "Nerastas mikrofonas. Prijunkite mikrofoną, pasirinkite jį Nustatymuose arba įrašykite vaizdo įrašą be garso."
+
+msgid "Could not prepare the recording"
+msgstr "Nepavyko paruošti įrašymo"
+
+msgid "Could not start the recording."
+msgstr "Nepavyko pradėti įrašymo."
+
+msgid "Recording interrupted before it started"
+msgstr "Įrašymas nutrauktas prieš pradedant"
+
+msgid "Video file not found ({path}): {err}"
+msgstr "Vaizdo įrašo failas nerastas ({path}): {err}"
+
+msgid "The recording is empty: no frames received"
+msgstr "Įrašas tuščias: negauta nė vieno kadro"
+
+msgid "Could not save the settings"
+msgstr "Nepavyko išsaugoti nustatymų"
+
+msgid "Photo capture failed"
+msgstr "Nepavyko nufotografuoti"
+
+msgid "Recording failed"
+msgstr "Įrašymas nepavyko"
+
+msgid "Webcam error"
+msgstr "Interneto kameros klaida"
+
+msgid "Recording error"
+msgstr "Klaida įrašant"
+
+msgid "Could not open “{name}”: {err}"
+msgstr "Nepavyko atidaryti „{name}“: {err}"
+
+msgid "No photos or videos yet."
+msgstr "Nuotraukų ar vaizdo įrašų dar nėra."
+
+msgid "Photo"
+msgstr "Nuotrauka"
+
+msgid "Video"
+msgstr "Vaizdo įrašas"
+
+msgid "Frame without caps"
+msgstr "Kadras be caps"
+
+msgid "Invalid video caps: {err}"
+msgstr "Neteisingi vaizdo caps: {err}"
+
+msgid "Unexpected video format: {format:?} (expected RGB)"
+msgstr "Netikėtas vaizdo formatas: {format:?} (tikėtasi RGB)"
+
+msgid "Negative video stride not supported"
+msgstr "Neigiamas vaizdo žingsnis nepalaikomas"
+
+msgid "Video stride shorter than the row"
+msgstr "Vaizdo žingsnis trumpesnis už eilutę"
+
+msgid "Frame without buffer"
+msgstr "Kadras be buferio"
+
+msgid "Could not map the video frame"
+msgstr "Nepavyko susieti vaizdo kadro"
+
+msgid "RGB plane: {err}"
+msgstr "RGB plokštuma: {err}"
+
+msgid "Truncated RGB frame"
+msgstr "Apkirptas RGB kadras"
+
+msgid "WebP encoding failed: {err}"
+msgstr "WebP kodavimas nepavyko: {err}"
+
+msgid "Could not create {path}: {err}"
+msgstr "Nepavyko sukurti {path}: {err}"
+
+msgid "Could not write {path}: {err}"
+msgstr "Nepavyko įrašyti {path}: {err}"
+
+msgid "Could not save {path}: {err}"
+msgstr "Nepavyko išsaugoti {path}: {err}"
+
+msgid "No frame received from the webcam for the photo"
+msgstr "Iš interneto kameros negauta kadro nuotraukai"
+
+msgid "GStreamer bus not available"
+msgstr "GStreamer magistralė nepasiekiama"
+
+msgid "Timeout while finalizing the video"
+msgstr "Baigėsi laikas užbaigiant vaizdo įrašą"
+
+msgid "GStreamer element “{factory}” not available: {err}"
+msgstr "GStreamer elementas „{factory}“ nepasiekiamas: {err}"
+
+msgid "Could not add “{name}” to the pipeline: {err}"
+msgstr "Nepavyko pridėti „{name}“ į grandinę: {err}"
+
+msgid "GStreamer link failed: {source} → {sink}"
+msgstr "GStreamer sujungimas nepavyko: {source} → {sink}"
+
+msgid "Could not add the video source: {err}"
+msgstr "Nepavyko pridėti vaizdo šaltinio: {err}"
+
+msgid "The GStreamer sink did not provide a GTK widget"
+msgstr "GStreamer gavėjas nepateikė GTK valdiklio"
+
+msgid "appsink not available: {err}"
+msgstr "appsink nepasiekiamas: {err}"
+
+msgid "Could not add appsink: {err}"
+msgstr "Nepavyko pridėti appsink: {err}"
+
+msgid "Invalid appsink"
+msgstr "Neteisingas appsink"
+
+msgid "webmmux did not provide the video pad"
+msgstr "webmmux nepateikė vaizdo pad"
+
+msgid "Video queue has no src pad"
+msgstr "Vaizdo eilė neturi src pad"
+
+msgid "Could not link video to webmmux: {err}"
+msgstr "Nepavyko sujungti vaizdo su webmmux: {err}"
+
+msgid "Could not add the audio source: {err}"
+msgstr "Nepavyko pridėti garso šaltinio: {err}"
+
+msgid "webmmux did not provide the audio pad"
+msgstr "webmmux nepateikė garso pad"
+
+msgid "Audio queue has no src pad"
+msgstr "Garso eilė neturi src pad"
+
+msgid "Could not link audio to webmmux: {err}"
+msgstr "Nepavyko sujungti garso su webmmux: {err}"
+
+msgid "Lossless"
+msgstr "Be nuostolių"
+
+msgid "Lossy"
+msgstr "Su nuostoliais"
+
+msgid "Choose folder…"
+msgstr "Pasirinkti aplanką…"
+
+msgid "Automatic (recommended)"
+msgstr "Automatinis (rekomenduojama)"
+
+msgid "Preferences — easyCamera"
+msgstr "Nustatymai — easyCamera"
+
+msgid "Cancel"
+msgstr "Atšaukti"
+
+msgid "Save"
+msgstr "Išsaugoti"
+
+msgid "Sources"
+msgstr "Šaltiniai"
+
+msgid "Automatic detection"
+msgstr "Automatinis aptikimas"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Resolution"
+msgstr "Skyra"
+
+msgid "Microphone"
+msgstr "Mikrofonas"
+
+msgid "Capture and saving"
+msgstr "Fiksavimas ir saugojimas"
+
+msgid "seconds (0 = no countdown)"
+msgstr "sekundžių (0 = be atgalinės atskaitos)"
+
+msgid "Photo countdown"
+msgstr "Nuotraukos atgalinė atskaita"
+
+msgid "Photos folder"
+msgstr "Nuotraukų aplankas"
+
+msgid "Videos folder"
+msgstr "Vaizdo įrašų aplankas"
+
+msgid "WebP photos"
+msgstr "WebP nuotraukos"
+
+msgid "Compression"
+msgstr "Suspaudimas"
+
+msgid "Quality (1–100)"
+msgstr "Kokybė (1–100)"
+
+msgid "Lossless uses WebP VP8L (bit-exact RGB). Lossy uses VP8 with the selected quality."
+msgstr "Be nuostolių naudoja WebP VP8L (bitų tikslumu RGB). Su nuostoliais naudoja VP8 su pasirinkta kokybe."
+
+msgid "AV1 video (WebM)"
+msgstr "AV1 vaizdo įrašas (WebM)"
+
+msgid "Level (quantizer 0–63)"
+msgstr "Lygis (kvantizatorius 0–63)"
+
+msgid "0 = slower and better, 5 = faster"
+msgstr "0 = lėčiau ir geriau, 5 = greičiau"
+
+msgid "Encoding speed (0–5)"
+msgstr "Kodavimo greitis (0–5)"
+
+msgid "Lossless sets the AV1 quantizer to 0 (mathematically lossless, much larger files). With lossy compression, lower levels mean higher quality; 30–35 is a good compromise."
+msgstr "Be nuostolių nustato AV1 kvantizatorių į 0 (matematiškai be nuostolių, daug didesni failai). Su nuostoliais žemesni lygiai reiškia aukštesnę kokybę; 30–35 yra geras kompromisas."
+
+msgid "Opus audio (WebM)"
+msgstr "Opus garsas (WebM)"
+
+msgid "Maximum quality (510 kbit/s)"
+msgstr "Maksimali kokybė (510 kbit/s)"
+
+msgid "Lossy (custom bitrate)"
+msgstr "Su nuostoliais (pasirinktas bitrate)"
+
+msgid "Mode"
+msgstr "Režimas"
+
+msgid "Bitrate (32–510 kbit/s)"
+msgstr "Bitrate (32–510 kbit/s)"
+
+msgid "Complexity (0–10)"
+msgstr "Sudėtingumas (0–10)"
+
+msgid "Opus is a lossy codec: “maximum quality” uses the 510 kbit/s stereo transparent preset (VBR, complexity 10). There is no true lossless Opus."
+msgstr "Opus yra kodekas su nuostoliais: „maksimali kokybė“ naudoja skaidrią 510 kbit/s stereo parinktį (VBR, sudėtingumas 10). Visiškai be nuostolių Opus neegzistuoja."
+
+msgid "Error"
+msgstr "Klaida"
+
+msgid "Open"
+msgstr "Atidaryti"
+
+msgid "Save As…"
+msgstr "Išsaugoti kaip…"
+
+msgid "Delete"
+msgstr "Ištrinti"
+
+msgid "Delete “{name}”?"
+msgstr "Ištrinti „{name}“?"
+
+msgid "This action cannot be undone."
+msgstr "Šio veiksmo anuliuoti negalima."
+
+msgid "Could not open the file: {err}"
+msgstr "Nepavyko atidaryti failo: {err}"
+
+msgid "Could not save the file: {err}"
+msgstr "Nepavyko išsaugoti failo: {err}"
+
+msgid "Could not delete the file: {err}"
+msgstr "Nepavyko ištrinti failo: {err}"
+
+msgid "Initial setup"
+msgstr "Pradinis nustatymas"
+
+msgid "Choose the default sources and folders. You can change them later from Settings."
+msgstr "Pasirinkite numatytuosius šaltinius ir aplankus. Vėliau juos galite pakeisti Nustatymuose."
+
+msgid "Start"
+msgstr "Pradėti"
+
+msgid "Show framerate"
+msgstr "Rodyti kadrų dažnį"
+
+msgid "General"
+msgstr "Bendra"
+
+msgid "Codec"
+msgstr "Kodekai"
+
+msgid "Device"
+msgstr "Įrenginys"
+
+msgid "Audio"
+msgstr "Garsas"

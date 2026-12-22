@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easy-camera 0.1.0\n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: easyCamera translators\n"
+"Language-Team: Czech\n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: easy-camera\n"
+
+msgid "easyCamera"
+msgstr "easyCamera"
+
+msgid "Detecting devices…"
+msgstr "Zjišťování zařízení…"
+
+msgid "Looking for cameras and microphones."
+msgstr "Hledání kamer a mikrofonů."
+
+msgid "File"
+msgstr "Soubor"
+
+msgid "Quit"
+msgstr "Ukončit"
+
+msgid "Edit"
+msgstr "Upravit"
+
+msgid "Settings…"
+msgstr "Nastavení…"
+
+msgid "View"
+msgstr "Zobrazení"
+
+msgid "Gallery"
+msgstr "Galerie"
+
+msgid "Fullscreen"
+msgstr "Celá obrazovka"
+
+msgid "No camera detected"
+msgstr "Nebyla zjištěna žádná kamera"
+
+msgid "Connect a webcam and restart the application, or press S (or open Settings from the menu bar) to configure a source."
+msgstr "Připojte webkameru a restartujte aplikaci, nebo stiskněte S (či otevřete Nastavení v panelu nabídek) pro nastavení zdroje."
+
+msgid "Could not prepare the preview"
+msgstr "Náhled nelze připravit"
+
+msgid "Could not create folder"
+msgstr "Složku nelze vytvořit"
+
+msgid "No camera is available for recording."
+msgstr "Žádná kamera není k dispozici pro nahrávání."
+
+msgid "No microphone detected. Connect a microphone, select one in Settings, or record a video without audio."
+msgstr "Nebyl zjištěn žádný mikrofon. Připojte mikrofon, vyberte jej v Nastavení nebo nahrajte video bez zvuku."
+
+msgid "Could not prepare the recording"
+msgstr "Nahrávání nelze připravit"
+
+msgid "Could not start the recording."
+msgstr "Nahrávání nelze spustit."
+
+msgid "Recording interrupted before it started"
+msgstr "Nahrávání přerušeno před spuštěním"
+
+msgid "Video file not found ({path}): {err}"
+msgstr "Soubor videa nenalezen ({path}): {err}"
+
+msgid "The recording is empty: no frames received"
+msgstr "Nahrávka je prázdná: nebyly přijaty žádné snímky"
+
+msgid "Could not save the settings"
+msgstr "Nastavení nelze uložit"
+
+msgid "Photo capture failed"
+msgstr "Zachycení fotografie selhalo"
+
+msgid "Recording failed"
+msgstr "Nahrávání selhalo"
+
+msgid "Webcam error"
+msgstr "Chyba webkamery"
+
+msgid "Recording error"
+msgstr "Chyba během nahrávání"
+
+msgid "Could not open “{name}”: {err}"
+msgstr "Nelze otevřít „{name}“: {err}"
+
+msgid "No photos or videos yet."
+msgstr "Zatím žádné fotografie ani videa."
+
+msgid "Photo"
+msgstr "Fotografie"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Frame without caps"
+msgstr "Snímek bez caps"
+
+msgid "Invalid video caps: {err}"
+msgstr "Neplatné caps videa: {err}"
+
+msgid "Unexpected video format: {format:?} (expected RGB)"
+msgstr "Neočekávaný formát videa: {format:?} (očekáváno RGB)"
+
+msgid "Negative video stride not supported"
+msgstr "Záporný stride videa není podporován"
+
+msgid "Video stride shorter than the row"
+msgstr "Stride videa je kratší než řádek"
+
+msgid "Frame without buffer"
+msgstr "Snímek bez vyrovnávací paměti"
+
+msgid "Could not map the video frame"
+msgstr "Snímek videa nelze namapovat"
+
+msgid "RGB plane: {err}"
+msgstr "Rovina RGB: {err}"
+
+msgid "Truncated RGB frame"
+msgstr "Oříznutý RGB snímek"
+
+msgid "WebP encoding failed: {err}"
+msgstr "Kódování WebP selhalo: {err}"
+
+msgid "Could not create {path}: {err}"
+msgstr "Nelze vytvořit {path}: {err}"
+
+msgid "Could not write {path}: {err}"
+msgstr "Nelze zapsat {path}: {err}"
+
+msgid "Could not save {path}: {err}"
+msgstr "Nelze uložit {path}: {err}"
+
+msgid "No frame received from the webcam for the photo"
+msgstr "Z webkamery nebyl pro fotografii přijat žádný snímek"
+
+msgid "GStreamer bus not available"
+msgstr "Sběrnice GStreamer není k dispozici"
+
+msgid "Timeout while finalizing the video"
+msgstr "Vypršel časový limit při dokončování videa"
+
+msgid "GStreamer element “{factory}” not available: {err}"
+msgstr "Prvek GStreamer „{factory}“ není k dispozici: {err}"
+
+msgid "Could not add “{name}” to the pipeline: {err}"
+msgstr "Nelze přidat „{name}“ do pipeline: {err}"
+
+msgid "GStreamer link failed: {source} → {sink}"
+msgstr "Propojení GStreamer selhalo: {source} → {sink}"
+
+msgid "Could not add the video source: {err}"
+msgstr "Nelze přidat zdroj videa: {err}"
+
+msgid "The GStreamer sink did not provide a GTK widget"
+msgstr "Výstup GStreamer neposkytl widget GTK"
+
+msgid "appsink not available: {err}"
+msgstr "appsink není k dispozici: {err}"
+
+msgid "Could not add appsink: {err}"
+msgstr "Nelze přidat appsink: {err}"
+
+msgid "Invalid appsink"
+msgstr "Neplatný appsink"
+
+msgid "webmmux did not provide the video pad"
+msgstr "webmmux neposkytl video pad"
+
+msgid "Video queue has no src pad"
+msgstr "Fronta videa nemá src pad"
+
+msgid "Could not link video to webmmux: {err}"
+msgstr "Nelze propojit video s webmmux: {err}"
+
+msgid "Could not add the audio source: {err}"
+msgstr "Nelze přidat zdroj zvuku: {err}"
+
+msgid "webmmux did not provide the audio pad"
+msgstr "webmmux neposkytl audio pad"
+
+msgid "Audio queue has no src pad"
+msgstr "Fronta zvuku nemá src pad"
+
+msgid "Could not link audio to webmmux: {err}"
+msgstr "Nelze propojit zvuk s webmmux: {err}"
+
+msgid "Lossless"
+msgstr "Bez ztráty"
+
+msgid "Lossy"
+msgstr "Se ztrátou"
+
+msgid "Choose folder…"
+msgstr "Vybrat složku…"
+
+msgid "Automatic (recommended)"
+msgstr "Automaticky (doporučeno)"
+
+msgid "Preferences — easyCamera"
+msgstr "Nastavení — easyCamera"
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "Save"
+msgstr "Uložit"
+
+msgid "Sources"
+msgstr "Zdroje"
+
+msgid "Automatic detection"
+msgstr "Automatická detekce"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Resolution"
+msgstr "Rozlišení"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Capture and saving"
+msgstr "Zachycení a ukládání"
+
+msgid "seconds (0 = no countdown)"
+msgstr "sekundy (0 = bez odpočtu)"
+
+msgid "Photo countdown"
+msgstr "Odpočet fotografie"
+
+msgid "Photos folder"
+msgstr "Složka fotek"
+
+msgid "Videos folder"
+msgstr "Složka videí"
+
+msgid "WebP photos"
+msgstr "Fotografie WebP"
+
+msgid "Compression"
+msgstr "Komprese"
+
+msgid "Quality (1–100)"
+msgstr "Kvalita (1–100)"
+
+msgid "Lossless uses WebP VP8L (bit-exact RGB). Lossy uses VP8 with the selected quality."
+msgstr "Bez ztráty používá WebP VP8L (bitově přesné RGB). Se ztrátou používá VP8 se zvolenou kvalitou."
+
+msgid "AV1 video (WebM)"
+msgstr "Video AV1 (WebM)"
+
+msgid "Level (quantizer 0–63)"
+msgstr "Úroveň (kvantizér 0–63)"
+
+msgid "0 = slower and better, 5 = faster"
+msgstr "0 = pomalejší a lepší, 5 = rychlejší"
+
+msgid "Encoding speed (0–5)"
+msgstr "Rychlost kódování (0–5)"
+
+msgid "Lossless sets the AV1 quantizer to 0 (mathematically lossless, much larger files). With lossy compression, lower levels mean higher quality; 30–35 is a good compromise."
+msgstr "Bez ztráty nastaví kvantizér AV1 na 0 (matematicky bezeztrátové, mnohem větší soubory). Se ztrátou nižší úrovně znamenají vyšší kvalitu; 30–35 je dobrý kompromis."
+
+msgid "Opus audio (WebM)"
+msgstr "Zvuk Opus (WebM)"
+
+msgid "Maximum quality (510 kbit/s)"
+msgstr "Maximální kvalita (510 kbit/s)"
+
+msgid "Lossy (custom bitrate)"
+msgstr "Se ztrátou (vlastní bitrate)"
+
+msgid "Mode"
+msgstr "Režim"
+
+msgid "Bitrate (32–510 kbit/s)"
+msgstr "Bitrate (32–510 kbit/s)"
+
+msgid "Complexity (0–10)"
+msgstr "Složitost (0–10)"
+
+msgid "Opus is a lossy codec: “maximum quality” uses the 510 kbit/s stereo transparent preset (VBR, complexity 10). There is no true lossless Opus."
+msgstr "Opus je ztrátový kodek: „maximální kvalita“ používá průhledný preset 510 kbit/s stereo (VBR, složitost 10). Skutečně bezeztrátový Opus neexistuje."
+
+msgid "Error"
+msgstr "Chyba"
+
+msgid "Open"
+msgstr "Otevřít"
+
+msgid "Save As…"
+msgstr "Uložit jako…"
+
+msgid "Delete"
+msgstr "Smazat"
+
+msgid "Delete “{name}”?"
+msgstr "Smazat „{name}“?"
+
+msgid "This action cannot be undone."
+msgstr "Tuto akci nelze vrátit zpět."
+
+msgid "Could not open the file: {err}"
+msgstr "Soubor nelze otevřít: {err}"
+
+msgid "Could not save the file: {err}"
+msgstr "Soubor nelze uložit: {err}"
+
+msgid "Could not delete the file: {err}"
+msgstr "Soubor nelze smazat: {err}"
+
+msgid "Initial setup"
+msgstr "Počáteční nastavení"
+
+msgid "Choose the default sources and folders. You can change them later from Settings."
+msgstr "Vyberte výchozí zdroje a složky. Později je můžete změnit v Nastavení."
+
+msgid "Start"
+msgstr "Začít"
+
+msgid "Show framerate"
+msgstr "Zobrazit snímkovou frekvenci"
+
+msgid "General"
+msgstr "Obecné"
+
+msgid "Codec"
+msgstr "Kodek"
+
+msgid "Device"
+msgstr "Zařízení"
+
+msgid "Audio"
+msgstr "Audio"

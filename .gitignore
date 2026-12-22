@@ -1,0 +1,6 @@
+/target
+*.webm
+*.webp
+/build
+*.snap
+*.AppImage

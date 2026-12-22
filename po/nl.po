@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easy-camera 0.1.0\n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: easyCamera translators\n"
+"Language-Team: Dutch\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: easy-camera\n"
+
+msgid "easyCamera"
+msgstr "easyCamera"
+
+msgid "Detecting devices…"
+msgstr "Apparaten detecteren…"
+
+msgid "Looking for cameras and microphones."
+msgstr "Zoeken naar camera's en microfoons."
+
+msgid "File"
+msgstr "Bestand"
+
+msgid "Quit"
+msgstr "Afsluiten"
+
+msgid "Edit"
+msgstr "Bewerken"
+
+msgid "Settings…"
+msgstr "Instellingen…"
+
+msgid "View"
+msgstr "Beeld"
+
+msgid "Gallery"
+msgstr "Galerij"
+
+msgid "Fullscreen"
+msgstr "Volledig scherm"
+
+msgid "No camera detected"
+msgstr "Geen camera gedetecteerd"
+
+msgid "Connect a webcam and restart the application, or press S (or open Settings from the menu bar) to configure a source."
+msgstr "Sluit een webcam aan en herstart de toepassing, of druk op S (of open Instellingen in de menubalk) om een bron te configureren."
+
+msgid "Could not prepare the preview"
+msgstr "Voorbeeld kon niet worden voorbereid"
+
+msgid "Could not create folder"
+msgstr "Map kon niet worden aangemaakt"
+
+msgid "No camera is available for recording."
+msgstr "Geen camera beschikbaar voor opname."
+
+msgid "No microphone detected. Connect a microphone, select one in Settings, or record a video without audio."
+msgstr "Geen microfoon gedetecteerd. Sluit een microfoon aan, kies er een in Instellingen of neem een video op zonder audio."
+
+msgid "Could not prepare the recording"
+msgstr "Opname kon niet worden voorbereid"
+
+msgid "Could not start the recording."
+msgstr "Opname kon niet worden gestart."
+
+msgid "Recording interrupted before it started"
+msgstr "Opname onderbroken voordat deze begon"
+
+msgid "Video file not found ({path}): {err}"
+msgstr "Videobestand niet gevonden ({path}): {err}"
+
+msgid "The recording is empty: no frames received"
+msgstr "De opname is leeg: geen frames ontvangen"
+
+msgid "Could not save the settings"
+msgstr "Instellingen konden niet worden opgeslagen"
+
+msgid "Photo capture failed"
+msgstr "Foto mislukt"
+
+msgid "Recording failed"
+msgstr "Opname mislukt"
+
+msgid "Webcam error"
+msgstr "Webcamfout"
+
+msgid "Recording error"
+msgstr "Fout tijdens opname"
+
+msgid "Could not open “{name}”: {err}"
+msgstr "Kon “{name}” niet openen: {err}"
+
+msgid "No photos or videos yet."
+msgstr "Nog geen foto's of video's."
+
+msgid "Photo"
+msgstr "Foto"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Frame without caps"
+msgstr "Frame zonder caps"
+
+msgid "Invalid video caps: {err}"
+msgstr "Ongeldige videocaps: {err}"
+
+msgid "Unexpected video format: {format:?} (expected RGB)"
+msgstr "Onverwacht videoformaat: {format:?} (RGB verwacht)"
+
+msgid "Negative video stride not supported"
+msgstr "Negatieve videostride wordt niet ondersteund"
+
+msgid "Video stride shorter than the row"
+msgstr "Videostride korter dan de rij"
+
+msgid "Frame without buffer"
+msgstr "Frame zonder buffer"
+
+msgid "Could not map the video frame"
+msgstr "Kan het videoframe niet koppelen"
+
+msgid "RGB plane: {err}"
+msgstr "RGB-vlak: {err}"
+
+msgid "Truncated RGB frame"
+msgstr "Afgekapt RGB-frame"
+
+msgid "WebP encoding failed: {err}"
+msgstr "WebP-codering mislukt: {err}"
+
+msgid "Could not create {path}: {err}"
+msgstr "Kon {path} niet aanmaken: {err}"
+
+msgid "Could not write {path}: {err}"
+msgstr "Kon {path} niet schrijven: {err}"
+
+msgid "Could not save {path}: {err}"
+msgstr "Kon {path} niet opslaan: {err}"
+
+msgid "No frame received from the webcam for the photo"
+msgstr "Geen frame van de webcam ontvangen voor de foto"
+
+msgid "GStreamer bus not available"
+msgstr "GStreamer-bus niet beschikbaar"
+
+msgid "Timeout while finalizing the video"
+msgstr "Time-out bij afronden van de video"
+
+msgid "GStreamer element “{factory}” not available: {err}"
+msgstr "GStreamer-element “{factory}” niet beschikbaar: {err}"
+
+msgid "Could not add “{name}” to the pipeline: {err}"
+msgstr "Kon “{name}” niet aan de pipeline toevoegen: {err}"
+
+msgid "GStreamer link failed: {source} → {sink}"
+msgstr "GStreamer-koppeling mislukt: {source} → {sink}"
+
+msgid "Could not add the video source: {err}"
+msgstr "Kon de videobron niet toevoegen: {err}"
+
+msgid "The GStreamer sink did not provide a GTK widget"
+msgstr "De GStreamer-sink heeft geen GTK-widget geleverd"
+
+msgid "appsink not available: {err}"
+msgstr "appsink niet beschikbaar: {err}"
+
+msgid "Could not add appsink: {err}"
+msgstr "Kon appsink niet toevoegen: {err}"
+
+msgid "Invalid appsink"
+msgstr "Ongeldige appsink"
+
+msgid "webmmux did not provide the video pad"
+msgstr "webmmux heeft geen videopad geleverd"
+
+msgid "Video queue has no src pad"
+msgstr "Videowachtrij heeft geen src-pad"
+
+msgid "Could not link video to webmmux: {err}"
+msgstr "Kan video niet aan webmmux koppelen: {err}"
+
+msgid "Could not add the audio source: {err}"
+msgstr "Kon de audiobron niet toevoegen: {err}"
+
+msgid "webmmux did not provide the audio pad"
+msgstr "webmmux heeft geen audiopad geleverd"
+
+msgid "Audio queue has no src pad"
+msgstr "Audiowachtrij heeft geen src-pad"
+
+msgid "Could not link audio to webmmux: {err}"
+msgstr "Kan audio niet aan webmmux koppelen: {err}"
+
+msgid "Lossless"
+msgstr "Verliesloos"
+
+msgid "Lossy"
+msgstr "Met verlies"
+
+msgid "Choose folder…"
+msgstr "Map kiezen…"
+
+msgid "Automatic (recommended)"
+msgstr "Automatisch (aanbevolen)"
+
+msgid "Preferences — easyCamera"
+msgstr "Instellingen — easyCamera"
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Save"
+msgstr "Opslaan"
+
+msgid "Sources"
+msgstr "Bronnen"
+
+msgid "Automatic detection"
+msgstr "Automatische detectie"
+
+msgid "Camera"
+msgstr "Camera"
+
+msgid "Resolution"
+msgstr "Resolutie"
+
+msgid "Microphone"
+msgstr "Microfoon"
+
+msgid "Capture and saving"
+msgstr "Vastleggen en opslaan"
+
+msgid "seconds (0 = no countdown)"
+msgstr "seconden (0 = geen aftelling)"
+
+msgid "Photo countdown"
+msgstr "Aftelling foto"
+
+msgid "Photos folder"
+msgstr "Map voor foto's"
+
+msgid "Videos folder"
+msgstr "Map voor video's"
+
+msgid "WebP photos"
+msgstr "WebP-foto's"
+
+msgid "Compression"
+msgstr "Compressie"
+
+msgid "Quality (1–100)"
+msgstr "Kwaliteit (1–100)"
+
+msgid "Lossless uses WebP VP8L (bit-exact RGB). Lossy uses VP8 with the selected quality."
+msgstr "Verliesloos gebruikt WebP VP8L (bit-exact RGB). Met verlies gebruikt VP8 met de gekozen kwaliteit."
+
+msgid "AV1 video (WebM)"
+msgstr "AV1-video (WebM)"
+
+msgid "Level (quantizer 0–63)"
+msgstr "Niveau (quantizer 0–63)"
+
+msgid "0 = slower and better, 5 = faster"
+msgstr "0 = langzamer en beter, 5 = sneller"
+
+msgid "Encoding speed (0–5)"
+msgstr "Codeersnelheid (0–5)"
+
+msgid "Lossless sets the AV1 quantizer to 0 (mathematically lossless, much larger files). With lossy compression, lower levels mean higher quality; 30–35 is a good compromise."
+msgstr "Verliesloos zet de AV1-quantizer op 0 (wiskundig verliesloos, veel grotere bestanden). Bij compressie met verlies betekenen lagere niveaus hogere kwaliteit; 30–35 is een goed compromis."
+
+msgid "Opus audio (WebM)"
+msgstr "Opus-audio (WebM)"
+
+msgid "Maximum quality (510 kbit/s)"
+msgstr "Maximale kwaliteit (510 kbit/s)"
+
+msgid "Lossy (custom bitrate)"
+msgstr "Met verlies (aangepaste bitrate)"
+
+msgid "Mode"
+msgstr "Modus"
+
+msgid "Bitrate (32–510 kbit/s)"
+msgstr "Bitrate (32–510 kbit/s)"
+
+msgid "Complexity (0–10)"
+msgstr "Complexiteit (0–10)"
+
+msgid "Opus is a lossy codec: “maximum quality” uses the 510 kbit/s stereo transparent preset (VBR, complexity 10). There is no true lossless Opus."
+msgstr "Opus is een codec met verlies: “maximale kwaliteit” gebruikt de transparante preset van 510 kbit/s stereo (VBR, complexiteit 10). Er bestaat geen echt verliesloos Opus."
+
+msgid "Error"
+msgstr "Fout"
+
+msgid "Open"
+msgstr "Openen"
+
+msgid "Save As…"
+msgstr "Opslaan als…"
+
+msgid "Delete"
+msgstr "Verwijderen"
+
+msgid "Delete “{name}”?"
+msgstr "“{name}” verwijderen?"
+
+msgid "This action cannot be undone."
+msgstr "Deze actie kan niet ongedaan worden gemaakt."
+
+msgid "Could not open the file: {err}"
+msgstr "Kan het bestand niet openen: {err}"
+
+msgid "Could not save the file: {err}"
+msgstr "Kan het bestand niet opslaan: {err}"
+
+msgid "Could not delete the file: {err}"
+msgstr "Kan het bestand niet verwijderen: {err}"
+
+msgid "Initial setup"
+msgstr "Eerste instelling"
+
+msgid "Choose the default sources and folders. You can change them later from Settings."
+msgstr "Kies de standaardbronnen en -mappen. Je kunt ze later wijzigen in Instellingen."
+
+msgid "Start"
+msgstr "Starten"
+
+msgid "Show framerate"
+msgstr "Framerate tonen"
+
+msgid "General"
+msgstr "Algemeen"
+
+msgid "Codec"
+msgstr "Codec"
+
+msgid "Device"
+msgstr "Apparaat"
+
+msgid "Audio"
+msgstr "Audio"

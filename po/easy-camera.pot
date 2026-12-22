@@ -1,0 +1,346 @@
+# Translation template for easyCamera.
+msgid ""
+msgstr ""
+"Project-Id-Version: easy-camera 0.1.0\n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: easyCamera translators\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: easy-camera\n"
+
+msgid "easyCamera"
+msgstr ""
+
+msgid "Detecting devices…"
+msgstr ""
+
+msgid "Looking for cameras and microphones."
+msgstr ""
+
+msgid "File"
+msgstr ""
+
+msgid "Quit"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Settings…"
+msgstr ""
+
+msgid "View"
+msgstr ""
+
+msgid "Gallery"
+msgstr ""
+
+msgid "Fullscreen"
+msgstr ""
+
+msgid "No camera detected"
+msgstr ""
+
+msgid "Connect a webcam and restart the application, or press S (or open Settings from the menu bar) to configure a source."
+msgstr ""
+
+msgid "Could not prepare the preview"
+msgstr ""
+
+msgid "Could not create folder"
+msgstr ""
+
+msgid "No camera is available for recording."
+msgstr ""
+
+msgid "No microphone detected. Connect a microphone, select one in Settings, or record a video without audio."
+msgstr ""
+
+msgid "Could not prepare the recording"
+msgstr ""
+
+msgid "Could not start the recording."
+msgstr ""
+
+msgid "Recording interrupted before it started"
+msgstr ""
+
+msgid "Video file not found ({path}): {err}"
+msgstr ""
+
+msgid "The recording is empty: no frames received"
+msgstr ""
+
+msgid "Could not save the settings"
+msgstr ""
+
+msgid "Photo capture failed"
+msgstr ""
+
+msgid "Recording failed"
+msgstr ""
+
+msgid "Webcam error"
+msgstr ""
+
+msgid "Recording error"
+msgstr ""
+
+msgid "Could not open “{name}”: {err}"
+msgstr ""
+
+msgid "No photos or videos yet."
+msgstr ""
+
+msgid "Photo"
+msgstr ""
+
+msgid "Video"
+msgstr ""
+
+msgid "Frame without caps"
+msgstr ""
+
+msgid "Invalid video caps: {err}"
+msgstr ""
+
+msgid "Unexpected video format: {format:?} (expected RGB)"
+msgstr ""
+
+msgid "Negative video stride not supported"
+msgstr ""
+
+msgid "Video stride shorter than the row"
+msgstr ""
+
+msgid "Frame without buffer"
+msgstr ""
+
+msgid "Could not map the video frame"
+msgstr ""
+
+msgid "RGB plane: {err}"
+msgstr ""
+
+msgid "Truncated RGB frame"
+msgstr ""
+
+msgid "WebP encoding failed: {err}"
+msgstr ""
+
+msgid "Could not create {path}: {err}"
+msgstr ""
+
+msgid "Could not write {path}: {err}"
+msgstr ""
+
+msgid "Could not save {path}: {err}"
+msgstr ""
+
+msgid "No frame received from the webcam for the photo"
+msgstr ""
+
+msgid "GStreamer bus not available"
+msgstr ""
+
+msgid "Timeout while finalizing the video"
+msgstr ""
+
+msgid "GStreamer element “{factory}” not available: {err}"
+msgstr ""
+
+msgid "Could not add “{name}” to the pipeline: {err}"
+msgstr ""
+
+msgid "GStreamer link failed: {source} → {sink}"
+msgstr ""
+
+msgid "Could not add the video source: {err}"
+msgstr ""
+
+msgid "The GStreamer sink did not provide a GTK widget"
+msgstr ""
+
+msgid "appsink not available: {err}"
+msgstr ""
+
+msgid "Could not add appsink: {err}"
+msgstr ""
+
+msgid "Invalid appsink"
+msgstr ""
+
+msgid "webmmux did not provide the video pad"
+msgstr ""
+
+msgid "Video queue has no src pad"
+msgstr ""
+
+msgid "Could not link video to webmmux: {err}"
+msgstr ""
+
+msgid "Could not add the audio source: {err}"
+msgstr ""
+
+msgid "webmmux did not provide the audio pad"
+msgstr ""
+
+msgid "Audio queue has no src pad"
+msgstr ""
+
+msgid "Could not link audio to webmmux: {err}"
+msgstr ""
+
+msgid "Lossless"
+msgstr ""
+
+msgid "Lossy"
+msgstr ""
+
+msgid "Choose folder…"
+msgstr ""
+
+msgid "Automatic (recommended)"
+msgstr ""
+
+msgid "Preferences — easyCamera"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Sources"
+msgstr ""
+
+msgid "Automatic detection"
+msgstr ""
+
+msgid "Camera"
+msgstr ""
+
+msgid "Resolution"
+msgstr ""
+
+msgid "Microphone"
+msgstr ""
+
+msgid "Capture and saving"
+msgstr ""
+
+msgid "seconds (0 = no countdown)"
+msgstr ""
+
+msgid "Photo countdown"
+msgstr ""
+
+msgid "Photos folder"
+msgstr ""
+
+msgid "Videos folder"
+msgstr ""
+
+msgid "WebP photos"
+msgstr ""
+
+msgid "Compression"
+msgstr ""
+
+msgid "Quality (1–100)"
+msgstr ""
+
+msgid "Lossless uses WebP VP8L (bit-exact RGB). Lossy uses VP8 with the selected quality."
+msgstr ""
+
+msgid "AV1 video (WebM)"
+msgstr ""
+
+msgid "Level (quantizer 0–63)"
+msgstr ""
+
+msgid "0 = slower and better, 5 = faster"
+msgstr ""
+
+msgid "Encoding speed (0–5)"
+msgstr ""
+
+msgid "Lossless sets the AV1 quantizer to 0 (mathematically lossless, much larger files). With lossy compression, lower levels mean higher quality; 30–35 is a good compromise."
+msgstr ""
+
+msgid "Opus audio (WebM)"
+msgstr ""
+
+msgid "Maximum quality (510 kbit/s)"
+msgstr ""
+
+msgid "Lossy (custom bitrate)"
+msgstr ""
+
+msgid "Mode"
+msgstr ""
+
+msgid "Bitrate (32–510 kbit/s)"
+msgstr ""
+
+msgid "Complexity (0–10)"
+msgstr ""
+
+msgid "Opus is a lossy codec: “maximum quality” uses the 510 kbit/s stereo transparent preset (VBR, complexity 10). There is no true lossless Opus."
+msgstr ""
+
+msgid "Error"
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "Save As…"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Delete “{name}”?"
+msgstr ""
+
+msgid "This action cannot be undone."
+msgstr ""
+
+msgid "Could not open the file: {err}"
+msgstr ""
+
+msgid "Could not save the file: {err}"
+msgstr ""
+
+msgid "Could not delete the file: {err}"
+msgstr ""
+
+msgid "Initial setup"
+msgstr ""
+
+msgid "Choose the default sources and folders. You can change them later from Settings."
+msgstr ""
+
+msgid "Start"
+msgstr ""
+
+msgid "Show framerate"
+msgstr ""
+
+msgid "General"
+msgstr ""
+
+msgid "Codec"
+msgstr ""
+
+msgid "Device"
+msgstr ""
+
+msgid "Audio"
+msgstr ""

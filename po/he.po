@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easy-camera 0.1.0\n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: easyCamera translators\n"
+"Language-Team: Hebrew\n"
+"Language: he\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: easy-camera\n"
+
+msgid "easyCamera"
+msgstr "easyCamera"
+
+msgid "Detecting devices…"
+msgstr "מזהה התקנים…"
+
+msgid "Looking for cameras and microphones."
+msgstr "מחפש מצלמות ומיקרופונים."
+
+msgid "File"
+msgstr "קובץ"
+
+msgid "Quit"
+msgstr "יציאה"
+
+msgid "Edit"
+msgstr "עריכה"
+
+msgid "Settings…"
+msgstr "הגדרות…"
+
+msgid "View"
+msgstr "תצוגה"
+
+msgid "Gallery"
+msgstr "גלריה"
+
+msgid "Fullscreen"
+msgstr "מסך מלא"
+
+msgid "No camera detected"
+msgstr "לא זוהתה מצלמה"
+
+msgid "Connect a webcam and restart the application, or press S (or open Settings from the menu bar) to configure a source."
+msgstr "חבר מצלמת רשת והפעל מחדש את היישום, או הקש S (או פתח את ההגדרות מסרגל התפריטים) כדי להגדיר מקור."
+
+msgid "Could not prepare the preview"
+msgstr "לא ניתן להכין את התצוגה המקדימה"
+
+msgid "Could not create folder"
+msgstr "לא ניתן ליצור את התיקייה"
+
+msgid "No camera is available for recording."
+msgstr "אין מצלמה זמינה להקלטה."
+
+msgid "No microphone detected. Connect a microphone, select one in Settings, or record a video without audio."
+msgstr "לא זוהה מיקרופון. חבר מיקרופון, בחר אחד בהגדרות או הקלט וידאו בלי שמע."
+
+msgid "Could not prepare the recording"
+msgstr "לא ניתן להכין את ההקלטה"
+
+msgid "Could not start the recording."
+msgstr "לא ניתן להפעיל את ההקלטה."
+
+msgid "Recording interrupted before it started"
+msgstr "ההקלטה הופסקה לפני שהחלה"
+
+msgid "Video file not found ({path}): {err}"
+msgstr "קובץ הווידאו לא נמצא ({path}): {err}"
+
+msgid "The recording is empty: no frames received"
+msgstr "ההקלטה ריקה: לא התקבלו פריימים"
+
+msgid "Could not save the settings"
+msgstr "לא ניתן לשמור את ההגדרות"
+
+msgid "Photo capture failed"
+msgstr "צילום התמונה נכשל"
+
+msgid "Recording failed"
+msgstr "ההקלטה נכשלה"
+
+msgid "Webcam error"
+msgstr "שגיאת מצלמת רשת"
+
+msgid "Recording error"
+msgstr "שגיאה במהלך ההקלטה"
+
+msgid "Could not open “{name}”: {err}"
+msgstr "לא ניתן לפתוח את “{name}”: {err}"
+
+msgid "No photos or videos yet."
+msgstr "אין עדיין תמונות או סרטונים."
+
+msgid "Photo"
+msgstr "תמונה"
+
+msgid "Video"
+msgstr "וידאו"
+
+msgid "Frame without caps"
+msgstr "פריים ללא caps"
+
+msgid "Invalid video caps: {err}"
+msgstr "caps וידאו לא תקינים: {err}"
+
+msgid "Unexpected video format: {format:?} (expected RGB)"
+msgstr "פורמט וידאו לא צפוי: {format:?} (צפוי RGB)"
+
+msgid "Negative video stride not supported"
+msgstr "step וידאו שלילי אינו נתמך"
+
+msgid "Video stride shorter than the row"
+msgstr "step הווידאו קצר מהשורה"
+
+msgid "Frame without buffer"
+msgstr "פריים ללא מאגר"
+
+msgid "Could not map the video frame"
+msgstr "לא ניתן למפות את פריים הווידאו"
+
+msgid "RGB plane: {err}"
+msgstr "משטח RGB: {err}"
+
+msgid "Truncated RGB frame"
+msgstr "פריים RGB קטוע"
+
+msgid "WebP encoding failed: {err}"
+msgstr "קידוד WebP נכשל: {err}"
+
+msgid "Could not create {path}: {err}"
+msgstr "לא ניתן ליצור את {path}: {err}"
+
+msgid "Could not write {path}: {err}"
+msgstr "לא ניתן לכתוב אל {path}: {err}"
+
+msgid "Could not save {path}: {err}"
+msgstr "לא ניתן לשמור את {path}: {err}"
+
+msgid "No frame received from the webcam for the photo"
+msgstr "לא התקבל פריים ממצלמת הרשת עבור התמונה"
+
+msgid "GStreamer bus not available"
+msgstr "אפיק GStreamer אינו זמין"
+
+msgid "Timeout while finalizing the video"
+msgstr "פסק זמן בעת סיום הווידאו"
+
+msgid "GStreamer element “{factory}” not available: {err}"
+msgstr "רכיב GStreamer “{factory}” אינו זמין: {err}"
+
+msgid "Could not add “{name}” to the pipeline: {err}"
+msgstr "לא ניתן להוסיף את “{name}” לצינור: {err}"
+
+msgid "GStreamer link failed: {source} → {sink}"
+msgstr "חיבור GStreamer נכשל: {source} → {sink}"
+
+msgid "Could not add the video source: {err}"
+msgstr "לא ניתן להוסיף את מקור הווידאו: {err}"
+
+msgid "The GStreamer sink did not provide a GTK widget"
+msgstr "ה-sink של GStreamer לא סיפק ווידג׳ט GTK"
+
+msgid "appsink not available: {err}"
+msgstr "appsink אינו זמין: {err}"
+
+msgid "Could not add appsink: {err}"
+msgstr "לא ניתן להוסיף appsink: {err}"
+
+msgid "Invalid appsink"
+msgstr "appsink לא תקין"
+
+msgid "webmmux did not provide the video pad"
+msgstr "webmmux לא סיפק video pad"
+
+msgid "Video queue has no src pad"
+msgstr "לתור הווידאו אין src pad"
+
+msgid "Could not link video to webmmux: {err}"
+msgstr "לא ניתן לחבר וידאו ל-webmmux: {err}"
+
+msgid "Could not add the audio source: {err}"
+msgstr "לא ניתן להוסיף את מקור השמע: {err}"
+
+msgid "webmmux did not provide the audio pad"
+msgstr "webmmux לא סיפק audio pad"
+
+msgid "Audio queue has no src pad"
+msgstr "לתור השמע אין src pad"
+
+msgid "Could not link audio to webmmux: {err}"
+msgstr "לא ניתן לחבר שמע ל-webmmux: {err}"
+
+msgid "Lossless"
+msgstr "ללא אובדן"
+
+msgid "Lossy"
+msgstr "עם אובדן"
+
+msgid "Choose folder…"
+msgstr "בחר תיקייה…"
+
+msgid "Automatic (recommended)"
+msgstr "אוטומטי (מומלץ)"
+
+msgid "Preferences — easyCamera"
+msgstr "הגדרות — easyCamera"
+
+msgid "Cancel"
+msgstr "ביטול"
+
+msgid "Save"
+msgstr "שמור"
+
+msgid "Sources"
+msgstr "מקורות"
+
+msgid "Automatic detection"
+msgstr "זיהוי אוטומטי"
+
+msgid "Camera"
+msgstr "מצלמה"
+
+msgid "Resolution"
+msgstr "רזולוציה"
+
+msgid "Microphone"
+msgstr "מיקרופון"
+
+msgid "Capture and saving"
+msgstr "לכידה ושמירה"
+
+msgid "seconds (0 = no countdown)"
+msgstr "שניות (0 = ללא ספירה לאחור)"
+
+msgid "Photo countdown"
+msgstr "ספירה לאחור לתמונה"
+
+msgid "Photos folder"
+msgstr "תיקיית תמונות"
+
+msgid "Videos folder"
+msgstr "תיקיית סרטונים"
+
+msgid "WebP photos"
+msgstr "תמונות WebP"
+
+msgid "Compression"
+msgstr "דחיסה"
+
+msgid "Quality (1–100)"
+msgstr "איכות (1–100)"
+
+msgid "Lossless uses WebP VP8L (bit-exact RGB). Lossy uses VP8 with the selected quality."
+msgstr "ללא אובדן משתמש ב-WebP VP8L (RGB מדויק). עם אובדן משתמש ב-VP8 באיכות שנבחרה."
+
+msgid "AV1 video (WebM)"
+msgstr "וידאו AV1 (WebM)"
+
+msgid "Level (quantizer 0–63)"
+msgstr "רמה (מכמת 0–63)"
+
+msgid "0 = slower and better, 5 = faster"
+msgstr "0 = איטי יותר וטוב יותר, 5 = מהיר יותר"
+
+msgid "Encoding speed (0–5)"
+msgstr "מהירות קידוד (0–5)"
+
+msgid "Lossless sets the AV1 quantizer to 0 (mathematically lossless, much larger files). With lossy compression, lower levels mean higher quality; 30–35 is a good compromise."
+msgstr "ללא אובדן קובע את מכמת AV1 ל-0 (ללא אובדן מתמטי, קבצים גדולים בהרבה). בדחיסה עם אובדן, רמות נמוכות יותר פירושן איכות גבוהה יותר; 30–35 הוא פשרה טובה."
+
+msgid "Opus audio (WebM)"
+msgstr "שמע Opus (WebM)"
+
+msgid "Maximum quality (510 kbit/s)"
+msgstr "איכות מרבית (510 kbit/s)"
+
+msgid "Lossy (custom bitrate)"
+msgstr "עם אובדן (קצב סיביות מותאם)"
+
+msgid "Mode"
+msgstr "מצב"
+
+msgid "Bitrate (32–510 kbit/s)"
+msgstr "קצב סיביות (32–510 kbit/s)"
+
+msgid "Complexity (0–10)"
+msgstr "מורכבות (0–10)"
+
+msgid "Opus is a lossy codec: “maximum quality” uses the 510 kbit/s stereo transparent preset (VBR, complexity 10). There is no true lossless Opus."
+msgstr "Opus הוא קודק עם אובדן: «איכות מרבית» משתמש בפריסט השקוף 510 kbit/s סטריאו (VBR, מורכבות 10). אין Opus ללא אובדן באמת."
+
+msgid "Error"
+msgstr "שגיאה"
+
+msgid "Open"
+msgstr "פתח"
+
+msgid "Save As…"
+msgstr "שמור בשם…"
+
+msgid "Delete"
+msgstr "מחק"
+
+msgid "Delete “{name}”?"
+msgstr "למחוק את “{name}”?"
+
+msgid "This action cannot be undone."
+msgstr "לא ניתן לבטל פעולה זו."
+
+msgid "Could not open the file: {err}"
+msgstr "לא ניתן לפתוח את הקובץ: {err}"
+
+msgid "Could not save the file: {err}"
+msgstr "לא ניתן לשמור את הקובץ: {err}"
+
+msgid "Could not delete the file: {err}"
+msgstr "לא ניתן למחוק את הקובץ: {err}"
+
+msgid "Initial setup"
+msgstr "הגדרה ראשונית"
+
+msgid "Choose the default sources and folders. You can change them later from Settings."
+msgstr "בחר את המקורות והתיקיות המוגדרים כברירת מחדל. תוכל לשנות אותם מאוחר יותר בהגדרות."
+
+msgid "Start"
+msgstr "התחל"
+
+msgid "Show framerate"
+msgstr "הצג קצב פריימים"
+
+msgid "General"
+msgstr "כללי"
+
+msgid "Codec"
+msgstr "קודקים"
+
+msgid "Device"
+msgstr "התקן"
+
+msgid "Audio"
+msgstr "שמע"

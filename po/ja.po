@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easy-camera 0.1.0\n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: easyCamera translators\n"
+"Language-Team: Japanese\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: easy-camera\n"
+
+msgid "easyCamera"
+msgstr "easyCamera"
+
+msgid "Detecting devices…"
+msgstr "デバイスを検出しています…"
+
+msgid "Looking for cameras and microphones."
+msgstr "カメラとマイクを検索しています。"
+
+msgid "File"
+msgstr "ファイル"
+
+msgid "Quit"
+msgstr "終了"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "Settings…"
+msgstr "設定…"
+
+msgid "View"
+msgstr "表示"
+
+msgid "Gallery"
+msgstr "ギャラリー"
+
+msgid "Fullscreen"
+msgstr "フルスクリーン"
+
+msgid "No camera detected"
+msgstr "カメラが検出されませんでした"
+
+msgid "Connect a webcam and restart the application, or press S (or open Settings from the menu bar) to configure a source."
+msgstr "ウェブカメラを接続してアプリケーションを再起動するか、S キーを押して（またはメニューバーの設定を開いて）ソースを設定してください。"
+
+msgid "Could not prepare the preview"
+msgstr "プレビューを準備できませんでした"
+
+msgid "Could not create folder"
+msgstr "フォルダーを作成できませんでした"
+
+msgid "No camera is available for recording."
+msgstr "録画に使用できるカメラがありません。"
+
+msgid "No microphone detected. Connect a microphone, select one in Settings, or record a video without audio."
+msgstr "マイクが検出されませんでした。マイクを接続するか、設定で選択するか、音声なしで動画を録画してください。"
+
+msgid "Could not prepare the recording"
+msgstr "録画を準備できませんでした"
+
+msgid "Could not start the recording."
+msgstr "録画を開始できませんでした。"
+
+msgid "Recording interrupted before it started"
+msgstr "録画は開始前に中断されました"
+
+msgid "Video file not found ({path}): {err}"
+msgstr "動画ファイルが見つかりません（{path}）：{err}"
+
+msgid "The recording is empty: no frames received"
+msgstr "録画は空です：フレームを受信できませんでした"
+
+msgid "Could not save the settings"
+msgstr "設定を保存できませんでした"
+
+msgid "Photo capture failed"
+msgstr "写真の撮影に失敗しました"
+
+msgid "Recording failed"
+msgstr "録画に失敗しました"
+
+msgid "Webcam error"
+msgstr "ウェブカメラのエラー"
+
+msgid "Recording error"
+msgstr "録画中のエラー"
+
+msgid "Could not open “{name}”: {err}"
+msgstr "「{name}」を開けません：{err}"
+
+msgid "No photos or videos yet."
+msgstr "写真や動画はまだありません。"
+
+msgid "Photo"
+msgstr "写真"
+
+msgid "Video"
+msgstr "動画"
+
+msgid "Frame without caps"
+msgstr "caps のないフレーム"
+
+msgid "Invalid video caps: {err}"
+msgstr "無効なビデオ caps：{err}"
+
+msgid "Unexpected video format: {format:?} (expected RGB)"
+msgstr "予期しない動画形式：{format:?}（RGB を期待）"
+
+msgid "Negative video stride not supported"
+msgstr "負のビデオストライドは未対応です"
+
+msgid "Video stride shorter than the row"
+msgstr "ビデオストライドが行より短いです"
+
+msgid "Frame without buffer"
+msgstr "バッファーのないフレーム"
+
+msgid "Could not map the video frame"
+msgstr "動画フレームをマップできませんでした"
+
+msgid "RGB plane: {err}"
+msgstr "RGB プレーン：{err}"
+
+msgid "Truncated RGB frame"
+msgstr "切り詰められた RGB フレーム"
+
+msgid "WebP encoding failed: {err}"
+msgstr "WebP エンコードに失敗しました：{err}"
+
+msgid "Could not create {path}: {err}"
+msgstr "{path} を作成できません：{err}"
+
+msgid "Could not write {path}: {err}"
+msgstr "{path} に書き込めません：{err}"
+
+msgid "Could not save {path}: {err}"
+msgstr "{path} を保存できません：{err}"
+
+msgid "No frame received from the webcam for the photo"
+msgstr "写真用にウェブカメラからフレームを受信できませんでした"
+
+msgid "GStreamer bus not available"
+msgstr "GStreamer バスが利用できません"
+
+msgid "Timeout while finalizing the video"
+msgstr "動画の最終処理中にタイムアウトしました"
+
+msgid "GStreamer element “{factory}” not available: {err}"
+msgstr "GStreamer 要素「{factory}」が利用できません：{err}"
+
+msgid "Could not add “{name}” to the pipeline: {err}"
+msgstr "「{name}」をパイプラインに追加できません：{err}"
+
+msgid "GStreamer link failed: {source} → {sink}"
+msgstr "GStreamer のリンクに失敗しました：{source} → {sink}"
+
+msgid "Could not add the video source: {err}"
+msgstr "動画ソースを追加できません：{err}"
+
+msgid "The GStreamer sink did not provide a GTK widget"
+msgstr "GStreamer シンクが GTK ウィジェットを提供しませんでした"
+
+msgid "appsink not available: {err}"
+msgstr "appsink が利用できません：{err}"
+
+msgid "Could not add appsink: {err}"
+msgstr "appsink を追加できません：{err}"
+
+msgid "Invalid appsink"
+msgstr "無効な appsink"
+
+msgid "webmmux did not provide the video pad"
+msgstr "webmmux がビデオパッドを提供しませんでした"
+
+msgid "Video queue has no src pad"
+msgstr "動画キューに src パッドがありません"
+
+msgid "Could not link video to webmmux: {err}"
+msgstr "動画を webmmux にリンクできません：{err}"
+
+msgid "Could not add the audio source: {err}"
+msgstr "音声ソースを追加できません：{err}"
+
+msgid "webmmux did not provide the audio pad"
+msgstr "webmmux がオーディオパッドを提供しませんでした"
+
+msgid "Audio queue has no src pad"
+msgstr "音声キューに src パッドがありません"
+
+msgid "Could not link audio to webmmux: {err}"
+msgstr "音声を webmmux にリンクできません：{err}"
+
+msgid "Lossless"
+msgstr "可逆"
+
+msgid "Lossy"
+msgstr "非可逆"
+
+msgid "Choose folder…"
+msgstr "フォルダーを選択…"
+
+msgid "Automatic (recommended)"
+msgstr "自動（推奨）"
+
+msgid "Preferences — easyCamera"
+msgstr "設定 — easyCamera"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Sources"
+msgstr "ソース"
+
+msgid "Automatic detection"
+msgstr "自動検出"
+
+msgid "Camera"
+msgstr "カメラ"
+
+msgid "Resolution"
+msgstr "解像度"
+
+msgid "Microphone"
+msgstr "マイク"
+
+msgid "Capture and saving"
+msgstr "撮影と保存"
+
+msgid "seconds (0 = no countdown)"
+msgstr "秒（0 = カウントダウンなし）"
+
+msgid "Photo countdown"
+msgstr "写真のカウントダウン"
+
+msgid "Photos folder"
+msgstr "写真フォルダー"
+
+msgid "Videos folder"
+msgstr "動画フォルダー"
+
+msgid "WebP photos"
+msgstr "WebP 写真"
+
+msgid "Compression"
+msgstr "圧縮"
+
+msgid "Quality (1–100)"
+msgstr "品質（1–100）"
+
+msgid "Lossless uses WebP VP8L (bit-exact RGB). Lossy uses VP8 with the selected quality."
+msgstr "可逆は WebP VP8L を使用します（ビット単位で正確な RGB）。非可逆は選択した品質で VP8 を使用します。"
+
+msgid "AV1 video (WebM)"
+msgstr "AV1 動画（WebM）"
+
+msgid "Level (quantizer 0–63)"
+msgstr "レベル（量子化器 0–63）"
+
+msgid "0 = slower and better, 5 = faster"
+msgstr "0 = 遅くて高品質、5 = 高速"
+
+msgid "Encoding speed (0–5)"
+msgstr "エンコード速度（0–5）"
+
+msgid "Lossless sets the AV1 quantizer to 0 (mathematically lossless, much larger files). With lossy compression, lower levels mean higher quality; 30–35 is a good compromise."
+msgstr "可逆は AV1 量子化器を 0 に設定します（数学的に可逆、ファイルは大幅に大きくなります）。非可逆圧縮ではレベルが低いほど高品質です。30–35 が良い妥協点です。"
+
+msgid "Opus audio (WebM)"
+msgstr "Opus 音声（WebM）"
+
+msgid "Maximum quality (510 kbit/s)"
+msgstr "最高品質（510 kbit/s）"
+
+msgid "Lossy (custom bitrate)"
+msgstr "非可逆（カスタムビットレート）"
+
+msgid "Mode"
+msgstr "モード"
+
+msgid "Bitrate (32–510 kbit/s)"
+msgstr "ビットレート（32–510 kbit/s）"
+
+msgid "Complexity (0–10)"
+msgstr "複雑さ（0–10）"
+
+msgid "Opus is a lossy codec: “maximum quality” uses the 510 kbit/s stereo transparent preset (VBR, complexity 10). There is no true lossless Opus."
+msgstr "Opus は非可逆コーデックです。「最高品質」は 510 kbit/s ステレオの透過プリセット（VBR、複雑さ 10）を使用します。真に可逆な Opus は存在しません。"
+
+msgid "Error"
+msgstr "エラー"
+
+msgid "Open"
+msgstr "開く"
+
+msgid "Save As…"
+msgstr "別名で保存…"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "Delete “{name}”?"
+msgstr "「{name}」を削除しますか？"
+
+msgid "This action cannot be undone."
+msgstr "この操作は元に戻せません。"
+
+msgid "Could not open the file: {err}"
+msgstr "ファイルを開けませんでした：{err}"
+
+msgid "Could not save the file: {err}"
+msgstr "ファイルを保存できませんでした：{err}"
+
+msgid "Could not delete the file: {err}"
+msgstr "ファイルを削除できませんでした：{err}"
+
+msgid "Initial setup"
+msgstr "初期設定"
+
+msgid "Choose the default sources and folders. You can change them later from Settings."
+msgstr "既定のソースとフォルダーを選択してください。後から設定で変更できます。"
+
+msgid "Start"
+msgstr "開始"
+
+msgid "Show framerate"
+msgstr "フレームレートを表示"
+
+msgid "General"
+msgstr "一般"
+
+msgid "Codec"
+msgstr "コーデック"
+
+msgid "Device"
+msgstr "デバイス"
+
+msgid "Audio"
+msgstr "オーディオ"

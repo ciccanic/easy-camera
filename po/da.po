@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easy-camera 0.1.0\n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: easyCamera translators\n"
+"Language-Team: Danish\n"
+"Language: da\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: easy-camera\n"
+
+msgid "easyCamera"
+msgstr "easyCamera"
+
+msgid "Detecting devices…"
+msgstr "Registrerer enheder…"
+
+msgid "Looking for cameras and microphones."
+msgstr "Søger efter kameraer og mikrofoner."
+
+msgid "File"
+msgstr "Arkiv"
+
+msgid "Quit"
+msgstr "Afslut"
+
+msgid "Edit"
+msgstr "Rediger"
+
+msgid "Settings…"
+msgstr "Indstillinger…"
+
+msgid "View"
+msgstr "Vis"
+
+msgid "Gallery"
+msgstr "Galleri"
+
+msgid "Fullscreen"
+msgstr "Fuld skærm"
+
+msgid "No camera detected"
+msgstr "Ingen kamera registreret"
+
+msgid "Connect a webcam and restart the application, or press S (or open Settings from the menu bar) to configure a source."
+msgstr "Tilslut et webkamera og genstart programmet, eller tryk på S (eller åbn Indstillinger i menulinjen) for at konfigurere en kilde."
+
+msgid "Could not prepare the preview"
+msgstr "Forhåndsvisningen kunne ikke forberedes"
+
+msgid "Could not create folder"
+msgstr "Mappen kunne ikke oprettes"
+
+msgid "No camera is available for recording."
+msgstr "Intet kamera tilgængeligt til optagelse."
+
+msgid "No microphone detected. Connect a microphone, select one in Settings, or record a video without audio."
+msgstr "Ingen mikrofon registreret. Tilslut en mikrofon, vælg en i Indstillinger, eller optag en video uden lyd."
+
+msgid "Could not prepare the recording"
+msgstr "Optagelsen kunne ikke forberedes"
+
+msgid "Could not start the recording."
+msgstr "Optagelsen kunne ikke startes."
+
+msgid "Recording interrupted before it started"
+msgstr "Optagelsen blev afbrudt før start"
+
+msgid "Video file not found ({path}): {err}"
+msgstr "Videofilen blev ikke fundet ({path}): {err}"
+
+msgid "The recording is empty: no frames received"
+msgstr "Optagelsen er tom: ingen billeder modtaget"
+
+msgid "Could not save the settings"
+msgstr "Indstillingerne kunne ikke gemmes"
+
+msgid "Photo capture failed"
+msgstr "Fotofangst mislykkedes"
+
+msgid "Recording failed"
+msgstr "Optagelse mislykkedes"
+
+msgid "Webcam error"
+msgstr "Webkamerafejl"
+
+msgid "Recording error"
+msgstr "Fejl under optagelse"
+
+msgid "Could not open “{name}”: {err}"
+msgstr "Kunne ikke åbne “{name}”: {err}"
+
+msgid "No photos or videos yet."
+msgstr "Ingen billeder eller videoer endnu."
+
+msgid "Photo"
+msgstr "Foto"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Frame without caps"
+msgstr "Billede uden caps"
+
+msgid "Invalid video caps: {err}"
+msgstr "Ugyldige video-caps: {err}"
+
+msgid "Unexpected video format: {format:?} (expected RGB)"
+msgstr "Uventet videoformat: {format:?} (RGB forventet)"
+
+msgid "Negative video stride not supported"
+msgstr "Negativ video-stride understøttes ikke"
+
+msgid "Video stride shorter than the row"
+msgstr "Video-stride kortere end rækken"
+
+msgid "Frame without buffer"
+msgstr "Billede uden buffer"
+
+msgid "Could not map the video frame"
+msgstr "Kunne ikke mappe videobilledet"
+
+msgid "RGB plane: {err}"
+msgstr "RGB-plan: {err}"
+
+msgid "Truncated RGB frame"
+msgstr "Afkortet RGB-billede"
+
+msgid "WebP encoding failed: {err}"
+msgstr "WebP-kodning mislykkedes: {err}"
+
+msgid "Could not create {path}: {err}"
+msgstr "Kunne ikke oprette {path}: {err}"
+
+msgid "Could not write {path}: {err}"
+msgstr "Kunne ikke skrive {path}: {err}"
+
+msgid "Could not save {path}: {err}"
+msgstr "Kunne ikke gemme {path}: {err}"
+
+msgid "No frame received from the webcam for the photo"
+msgstr "Intet billede modtaget fra webkameraet til fotoet"
+
+msgid "GStreamer bus not available"
+msgstr "GStreamer-bussen er ikke tilgængelig"
+
+msgid "Timeout while finalizing the video"
+msgstr "Timeout under afslutning af videoen"
+
+msgid "GStreamer element “{factory}” not available: {err}"
+msgstr "GStreamer-elementet “{factory}” er ikke tilgængeligt: {err}"
+
+msgid "Could not add “{name}” to the pipeline: {err}"
+msgstr "Kunne ikke tilføje “{name}” til pipeline: {err}"
+
+msgid "GStreamer link failed: {source} → {sink}"
+msgstr "GStreamer-forbindelse mislykkedes: {source} → {sink}"
+
+msgid "Could not add the video source: {err}"
+msgstr "Kunne ikke tilføje videokilden: {err}"
+
+msgid "The GStreamer sink did not provide a GTK widget"
+msgstr "GStreamer-sinket gav ikke en GTK-widget"
+
+msgid "appsink not available: {err}"
+msgstr "appsink er ikke tilgængelig: {err}"
+
+msgid "Could not add appsink: {err}"
+msgstr "Kunne ikke tilføje appsink: {err}"
+
+msgid "Invalid appsink"
+msgstr "Ugyldig appsink"
+
+msgid "webmmux did not provide the video pad"
+msgstr "webmmux gav ingen videopad"
+
+msgid "Video queue has no src pad"
+msgstr "Videokøen har ingen src-pad"
+
+msgid "Could not link video to webmmux: {err}"
+msgstr "Kunne ikke forbinde video med webmmux: {err}"
+
+msgid "Could not add the audio source: {err}"
+msgstr "Kunne ikke tilføje lydkilden: {err}"
+
+msgid "webmmux did not provide the audio pad"
+msgstr "webmmux gav ingen lydpad"
+
+msgid "Audio queue has no src pad"
+msgstr "Lydkøen har ingen src-pad"
+
+msgid "Could not link audio to webmmux: {err}"
+msgstr "Kunne ikke forbinde lyd med webmmux: {err}"
+
+msgid "Lossless"
+msgstr "Tabsfri"
+
+msgid "Lossy"
+msgstr "Med tab"
+
+msgid "Choose folder…"
+msgstr "Vælg mappe…"
+
+msgid "Automatic (recommended)"
+msgstr "Automatisk (anbefalet)"
+
+msgid "Preferences — easyCamera"
+msgstr "Indstillinger — easyCamera"
+
+msgid "Cancel"
+msgstr "Annuller"
+
+msgid "Save"
+msgstr "Gem"
+
+msgid "Sources"
+msgstr "Kilder"
+
+msgid "Automatic detection"
+msgstr "Automatisk registrering"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Resolution"
+msgstr "Opløsning"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Capture and saving"
+msgstr "Fang og gem"
+
+msgid "seconds (0 = no countdown)"
+msgstr "sekunder (0 = ingen nedtælling)"
+
+msgid "Photo countdown"
+msgstr "Nedtælling for foto"
+
+msgid "Photos folder"
+msgstr "Mappe til fotos"
+
+msgid "Videos folder"
+msgstr "Mappe til videoer"
+
+msgid "WebP photos"
+msgstr "WebP-fotos"
+
+msgid "Compression"
+msgstr "Komprimering"
+
+msgid "Quality (1–100)"
+msgstr "Kvalitet (1–100)"
+
+msgid "Lossless uses WebP VP8L (bit-exact RGB). Lossy uses VP8 with the selected quality."
+msgstr "Tabsfri bruger WebP VP8L (bitpræcis RGB). Med tab bruger VP8 med den valgte kvalitet."
+
+msgid "AV1 video (WebM)"
+msgstr "AV1-video (WebM)"
+
+msgid "Level (quantizer 0–63)"
+msgstr "Niveau (kvantiserer 0–63)"
+
+msgid "0 = slower and better, 5 = faster"
+msgstr "0 = langsommere og bedre, 5 = hurtigere"
+
+msgid "Encoding speed (0–5)"
+msgstr "Kodningshastighed (0–5)"
+
+msgid "Lossless sets the AV1 quantizer to 0 (mathematically lossless, much larger files). With lossy compression, lower levels mean higher quality; 30–35 is a good compromise."
+msgstr "Tabsfri sætter AV1-kvantisereren til 0 (matematisk tabsfri, meget større filer). Ved komprimering med tab betyder lavere niveauer højere kvalitet; 30–35 er et godt kompromis."
+
+msgid "Opus audio (WebM)"
+msgstr "Opus-lyd (WebM)"
+
+msgid "Maximum quality (510 kbit/s)"
+msgstr "Maksimal kvalitet (510 kbit/s)"
+
+msgid "Lossy (custom bitrate)"
+msgstr "Med tab (brugerdefineret bitrate)"
+
+msgid "Mode"
+msgstr "Tilstand"
+
+msgid "Bitrate (32–510 kbit/s)"
+msgstr "Bitrate (32–510 kbit/s)"
+
+msgid "Complexity (0–10)"
+msgstr "Kompleksitet (0–10)"
+
+msgid "Opus is a lossy codec: “maximum quality” uses the 510 kbit/s stereo transparent preset (VBR, complexity 10). There is no true lossless Opus."
+msgstr "Opus er en codec med tab: “maksimal kvalitet” bruger den transparente forudindstilling 510 kbit/s stereo (VBR, kompleksitet 10). Der findes ingen helt tabsfri Opus."
+
+msgid "Error"
+msgstr "Fejl"
+
+msgid "Open"
+msgstr "Åbn"
+
+msgid "Save As…"
+msgstr "Gem som…"
+
+msgid "Delete"
+msgstr "Slet"
+
+msgid "Delete “{name}”?"
+msgstr "Slet “{name}”?"
+
+msgid "This action cannot be undone."
+msgstr "Denne handling kan ikke fortrydes."
+
+msgid "Could not open the file: {err}"
+msgstr "Kunne ikke åbne filen: {err}"
+
+msgid "Could not save the file: {err}"
+msgstr "Kunne ikke gemme filen: {err}"
+
+msgid "Could not delete the file: {err}"
+msgstr "Kunne ikke slette filen: {err}"
+
+msgid "Initial setup"
+msgstr "Første opsætning"
+
+msgid "Choose the default sources and folders. You can change them later from Settings."
+msgstr "Vælg standardkilderne og -mapperne. Du kan ændre dem senere i Indstillinger."
+
+msgid "Start"
+msgstr "Start"
+
+msgid "Show framerate"
+msgstr "Vis billedhastighed"
+
+msgid "General"
+msgstr "Generelt"
+
+msgid "Codec"
+msgstr "Codec"
+
+msgid "Device"
+msgstr "Enhed"
+
+msgid "Audio"
+msgstr "Lyd"

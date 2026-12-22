@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easy-camera 0.1.0\n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: easyCamera translators\n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: easy-camera\n"
+
+msgid "easyCamera"
+msgstr "easyCamera"
+
+msgid "Detecting devices…"
+msgstr "正在检测设备…"
+
+msgid "Looking for cameras and microphones."
+msgstr "正在查找摄像头和麦克风。"
+
+msgid "File"
+msgstr "文件"
+
+msgid "Quit"
+msgstr "退出"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "Settings…"
+msgstr "设置…"
+
+msgid "View"
+msgstr "视图"
+
+msgid "Gallery"
+msgstr "图库"
+
+msgid "Fullscreen"
+msgstr "全屏"
+
+msgid "No camera detected"
+msgstr "未检测到摄像头"
+
+msgid "Connect a webcam and restart the application, or press S (or open Settings from the menu bar) to configure a source."
+msgstr "请连接摄像头并重启应用，或按 S（或从菜单栏打开设置）来配置来源。"
+
+msgid "Could not prepare the preview"
+msgstr "无法准备预览"
+
+msgid "Could not create folder"
+msgstr "无法创建文件夹"
+
+msgid "No camera is available for recording."
+msgstr "没有可用于录制的摄像头。"
+
+msgid "No microphone detected. Connect a microphone, select one in Settings, or record a video without audio."
+msgstr "未检测到麦克风。请连接麦克风、在设置中选择一个，或录制无音频的视频。"
+
+msgid "Could not prepare the recording"
+msgstr "无法准备录制"
+
+msgid "Could not start the recording."
+msgstr "无法开始录制。"
+
+msgid "Recording interrupted before it started"
+msgstr "录制在开始前被中断"
+
+msgid "Video file not found ({path}): {err}"
+msgstr "未找到视频文件（{path}）：{err}"
+
+msgid "The recording is empty: no frames received"
+msgstr "录制内容为空：未收到任何帧"
+
+msgid "Could not save the settings"
+msgstr "无法保存设置"
+
+msgid "Photo capture failed"
+msgstr "拍照失败"
+
+msgid "Recording failed"
+msgstr "录制失败"
+
+msgid "Webcam error"
+msgstr "摄像头错误"
+
+msgid "Recording error"
+msgstr "录制时出错"
+
+msgid "Could not open “{name}”: {err}"
+msgstr "无法打开“{name}”：{err}"
+
+msgid "No photos or videos yet."
+msgstr "还没有照片或视频。"
+
+msgid "Photo"
+msgstr "照片"
+
+msgid "Video"
+msgstr "视频"
+
+msgid "Frame without caps"
+msgstr "没有 caps 的帧"
+
+msgid "Invalid video caps: {err}"
+msgstr "无效的视频 caps：{err}"
+
+msgid "Unexpected video format: {format:?} (expected RGB)"
+msgstr "意外的视频格式：{format:?}（应为 RGB）"
+
+msgid "Negative video stride not supported"
+msgstr "不支持负的视频步幅"
+
+msgid "Video stride shorter than the row"
+msgstr "视频步幅短于行宽"
+
+msgid "Frame without buffer"
+msgstr "没有缓冲区的帧"
+
+msgid "Could not map the video frame"
+msgstr "无法映射视频帧"
+
+msgid "RGB plane: {err}"
+msgstr "RGB 平面：{err}"
+
+msgid "Truncated RGB frame"
+msgstr "截断的 RGB 帧"
+
+msgid "WebP encoding failed: {err}"
+msgstr "WebP 编码失败：{err}"
+
+msgid "Could not create {path}: {err}"
+msgstr "无法创建 {path}：{err}"
+
+msgid "Could not write {path}: {err}"
+msgstr "无法写入 {path}：{err}"
+
+msgid "Could not save {path}: {err}"
+msgstr "无法保存 {path}：{err}"
+
+msgid "No frame received from the webcam for the photo"
+msgstr "未从摄像头收到用于拍照的帧"
+
+msgid "GStreamer bus not available"
+msgstr "GStreamer 总线不可用"
+
+msgid "Timeout while finalizing the video"
+msgstr "完成视频时超时"
+
+msgid "GStreamer element “{factory}” not available: {err}"
+msgstr "GStreamer 元素“{factory}”不可用：{err}"
+
+msgid "Could not add “{name}” to the pipeline: {err}"
+msgstr "无法将“{name}”添加到管道：{err}"
+
+msgid "GStreamer link failed: {source} → {sink}"
+msgstr "GStreamer 链接失败：{source} → {sink}"
+
+msgid "Could not add the video source: {err}"
+msgstr "无法添加视频来源：{err}"
+
+msgid "The GStreamer sink did not provide a GTK widget"
+msgstr "GStreamer 接收器未提供 GTK 控件"
+
+msgid "appsink not available: {err}"
+msgstr "appsink 不可用：{err}"
+
+msgid "Could not add appsink: {err}"
+msgstr "无法添加 appsink：{err}"
+
+msgid "Invalid appsink"
+msgstr "无效的 appsink"
+
+msgid "webmmux did not provide the video pad"
+msgstr "webmmux 未提供视频 pad"
+
+msgid "Video queue has no src pad"
+msgstr "视频队列没有 src pad"
+
+msgid "Could not link video to webmmux: {err}"
+msgstr "无法将视频链接到 webmmux：{err}"
+
+msgid "Could not add the audio source: {err}"
+msgstr "无法添加音频来源：{err}"
+
+msgid "webmmux did not provide the audio pad"
+msgstr "webmmux 未提供音频 pad"
+
+msgid "Audio queue has no src pad"
+msgstr "音频队列没有 src pad"
+
+msgid "Could not link audio to webmmux: {err}"
+msgstr "无法将音频链接到 webmmux：{err}"
+
+msgid "Lossless"
+msgstr "无损"
+
+msgid "Lossy"
+msgstr "有损"
+
+msgid "Choose folder…"
+msgstr "选择文件夹…"
+
+msgid "Automatic (recommended)"
+msgstr "自动（推荐）"
+
+msgid "Preferences — easyCamera"
+msgstr "设置 — easyCamera"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Sources"
+msgstr "来源"
+
+msgid "Automatic detection"
+msgstr "自动检测"
+
+msgid "Camera"
+msgstr "摄像头"
+
+msgid "Resolution"
+msgstr "分辨率"
+
+msgid "Microphone"
+msgstr "麦克风"
+
+msgid "Capture and saving"
+msgstr "拍摄与保存"
+
+msgid "seconds (0 = no countdown)"
+msgstr "秒（0 = 不倒数）"
+
+msgid "Photo countdown"
+msgstr "拍照倒数"
+
+msgid "Photos folder"
+msgstr "照片文件夹"
+
+msgid "Videos folder"
+msgstr "视频文件夹"
+
+msgid "WebP photos"
+msgstr "WebP 照片"
+
+msgid "Compression"
+msgstr "压缩"
+
+msgid "Quality (1–100)"
+msgstr "质量（1–100）"
+
+msgid "Lossless uses WebP VP8L (bit-exact RGB). Lossy uses VP8 with the selected quality."
+msgstr "无损使用 WebP VP8L（逐位精确 RGB）。有损使用 VP8 和所选质量。"
+
+msgid "AV1 video (WebM)"
+msgstr "AV1 视频（WebM）"
+
+msgid "Level (quantizer 0–63)"
+msgstr "级别（量化器 0–63）"
+
+msgid "0 = slower and better, 5 = faster"
+msgstr "0 = 更慢更好，5 = 更快"
+
+msgid "Encoding speed (0–5)"
+msgstr "编码速度（0–5）"
+
+msgid "Lossless sets the AV1 quantizer to 0 (mathematically lossless, much larger files). With lossy compression, lower levels mean higher quality; 30–35 is a good compromise."
+msgstr "无损将 AV1 量化器设为 0（数学无损，文件大得多）。有损压缩时，级别越低质量越高；30–35 是不错的折中。"
+
+msgid "Opus audio (WebM)"
+msgstr "Opus 音频（WebM）"
+
+msgid "Maximum quality (510 kbit/s)"
+msgstr "最高质量（510 kbit/s）"
+
+msgid "Lossy (custom bitrate)"
+msgstr "有损（自定义比特率）"
+
+msgid "Mode"
+msgstr "模式"
+
+msgid "Bitrate (32–510 kbit/s)"
+msgstr "比特率（32–510 kbit/s）"
+
+msgid "Complexity (0–10)"
+msgstr "复杂度（0–10）"
+
+msgid "Opus is a lossy codec: “maximum quality” uses the 510 kbit/s stereo transparent preset (VBR, complexity 10). There is no true lossless Opus."
+msgstr "Opus 是有损编解码器：“最高质量”使用 510 kbit/s 立体声透明预设（VBR，复杂度 10）。不存在真正无损的 Opus。"
+
+msgid "Error"
+msgstr "错误"
+
+msgid "Open"
+msgstr "打开"
+
+msgid "Save As…"
+msgstr "另存为…"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Delete “{name}”?"
+msgstr "删除“{name}”？"
+
+msgid "This action cannot be undone."
+msgstr "此操作无法撤销。"
+
+msgid "Could not open the file: {err}"
+msgstr "无法打开文件：{err}"
+
+msgid "Could not save the file: {err}"
+msgstr "无法保存文件：{err}"
+
+msgid "Could not delete the file: {err}"
+msgstr "无法删除文件：{err}"
+
+msgid "Initial setup"
+msgstr "初始设置"
+
+msgid "Choose the default sources and folders. You can change them later from Settings."
+msgstr "选择默认的来源和文件夹。之后可以在设置中更改。"
+
+msgid "Start"
+msgstr "开始"
+
+msgid "Show framerate"
+msgstr "显示帧率"
+
+msgid "General"
+msgstr "通用"
+
+msgid "Codec"
+msgstr "编解码器"
+
+msgid "Device"
+msgstr "设备"
+
+msgid "Audio"
+msgstr "音频"

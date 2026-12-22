@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easy-camera 0.1.0\n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: easyCamera translators\n"
+"Language-Team: Portuguese\n"
+"Language: pt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: easy-camera\n"
+
+msgid "easyCamera"
+msgstr "easyCamera"
+
+msgid "Detecting devices…"
+msgstr "A detetar dispositivos…"
+
+msgid "Looking for cameras and microphones."
+msgstr "A procurar câmaras e microfones."
+
+msgid "File"
+msgstr "Ficheiro"
+
+msgid "Quit"
+msgstr "Sair"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Settings…"
+msgstr "Definições…"
+
+msgid "View"
+msgstr "Ver"
+
+msgid "Gallery"
+msgstr "Galeria"
+
+msgid "Fullscreen"
+msgstr "Ecrã inteiro"
+
+msgid "No camera detected"
+msgstr "Nenhuma câmara detetada"
+
+msgid "Connect a webcam and restart the application, or press S (or open Settings from the menu bar) to configure a source."
+msgstr "Ligue uma webcam e reinicie a aplicação, ou prima S (ou abra Definições na barra de menus) para configurar uma fonte."
+
+msgid "Could not prepare the preview"
+msgstr "Não foi possível preparar a pré-visualização"
+
+msgid "Could not create folder"
+msgstr "Não foi possível criar a pasta"
+
+msgid "No camera is available for recording."
+msgstr "Nenhuma câmara disponível para gravação."
+
+msgid "No microphone detected. Connect a microphone, select one in Settings, or record a video without audio."
+msgstr "Nenhum microfone detetado. Ligue um microfone, selecione-o nas Definições ou grave um vídeo sem áudio."
+
+msgid "Could not prepare the recording"
+msgstr "Não foi possível preparar a gravação"
+
+msgid "Could not start the recording."
+msgstr "Não foi possível iniciar a gravação."
+
+msgid "Recording interrupted before it started"
+msgstr "Gravação interrompida antes de começar"
+
+msgid "Video file not found ({path}): {err}"
+msgstr "Ficheiro de vídeo não encontrado ({path}): {err}"
+
+msgid "The recording is empty: no frames received"
+msgstr "A gravação está vazia: nenhum fotograma recebido"
+
+msgid "Could not save the settings"
+msgstr "Não foi possível guardar as definições"
+
+msgid "Photo capture failed"
+msgstr "Falha ao capturar a foto"
+
+msgid "Recording failed"
+msgstr "Falha na gravação"
+
+msgid "Webcam error"
+msgstr "Erro da webcam"
+
+msgid "Recording error"
+msgstr "Erro durante a gravação"
+
+msgid "Could not open “{name}”: {err}"
+msgstr "Não foi possível abrir «{name}»: {err}"
+
+msgid "No photos or videos yet."
+msgstr "Ainda não há fotos nem vídeos."
+
+msgid "Photo"
+msgstr "Foto"
+
+msgid "Video"
+msgstr "Vídeo"
+
+msgid "Frame without caps"
+msgstr "Fotograma sem caps"
+
+msgid "Invalid video caps: {err}"
+msgstr "Caps de vídeo inválidas: {err}"
+
+msgid "Unexpected video format: {format:?} (expected RGB)"
+msgstr "Formato de vídeo inesperado: {format:?} (esperado RGB)"
+
+msgid "Negative video stride not supported"
+msgstr "Stride de vídeo negativo não suportado"
+
+msgid "Video stride shorter than the row"
+msgstr "Stride de vídeo mais curto que a linha"
+
+msgid "Frame without buffer"
+msgstr "Fotograma sem memória intermédia"
+
+msgid "Could not map the video frame"
+msgstr "Não foi possível mapear o fotograma de vídeo"
+
+msgid "RGB plane: {err}"
+msgstr "Plano RGB: {err}"
+
+msgid "Truncated RGB frame"
+msgstr "Fotograma RGB truncado"
+
+msgid "WebP encoding failed: {err}"
+msgstr "Falha na codificação WebP: {err}"
+
+msgid "Could not create {path}: {err}"
+msgstr "Não foi possível criar {path}: {err}"
+
+msgid "Could not write {path}: {err}"
+msgstr "Não foi possível escrever {path}: {err}"
+
+msgid "Could not save {path}: {err}"
+msgstr "Não foi possível guardar {path}: {err}"
+
+msgid "No frame received from the webcam for the photo"
+msgstr "Nenhum fotograma recebido da webcam para a foto"
+
+msgid "GStreamer bus not available"
+msgstr "Autocarro GStreamer indisponível"
+
+msgid "Timeout while finalizing the video"
+msgstr "Tempo limite ao finalizar o vídeo"
+
+msgid "GStreamer element “{factory}” not available: {err}"
+msgstr "Elemento GStreamer «{factory}» indisponível: {err}"
+
+msgid "Could not add “{name}” to the pipeline: {err}"
+msgstr "Não foi possível adicionar «{name}» à pipeline: {err}"
+
+msgid "GStreamer link failed: {source} → {sink}"
+msgstr "Falha na ligação GStreamer: {source} → {sink}"
+
+msgid "Could not add the video source: {err}"
+msgstr "Não foi possível adicionar a fonte de vídeo: {err}"
+
+msgid "The GStreamer sink did not provide a GTK widget"
+msgstr "O sink GStreamer não forneceu um widget GTK"
+
+msgid "appsink not available: {err}"
+msgstr "appsink indisponível: {err}"
+
+msgid "Could not add appsink: {err}"
+msgstr "Não foi possível adicionar appsink: {err}"
+
+msgid "Invalid appsink"
+msgstr "appsink inválido"
+
+msgid "webmmux did not provide the video pad"
+msgstr "webmmux não forneceu o pad de vídeo"
+
+msgid "Video queue has no src pad"
+msgstr "A fila de vídeo não tem pad src"
+
+msgid "Could not link video to webmmux: {err}"
+msgstr "Falha ao ligar o vídeo ao webmmux: {err}"
+
+msgid "Could not add the audio source: {err}"
+msgstr "Não foi possível adicionar a fonte de áudio: {err}"
+
+msgid "webmmux did not provide the audio pad"
+msgstr "webmmux não forneceu o pad de áudio"
+
+msgid "Audio queue has no src pad"
+msgstr "A fila de áudio não tem pad src"
+
+msgid "Could not link audio to webmmux: {err}"
+msgstr "Falha ao ligar o áudio ao webmmux: {err}"
+
+msgid "Lossless"
+msgstr "Sem perdas"
+
+msgid "Lossy"
+msgstr "Com perdas"
+
+msgid "Choose folder…"
+msgstr "Escolher pasta…"
+
+msgid "Automatic (recommended)"
+msgstr "Automática (recomendada)"
+
+msgid "Preferences — easyCamera"
+msgstr "Definições — easyCamera"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Sources"
+msgstr "Fontes"
+
+msgid "Automatic detection"
+msgstr "Deteção automática"
+
+msgid "Camera"
+msgstr "Câmara"
+
+msgid "Resolution"
+msgstr "Resolução"
+
+msgid "Microphone"
+msgstr "Microfone"
+
+msgid "Capture and saving"
+msgstr "Captura e gravação"
+
+msgid "seconds (0 = no countdown)"
+msgstr "segundos (0 = sem contagem decrescente)"
+
+msgid "Photo countdown"
+msgstr "Contagem decrescente da foto"
+
+msgid "Photos folder"
+msgstr "Pasta de fotos"
+
+msgid "Videos folder"
+msgstr "Pasta de vídeos"
+
+msgid "WebP photos"
+msgstr "Fotos WebP"
+
+msgid "Compression"
+msgstr "Compressão"
+
+msgid "Quality (1–100)"
+msgstr "Qualidade (1–100)"
+
+msgid "Lossless uses WebP VP8L (bit-exact RGB). Lossy uses VP8 with the selected quality."
+msgstr "Sem perdas usa WebP VP8L (RGB exato). Com perdas usa VP8 com a qualidade escolhida."
+
+msgid "AV1 video (WebM)"
+msgstr "Vídeo AV1 (WebM)"
+
+msgid "Level (quantizer 0–63)"
+msgstr "Nível (quantizador 0–63)"
+
+msgid "0 = slower and better, 5 = faster"
+msgstr "0 = mais lento e melhor, 5 = mais rápido"
+
+msgid "Encoding speed (0–5)"
+msgstr "Velocidade de codificação (0–5)"
+
+msgid "Lossless sets the AV1 quantizer to 0 (mathematically lossless, much larger files). With lossy compression, lower levels mean higher quality; 30–35 is a good compromise."
+msgstr "Sem perdas define o quantizador AV1 para 0 (sem perdas matemáticas, ficheiros muito maiores). Com perdas, níveis mais baixos significam maior qualidade; 30–35 é um bom compromisso."
+
+msgid "Opus audio (WebM)"
+msgstr "Áudio Opus (WebM)"
+
+msgid "Maximum quality (510 kbit/s)"
+msgstr "Qualidade máxima (510 kbit/s)"
+
+msgid "Lossy (custom bitrate)"
+msgstr "Com perdas (taxa personalizada)"
+
+msgid "Mode"
+msgstr "Modo"
+
+msgid "Bitrate (32–510 kbit/s)"
+msgstr "Taxa de bits (32–510 kbit/s)"
+
+msgid "Complexity (0–10)"
+msgstr "Complexidade (0–10)"
+
+msgid "Opus is a lossy codec: “maximum quality” uses the 510 kbit/s stereo transparent preset (VBR, complexity 10). There is no true lossless Opus."
+msgstr "Opus é um codec com perdas: «qualidade máxima» usa a predefinição transparente de 510 kbit/s estéreo (VBR, complexidade 10). Não existe um Opus verdadeiramente sem perdas."
+
+msgid "Error"
+msgstr "Erro"
+
+msgid "Open"
+msgstr "Abrir"
+
+msgid "Save As…"
+msgstr "Guardar como…"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "Delete “{name}”?"
+msgstr "Eliminar «{name}»?"
+
+msgid "This action cannot be undone."
+msgstr "Esta ação não pode ser anulada."
+
+msgid "Could not open the file: {err}"
+msgstr "Não foi possível abrir o ficheiro: {err}"
+
+msgid "Could not save the file: {err}"
+msgstr "Não foi possível guardar o ficheiro: {err}"
+
+msgid "Could not delete the file: {err}"
+msgstr "Não foi possível eliminar o ficheiro: {err}"
+
+msgid "Initial setup"
+msgstr "Configuração inicial"
+
+msgid "Choose the default sources and folders. You can change them later from Settings."
+msgstr "Escolha as fontes e pastas predefinidas. Pode alterá-las mais tarde nas Definições."
+
+msgid "Start"
+msgstr "Iniciar"
+
+msgid "Show framerate"
+msgstr "Mostrar taxa de fotogramas"
+
+msgid "General"
+msgstr "Geral"
+
+msgid "Codec"
+msgstr "Codec"
+
+msgid "Device"
+msgstr "Dispositivo"
+
+msgid "Audio"
+msgstr "Áudio"

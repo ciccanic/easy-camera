@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easy-camera 0.1.0\n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: easyCamera translators\n"
+"Language-Team: Thai\n"
+"Language: th\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: easy-camera\n"
+
+msgid "easyCamera"
+msgstr "easyCamera"
+
+msgid "Detecting devices…"
+msgstr "กำลังตรวจหาอุปกรณ์…"
+
+msgid "Looking for cameras and microphones."
+msgstr "กำลังค้นหากล้องและไมโครโฟน"
+
+msgid "File"
+msgstr "ไฟล์"
+
+msgid "Quit"
+msgstr "ออก"
+
+msgid "Edit"
+msgstr "แก้ไข"
+
+msgid "Settings…"
+msgstr "การตั้งค่า…"
+
+msgid "View"
+msgstr "มุมมอง"
+
+msgid "Gallery"
+msgstr "แกลเลอรี"
+
+msgid "Fullscreen"
+msgstr "เต็มหน้าจอ"
+
+msgid "No camera detected"
+msgstr "ไม่พบกล้อง"
+
+msgid "Connect a webcam and restart the application, or press S (or open Settings from the menu bar) to configure a source."
+msgstr "เชื่อมต่อเว็บแคมแล้วรีสตาร์ตแอปพลิเคชัน หรือกด S (หรือเปิดการตั้งค่าจากแถบเมนู) เพื่อกำหนดแหล่งที่มา"
+
+msgid "Could not prepare the preview"
+msgstr "ไม่สามารถเตรียมตัวอย่างได้"
+
+msgid "Could not create folder"
+msgstr "ไม่สามารถสร้างโฟลเดอร์ได้"
+
+msgid "No camera is available for recording."
+msgstr "ไม่มีกล้องที่ใช้บันทึกได้"
+
+msgid "No microphone detected. Connect a microphone, select one in Settings, or record a video without audio."
+msgstr "ไม่พบไมโครโฟน เชื่อมต่อไมโครโฟน เลือกในหน้าการตั้งค่า หรือบันทึกวิดีโอโดยไม่มีเสียง"
+
+msgid "Could not prepare the recording"
+msgstr "ไม่สามารถเตรียมการบันทึกได้"
+
+msgid "Could not start the recording."
+msgstr "ไม่สามารถเริ่มการบันทึกได้"
+
+msgid "Recording interrupted before it started"
+msgstr "การบันทึกถูกขัดจังหวะก่อนเริ่ม"
+
+msgid "Video file not found ({path}): {err}"
+msgstr "ไม่พบไฟล์วิดีโอ ({path}): {err}"
+
+msgid "The recording is empty: no frames received"
+msgstr "การบันทึกว่างเปล่า: ไม่ได้รับเฟรมใดๆ"
+
+msgid "Could not save the settings"
+msgstr "ไม่สามารถบันทึกการตั้งค่าได้"
+
+msgid "Photo capture failed"
+msgstr "ถ่ายภาพไม่สำเร็จ"
+
+msgid "Recording failed"
+msgstr "บันทึกไม่สำเร็จ"
+
+msgid "Webcam error"
+msgstr "ข้อผิดพลาดของเว็บแคม"
+
+msgid "Recording error"
+msgstr "ข้อผิดพลาดระหว่างบันทึก"
+
+msgid "Could not open “{name}”: {err}"
+msgstr "ไม่สามารถเปิด “{name}”: {err}"
+
+msgid "No photos or videos yet."
+msgstr "ยังไม่มีรูปภาพหรือวิดีโอ"
+
+msgid "Photo"
+msgstr "รูปภาพ"
+
+msgid "Video"
+msgstr "วิดีโอ"
+
+msgid "Frame without caps"
+msgstr "เฟรมไม่มี caps"
+
+msgid "Invalid video caps: {err}"
+msgstr "caps วิดีโอไม่ถูกต้อง: {err}"
+
+msgid "Unexpected video format: {format:?} (expected RGB)"
+msgstr "รูปแบบวิดีโอไม่คาดคิด: {format:?} (คาดว่า RGB)"
+
+msgid "Negative video stride not supported"
+msgstr "ไม่รองรับ stride วิดีโอค่าลบ"
+
+msgid "Video stride shorter than the row"
+msgstr "stride วิดีโอสั้นกว่าแถว"
+
+msgid "Frame without buffer"
+msgstr "เฟรมไม่มีบัฟเฟอร์"
+
+msgid "Could not map the video frame"
+msgstr "ไม่สามารถแมปเฟรมวิดีโอได้"
+
+msgid "RGB plane: {err}"
+msgstr "ระนาบ RGB: {err}"
+
+msgid "Truncated RGB frame"
+msgstr "เฟรม RGB ถูกตัด"
+
+msgid "WebP encoding failed: {err}"
+msgstr "การเข้ารหัส WebP ล้มเหลว: {err}"
+
+msgid "Could not create {path}: {err}"
+msgstr "ไม่สามารถสร้าง {path}: {err}"
+
+msgid "Could not write {path}: {err}"
+msgstr "ไม่สามารถเขียน {path}: {err}"
+
+msgid "Could not save {path}: {err}"
+msgstr "ไม่สามารถบันทึก {path}: {err}"
+
+msgid "No frame received from the webcam for the photo"
+msgstr "ไม่ได้รับเฟรมจากเว็บแคมสำหรับรูปภาพ"
+
+msgid "GStreamer bus not available"
+msgstr "ไม่สามารถใช้บัส GStreamer ได้"
+
+msgid "Timeout while finalizing the video"
+msgstr "หมดเวลาระหว่างการทำให้วิดีโอเสร็จสมบูรณ์"
+
+msgid "GStreamer element “{factory}” not available: {err}"
+msgstr "ไม่สามารถใช้ส่วนประกอบ GStreamer “{factory}” ได้: {err}"
+
+msgid "Could not add “{name}” to the pipeline: {err}"
+msgstr "ไม่สามารถเพิ่ม “{name}” ลงในไปป์ไลน์ได้: {err}"
+
+msgid "GStreamer link failed: {source} → {sink}"
+msgstr "การเชื่อมโยง GStreamer ล้มเหลว: {source} → {sink}"
+
+msgid "Could not add the video source: {err}"
+msgstr "ไม่สามารถเพิ่มแหล่งวิดีโอได้: {err}"
+
+msgid "The GStreamer sink did not provide a GTK widget"
+msgstr "ซิงก์ GStreamer ไม่ได้ 제공 GTK widget"
+
+msgid "appsink not available: {err}"
+msgstr "ไม่สามารถใช้ appsink ได้: {err}"
+
+msgid "Could not add appsink: {err}"
+msgstr "ไม่สามารถเพิ่ม appsink ได้: {err}"
+
+msgid "Invalid appsink"
+msgstr "appsink ไม่ถูกต้อง"
+
+msgid "webmmux did not provide the video pad"
+msgstr "webmmux ไม่ได้ 제공 pad วิดีโอ"
+
+msgid "Video queue has no src pad"
+msgstr "คิววิดีโอไม่มี pad src"
+
+msgid "Could not link video to webmmux: {err}"
+msgstr "ไม่สามารถเชื่อมวิดีโอกับ webmmux ได้: {err}"
+
+msgid "Could not add the audio source: {err}"
+msgstr "ไม่สามารถเพิ่มแหล่งเสียงได้: {err}"
+
+msgid "webmmux did not provide the audio pad"
+msgstr "webmmux ไม่ได้มี pad เสียง"
+
+msgid "Audio queue has no src pad"
+msgstr "คิวเสียงไม่มี pad src"
+
+msgid "Could not link audio to webmmux: {err}"
+msgstr "ไม่สามารถเชื่อมเสียงกับ webmmux ได้: {err}"
+
+msgid "Lossless"
+msgstr "ไม่สูญเสีย"
+
+msgid "Lossy"
+msgstr "มีการสูญเสีย"
+
+msgid "Choose folder…"
+msgstr "เลือกโฟลเดอร์…"
+
+msgid "Automatic (recommended)"
+msgstr "อัตโนมัติ (แนะนำ)"
+
+msgid "Preferences — easyCamera"
+msgstr "การตั้งค่า — easyCamera"
+
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+msgid "Save"
+msgstr "บันทึก"
+
+msgid "Sources"
+msgstr "แหล่งที่มา"
+
+msgid "Automatic detection"
+msgstr "ตรวจหาอัตโนมัติ"
+
+msgid "Camera"
+msgstr "กล้อง"
+
+msgid "Resolution"
+msgstr "ความละเอียด"
+
+msgid "Microphone"
+msgstr "ไมโครโฟน"
+
+msgid "Capture and saving"
+msgstr "การถ่ายและบันทึก"
+
+msgid "seconds (0 = no countdown)"
+msgstr "วินาที (0 = ไม่นับถอยหลัง)"
+
+msgid "Photo countdown"
+msgstr "นับถอยหลังถ่ายภาพ"
+
+msgid "Photos folder"
+msgstr "โฟลเดอร์รูปภาพ"
+
+msgid "Videos folder"
+msgstr "โฟลเดอร์วิดีโอ"
+
+msgid "WebP photos"
+msgstr "รูปภาพ WebP"
+
+msgid "Compression"
+msgstr "การบีบอัด"
+
+msgid "Quality (1–100)"
+msgstr "คุณภาพ (1–100)"
+
+msgid "Lossless uses WebP VP8L (bit-exact RGB). Lossy uses VP8 with the selected quality."
+msgstr "ไม่สูญเสียใช้ WebP VP8L (RGB แม่นยำระดับบิต) มีการสูญเสียใช้ VP8 ตามคุณภาพที่เลือก"
+
+msgid "AV1 video (WebM)"
+msgstr "วิดีโอ AV1 (WebM)"
+
+msgid "Level (quantizer 0–63)"
+msgstr "ระดับ (ตัวควอนไทซ์ 0–63)"
+
+msgid "0 = slower and better, 5 = faster"
+msgstr "0 = ช้ากว่าและดีกว่า, 5 = เร็วกว่า"
+
+msgid "Encoding speed (0–5)"
+msgstr "ความเร็วการเข้ารหัส (0–5)"
+
+msgid "Lossless sets the AV1 quantizer to 0 (mathematically lossless, much larger files). With lossy compression, lower levels mean higher quality; 30–35 is a good compromise."
+msgstr "ไม่สูญเสียตั้งตัวควอนไทซ์ AV1 เป็น 0 (ไม่สูญเสียทางคณิตศาสตร์ ไฟล์ใหญ่ขึ้นมาก) สำหรับการบีบอัดแบบสูญเสีย ระดับที่ต่ำกว่าหมายถึงคุณภาพที่สูงกว่า 30–35 เป็นจุดสมดุลที่ดี"
+
+msgid "Opus audio (WebM)"
+msgstr "เสียง Opus (WebM)"
+
+msgid "Maximum quality (510 kbit/s)"
+msgstr "คุณภาพสูงสุด (510 kbit/s)"
+
+msgid "Lossy (custom bitrate)"
+msgstr "มีการสูญเสีย (บิตเรตกำหนดเอง)"
+
+msgid "Mode"
+msgstr "โหมด"
+
+msgid "Bitrate (32–510 kbit/s)"
+msgstr "บิตเรต (32–510 kbit/s)"
+
+msgid "Complexity (0–10)"
+msgstr "ความซับซ้อน (0–10)"
+
+msgid "Opus is a lossy codec: “maximum quality” uses the 510 kbit/s stereo transparent preset (VBR, complexity 10). There is no true lossless Opus."
+msgstr "Opus เป็นตัวเข้ารหัสแบบสูญเสีย: “คุณภาพสูงสุด” ใช้ค่าที่ตั้งไว้ล่วงหน้าแบบโปร่งใส 510 kbit/s สเตอริโอ (VBR ความซับซ้อน 10) ไม่มี Opus แบบไม่สูญเสียอย่างแท้จริง"
+
+msgid "Error"
+msgstr "ข้อผิดพลาด"
+
+msgid "Open"
+msgstr "เปิด"
+
+msgid "Save As…"
+msgstr "บันทึกเป็น…"
+
+msgid "Delete"
+msgstr "ลบ"
+
+msgid "Delete “{name}”?"
+msgstr "ลบ “{name}” หรือไม่?"
+
+msgid "This action cannot be undone."
+msgstr "การกระทำนี้ไม่สามารถย้อนกลับได้"
+
+msgid "Could not open the file: {err}"
+msgstr "ไม่สามารถเปิดไฟล์ได้: {err}"
+
+msgid "Could not save the file: {err}"
+msgstr "ไม่สามารถบันทึกไฟล์ได้: {err}"
+
+msgid "Could not delete the file: {err}"
+msgstr "ไม่สามารถลบไฟล์ได้: {err}"
+
+msgid "Initial setup"
+msgstr "การตั้งค่าเริ่มต้น"
+
+msgid "Choose the default sources and folders. You can change them later from Settings."
+msgstr "เลือกแหล่งที่มาและโฟลเดอร์เริ่มต้น คุณสามารถเปลี่ยนได้ภายหลังในการตั้งค่า"
+
+msgid "Start"
+msgstr "เริ่ม"
+
+msgid "Show framerate"
+msgstr "แสดงอัตราเฟรม"
+
+msgid "General"
+msgstr "ทั่วไป"
+
+msgid "Codec"
+msgstr "โคเดก"
+
+msgid "Device"
+msgstr "อุปกรณ์"
+
+msgid "Audio"
+msgstr "เสียง"

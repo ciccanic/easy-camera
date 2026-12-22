@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easy-camera 0.1.0\n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: easyCamera translators\n"
+"Language-Team: Hindi\n"
+"Language: hi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: easy-camera\n"
+
+msgid "easyCamera"
+msgstr "easyCamera"
+
+msgid "Detecting devices…"
+msgstr "डिवाइस पहचाने जा रहे हैं…"
+
+msgid "Looking for cameras and microphones."
+msgstr "कैमरे और माइक्रोफ़ोन खोजे जा रहे हैं।"
+
+msgid "File"
+msgstr "फ़ाइल"
+
+msgid "Quit"
+msgstr "बाहर निकलें"
+
+msgid "Edit"
+msgstr "संपादित करें"
+
+msgid "Settings…"
+msgstr "सेटिंग्स…"
+
+msgid "View"
+msgstr "दृश्य"
+
+msgid "Gallery"
+msgstr "गैलरी"
+
+msgid "Fullscreen"
+msgstr "पूर्ण स्क्रीन"
+
+msgid "No camera detected"
+msgstr "कोई कैमरा नहीं मिला"
+
+msgid "Connect a webcam and restart the application, or press S (or open Settings from the menu bar) to configure a source."
+msgstr "वेबकैम कनेक्ट करें और ऐप को पुनः आरंभ करें, या स्रोत कॉन्फ़िगर करने के लिए S दबाएँ (या मेनू बार से सेटिंग्स खोलें)।"
+
+msgid "Could not prepare the preview"
+msgstr "पूर्वावलोकन तैयार नहीं हो सका"
+
+msgid "Could not create folder"
+msgstr "फ़ोल्डर नहीं बनाया जा सका"
+
+msgid "No camera is available for recording."
+msgstr "रिकॉर्डिंग के लिए कोई कैमरा उपलब्ध नहीं है।"
+
+msgid "No microphone detected. Connect a microphone, select one in Settings, or record a video without audio."
+msgstr "कोई माइक्रोफ़ोन नहीं मिला। माइक्रोफ़ोन कनेक्ट करें, सेटिंग्स में एक चुनें, या बिना ऑडियो के वीडियो रिकॉर्ड करें।"
+
+msgid "Could not prepare the recording"
+msgstr "रिकॉर्डिंग तैयार नहीं हो सकी"
+
+msgid "Could not start the recording."
+msgstr "रिकॉर्डिंग शुरू नहीं हो सकी।"
+
+msgid "Recording interrupted before it started"
+msgstr "रिकॉर्डिंग शुरू होने से पहले बाधित हुई"
+
+msgid "Video file not found ({path}): {err}"
+msgstr "वीडियो फ़ाइल नहीं मिली ({path}): {err}"
+
+msgid "The recording is empty: no frames received"
+msgstr "रिकॉर्डिंग खाली है: कोई फ़्रेम प्राप्त नहीं हुआ"
+
+msgid "Could not save the settings"
+msgstr "सेटिंग्स सहेजी नहीं जा सकीं"
+
+msgid "Photo capture failed"
+msgstr "फ़ोटो कैप्चर विफल रहा"
+
+msgid "Recording failed"
+msgstr "रिकॉर्डिंग विफल रही"
+
+msgid "Webcam error"
+msgstr "वेबकैम त्रुटि"
+
+msgid "Recording error"
+msgstr "रिकॉर्डिंग के दौरान त्रुटि"
+
+msgid "Could not open “{name}”: {err}"
+msgstr "“{name}” नहीं खोला जा सका: {err}"
+
+msgid "No photos or videos yet."
+msgstr "अभी कोई फ़ोटो या वीडियो नहीं है।"
+
+msgid "Photo"
+msgstr "फ़ोटो"
+
+msgid "Video"
+msgstr "वीडियो"
+
+msgid "Frame without caps"
+msgstr "caps रहित फ़्रेम"
+
+msgid "Invalid video caps: {err}"
+msgstr "अमान्य वीडियो caps: {err}"
+
+msgid "Unexpected video format: {format:?} (expected RGB)"
+msgstr "अप्रत्याशित वीडियो प्रारूप: {format:?} (RGB अपेक्षित)"
+
+msgid "Negative video stride not supported"
+msgstr "ऋणात्मक वीडियो स्ट्राइड समर्थित नहीं है"
+
+msgid "Video stride shorter than the row"
+msgstr "वीडियो स्ट्राइड पंक्ति से छोटा है"
+
+msgid "Frame without buffer"
+msgstr "बफ़र रहित फ़्रेम"
+
+msgid "Could not map the video frame"
+msgstr "वीडियो फ़्रेम को मैप नहीं किया जा सका"
+
+msgid "RGB plane: {err}"
+msgstr "RGB प्लेन: {err}"
+
+msgid "Truncated RGB frame"
+msgstr "कटा हुआ RGB फ़्रेम"
+
+msgid "WebP encoding failed: {err}"
+msgstr "WebP एन्कोडिंग विफल: {err}"
+
+msgid "Could not create {path}: {err}"
+msgstr "{path} नहीं बनाया जा सका: {err}"
+
+msgid "Could not write {path}: {err}"
+msgstr "{path} में नहीं लिखा जा सका: {err}"
+
+msgid "Could not save {path}: {err}"
+msgstr "{path} सहेजा नहीं जा सका: {err}"
+
+msgid "No frame received from the webcam for the photo"
+msgstr "फ़ोटो के लिए वेबकैम से कोई फ़्रेम नहीं मिला"
+
+msgid "GStreamer bus not available"
+msgstr "GStreamer बस उपलब्ध नहीं है"
+
+msgid "Timeout while finalizing the video"
+msgstr "वीडियो को अंतिम रूप देते समय समय समाप्त"
+
+msgid "GStreamer element “{factory}” not available: {err}"
+msgstr "GStreamer तत्व “{factory}” उपलब्ध नहीं है: {err}"
+
+msgid "Could not add “{name}” to the pipeline: {err}"
+msgstr "“{name}” को पाइपलाइन में नहीं जोड़ा जा सका: {err}"
+
+msgid "GStreamer link failed: {source} → {sink}"
+msgstr "GStreamer लिंक विफल: {source} → {sink}"
+
+msgid "Could not add the video source: {err}"
+msgstr "वीडियो स्रोत नहीं जोड़ा जा सका: {err}"
+
+msgid "The GStreamer sink did not provide a GTK widget"
+msgstr "GStreamer सिंक ने GTK विजेट प्रदान नहीं किया"
+
+msgid "appsink not available: {err}"
+msgstr "appsink उपलब्ध नहीं है: {err}"
+
+msgid "Could not add appsink: {err}"
+msgstr "appsink नहीं जोड़ा जा सका: {err}"
+
+msgid "Invalid appsink"
+msgstr "अमान्य appsink"
+
+msgid "webmmux did not provide the video pad"
+msgstr "webmmux ने वीडियो पैड प्रदान नहीं किया"
+
+msgid "Video queue has no src pad"
+msgstr "वीडियो कतार में src पैड नहीं है"
+
+msgid "Could not link video to webmmux: {err}"
+msgstr "वीडियो को webmmux से लिंक नहीं किया जा सका: {err}"
+
+msgid "Could not add the audio source: {err}"
+msgstr "ऑडियो स्रोत नहीं जोड़ा जा सका: {err}"
+
+msgid "webmmux did not provide the audio pad"
+msgstr "webmmux ने ऑडियो पैड प्रदान नहीं किया"
+
+msgid "Audio queue has no src pad"
+msgstr "ऑडियो कतार में src पैड नहीं है"
+
+msgid "Could not link audio to webmmux: {err}"
+msgstr "ऑडियो को webmmux से लिंक नहीं किया जा सका: {err}"
+
+msgid "Lossless"
+msgstr "दोषरहित"
+
+msgid "Lossy"
+msgstr "हानिपूर्ण"
+
+msgid "Choose folder…"
+msgstr "फ़ोल्डर चुनें…"
+
+msgid "Automatic (recommended)"
+msgstr "स्वचालित (अनुशंसित)"
+
+msgid "Preferences — easyCamera"
+msgstr "सेटिंग्स — easyCamera"
+
+msgid "Cancel"
+msgstr "रद्द करें"
+
+msgid "Save"
+msgstr "सहेजें"
+
+msgid "Sources"
+msgstr "स्रोत"
+
+msgid "Automatic detection"
+msgstr "स्वचालित पहचान"
+
+msgid "Camera"
+msgstr "कैमरा"
+
+msgid "Resolution"
+msgstr "रिज़ॉल्यूशन"
+
+msgid "Microphone"
+msgstr "माइक्रोफ़ोन"
+
+msgid "Capture and saving"
+msgstr "कैप्चर और सहेजना"
+
+msgid "seconds (0 = no countdown)"
+msgstr "सेकंड (0 = कोई उलटी गिनती नहीं)"
+
+msgid "Photo countdown"
+msgstr "फ़ोटो उलटी गिनती"
+
+msgid "Photos folder"
+msgstr "फ़ोटो फ़ोल्डर"
+
+msgid "Videos folder"
+msgstr "वीडियो फ़ोल्डर"
+
+msgid "WebP photos"
+msgstr "WebP फ़ोटो"
+
+msgid "Compression"
+msgstr "संपीड़न"
+
+msgid "Quality (1–100)"
+msgstr "गुणवत्ता (1–100)"
+
+msgid "Lossless uses WebP VP8L (bit-exact RGB). Lossy uses VP8 with the selected quality."
+msgstr "दोषरहित WebP VP8L का उपयोग करता है (बिट-सटीक RGB)। हानिपूर्ण चुनी गई गुणवत्ता के साथ VP8 का उपयोग करता है।"
+
+msgid "AV1 video (WebM)"
+msgstr "AV1 वीडियो (WebM)"
+
+msgid "Level (quantizer 0–63)"
+msgstr "स्तर (क्वांटाइज़र 0–63)"
+
+msgid "0 = slower and better, 5 = faster"
+msgstr "0 = धीमा और बेहतर, 5 = तेज़"
+
+msgid "Encoding speed (0–5)"
+msgstr "एन्कोडिंग गति (0–5)"
+
+msgid "Lossless sets the AV1 quantizer to 0 (mathematically lossless, much larger files). With lossy compression, lower levels mean higher quality; 30–35 is a good compromise."
+msgstr "दोषरहित AV1 क्वांटाइज़र को 0 पर सेट करता है (गणितीय रूप से दोषरहित, बहुत बड़ी फ़ाइलें)। हानिपूर्ण संपीड़न में कम स्तर अधिक गुणवत्ता दर्शाते हैं; 30–35 अच्छा संतुलन है।"
+
+msgid "Opus audio (WebM)"
+msgstr "Opus ऑडियो (WebM)"
+
+msgid "Maximum quality (510 kbit/s)"
+msgstr "अधिकतम गुणवत्ता (510 kbit/s)"
+
+msgid "Lossy (custom bitrate)"
+msgstr "हानिपूर्ण (कस्टम बिटरेट)"
+
+msgid "Mode"
+msgstr "मोड"
+
+msgid "Bitrate (32–510 kbit/s)"
+msgstr "बिटरेट (32–510 kbit/s)"
+
+msgid "Complexity (0–10)"
+msgstr "जटिलता (0–10)"
+
+msgid "Opus is a lossy codec: “maximum quality” uses the 510 kbit/s stereo transparent preset (VBR, complexity 10). There is no true lossless Opus."
+msgstr "Opus एक हानिपूर्ण कोडेक है: “अधिकतम गुणवत्ता” 510 kbit/s स्टीरियो पारदर्शी प्रीसेट का उपयोग करती है (VBR, जटिलता 10)। वास्तव में दोषरहित Opus मौजूद नहीं है।"
+
+msgid "Error"
+msgstr "त्रुटि"
+
+msgid "Open"
+msgstr "खोलें"
+
+msgid "Save As…"
+msgstr "इस रूप में सहेजें…"
+
+msgid "Delete"
+msgstr "हटाएँ"
+
+msgid "Delete “{name}”?"
+msgstr "“{name}” हटाएँ?"
+
+msgid "This action cannot be undone."
+msgstr "यह क्रिया पूर्ववत नहीं की जा सकती।"
+
+msgid "Could not open the file: {err}"
+msgstr "फ़ाइल नहीं खोली जा सकी: {err}"
+
+msgid "Could not save the file: {err}"
+msgstr "फ़ाइल सहेजी नहीं जा सकी: {err}"
+
+msgid "Could not delete the file: {err}"
+msgstr "फ़ाइल हटाई नहीं जा सकी: {err}"
+
+msgid "Initial setup"
+msgstr "प्रारंभिक सेटअप"
+
+msgid "Choose the default sources and folders. You can change them later from Settings."
+msgstr "डिफ़ॉल्ट स्रोत और फ़ोल्डर चुनें। आप इन्हें बाद में सेटिंग्स से बदल सकते हैं।"
+
+msgid "Start"
+msgstr "शुरू करें"
+
+msgid "Show framerate"
+msgstr "फ़्रेम दर दिखाएँ"
+
+msgid "General"
+msgstr "सामान्य"
+
+msgid "Codec"
+msgstr "कोडेक"
+
+msgid "Device"
+msgstr "डिवाइस"
+
+msgid "Audio"
+msgstr "ऑडियो"

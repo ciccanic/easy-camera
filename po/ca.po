@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easy-camera 0.1.0\n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: easyCamera translators\n"
+"Language-Team: Catalan\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: easy-camera\n"
+
+msgid "easyCamera"
+msgstr "easyCamera"
+
+msgid "Detecting devices…"
+msgstr "Detecció de dispositius…"
+
+msgid "Looking for cameras and microphones."
+msgstr "Cerca de càmeres i micròfons."
+
+msgid "File"
+msgstr "Fitxer"
+
+msgid "Quit"
+msgstr "Surt"
+
+msgid "Edit"
+msgstr "Edita"
+
+msgid "Settings…"
+msgstr "Preferències…"
+
+msgid "View"
+msgstr "Visualitza"
+
+msgid "Gallery"
+msgstr "Galeria"
+
+msgid "Fullscreen"
+msgstr "Pantalla completa"
+
+msgid "No camera detected"
+msgstr "No s'ha detectat cap càmera"
+
+msgid "Connect a webcam and restart the application, or press S (or open Settings from the menu bar) to configure a source."
+msgstr "Connecta una webcam i reinicia l'aplicació, o prem S (o obre Preferències a la barra de menús) per configurar una font."
+
+msgid "Could not prepare the preview"
+msgstr "No s'ha pogut preparar la previsualització"
+
+msgid "Could not create folder"
+msgstr "No s'ha pogut crear la carpeta"
+
+msgid "No camera is available for recording."
+msgstr "No hi ha cap càmera disponible per enregistrar."
+
+msgid "No microphone detected. Connect a microphone, select one in Settings, or record a video without audio."
+msgstr "No s'ha detectat cap micròfon. Connecta un micròfon, selecciona'n un a Preferències o enregistra un vídeo sense àudio."
+
+msgid "Could not prepare the recording"
+msgstr "No s'ha pogut preparar l'enregistrament"
+
+msgid "Could not start the recording."
+msgstr "No s'ha pogut iniciar l'enregistrament."
+
+msgid "Recording interrupted before it started"
+msgstr "Enregistrament interromput abans d'iniciar-se"
+
+msgid "Video file not found ({path}): {err}"
+msgstr "No s'ha trobat el fitxer de vídeo ({path}): {err}"
+
+msgid "The recording is empty: no frames received"
+msgstr "L'enregistrament és buit: no s'han rebut fotogrames"
+
+msgid "Could not save the settings"
+msgstr "No s'han pogut desar les preferències"
+
+msgid "Photo capture failed"
+msgstr "Error en capturar la foto"
+
+msgid "Recording failed"
+msgstr "Error en enregistrar"
+
+msgid "Webcam error"
+msgstr "Error de la webcam"
+
+msgid "Recording error"
+msgstr "Error durant l'enregistrament"
+
+msgid "Could not open “{name}”: {err}"
+msgstr "No s'ha pogut obrir «{name}»: {err}"
+
+msgid "No photos or videos yet."
+msgstr "Encara no hi ha fotos ni vídeos."
+
+msgid "Photo"
+msgstr "Foto"
+
+msgid "Video"
+msgstr "Vídeo"
+
+msgid "Frame without caps"
+msgstr "Fotograma sense caps"
+
+msgid "Invalid video caps: {err}"
+msgstr "Caps de vídeo no vàlids: {err}"
+
+msgid "Unexpected video format: {format:?} (expected RGB)"
+msgstr "Format de vídeo inesperat: {format:?} (s'esperava RGB)"
+
+msgid "Negative video stride not supported"
+msgstr "Stride de vídeo negatiu no admès"
+
+msgid "Video stride shorter than the row"
+msgstr "Stride de vídeo més curt que la fila"
+
+msgid "Frame without buffer"
+msgstr "Fotograma sense memòria intermèdia"
+
+msgid "Could not map the video frame"
+msgstr "No s'ha pogut mapar el fotograma de vídeo"
+
+msgid "RGB plane: {err}"
+msgstr "Pla RGB: {err}"
+
+msgid "Truncated RGB frame"
+msgstr "Fotograma RGB truncat"
+
+msgid "WebP encoding failed: {err}"
+msgstr "Error en codificar WebP: {err}"
+
+msgid "Could not create {path}: {err}"
+msgstr "No s'ha pogut crear {path}: {err}"
+
+msgid "Could not write {path}: {err}"
+msgstr "No s'ha pogut escriure {path}: {err}"
+
+msgid "Could not save {path}: {err}"
+msgstr "No s'ha pogut desar {path}: {err}"
+
+msgid "No frame received from the webcam for the photo"
+msgstr "No s'ha rebut cap fotograma de la webcam per a la foto"
+
+msgid "GStreamer bus not available"
+msgstr "Bus de GStreamer no disponible"
+
+msgid "Timeout while finalizing the video"
+msgstr "S'ha esgotat el temps en finalitzar el vídeo"
+
+msgid "GStreamer element “{factory}” not available: {err}"
+msgstr "L'element GStreamer «{factory}» no està disponible: {err}"
+
+msgid "Could not add “{name}” to the pipeline: {err}"
+msgstr "No s'ha pogut afegir «{name}» a la canonada: {err}"
+
+msgid "GStreamer link failed: {source} → {sink}"
+msgstr "Error d'enllaç de GStreamer: {source} → {sink}"
+
+msgid "Could not add the video source: {err}"
+msgstr "No s'ha pogut afegir la font de vídeo: {err}"
+
+msgid "The GStreamer sink did not provide a GTK widget"
+msgstr "El sink de GStreamer no ha proporcionat cap widget GTK"
+
+msgid "appsink not available: {err}"
+msgstr "appsink no disponible: {err}"
+
+msgid "Could not add appsink: {err}"
+msgstr "No s'ha pogut afegir appsink: {err}"
+
+msgid "Invalid appsink"
+msgstr "appsink no vàlid"
+
+msgid "webmmux did not provide the video pad"
+msgstr "webmmux no ha proporcionat el pad de vídeo"
+
+msgid "Video queue has no src pad"
+msgstr "La cua de vídeo no té pad src"
+
+msgid "Could not link video to webmmux: {err}"
+msgstr "No s'ha pogut enllaçar el vídeo amb webmmux: {err}"
+
+msgid "Could not add the audio source: {err}"
+msgstr "No s'ha pogut afegir la font d'àudio: {err}"
+
+msgid "webmmux did not provide the audio pad"
+msgstr "webmmux no ha proporcionat el pad d'àudio"
+
+msgid "Audio queue has no src pad"
+msgstr "La cua d'àudio no té pad src"
+
+msgid "Could not link audio to webmmux: {err}"
+msgstr "No s'ha pogut enllaçar l'àudio amb webmmux: {err}"
+
+msgid "Lossless"
+msgstr "Sense pèrdues"
+
+msgid "Lossy"
+msgstr "Amb pèrdues"
+
+msgid "Choose folder…"
+msgstr "Tria una carpeta…"
+
+msgid "Automatic (recommended)"
+msgstr "Automàtica (recomanada)"
+
+msgid "Preferences — easyCamera"
+msgstr "Preferències — easyCamera"
+
+msgid "Cancel"
+msgstr "Cancella"
+
+msgid "Save"
+msgstr "Desa"
+
+msgid "Sources"
+msgstr "Fonts"
+
+msgid "Automatic detection"
+msgstr "Detecció automàtica"
+
+msgid "Camera"
+msgstr "Càmera"
+
+msgid "Resolution"
+msgstr "Resolució"
+
+msgid "Microphone"
+msgstr "Micròfon"
+
+msgid "Capture and saving"
+msgstr "Captura i desament"
+
+msgid "seconds (0 = no countdown)"
+msgstr "segons (0 = sense compte enrere)"
+
+msgid "Photo countdown"
+msgstr "Compte enrere de la foto"
+
+msgid "Photos folder"
+msgstr "Carpeta de fotos"
+
+msgid "Videos folder"
+msgstr "Carpeta de vídeos"
+
+msgid "WebP photos"
+msgstr "Fotos WebP"
+
+msgid "Compression"
+msgstr "Compressió"
+
+msgid "Quality (1–100)"
+msgstr "Qualitat (1–100)"
+
+msgid "Lossless uses WebP VP8L (bit-exact RGB). Lossy uses VP8 with the selected quality."
+msgstr "Sense pèrdues fa servir WebP VP8L (RGB exacte). Amb pèrdues fa servir VP8 amb la qualitat seleccionada."
+
+msgid "AV1 video (WebM)"
+msgstr "Vídeo AV1 (WebM)"
+
+msgid "Level (quantizer 0–63)"
+msgstr "Nivell (quantitzador 0–63)"
+
+msgid "0 = slower and better, 5 = faster"
+msgstr "0 = més lent i millor, 5 = més ràpid"
+
+msgid "Encoding speed (0–5)"
+msgstr "Velocitat de codificació (0–5)"
+
+msgid "Lossless sets the AV1 quantizer to 0 (mathematically lossless, much larger files). With lossy compression, lower levels mean higher quality; 30–35 is a good compromise."
+msgstr "Sense pèrdues fixa el quantitzador AV1 a 0 (sense pèrdues matemàtiques, fitxers molt més grans). Amb pèrdues, els nivells més baixos volen dir més qualitat; 30–35 és un bon compromís."
+
+msgid "Opus audio (WebM)"
+msgstr "Àudio Opus (WebM)"
+
+msgid "Maximum quality (510 kbit/s)"
+msgstr "Qualitat màxima (510 kbit/s)"
+
+msgid "Lossy (custom bitrate)"
+msgstr "Amb pèrdues (taxa personalitzada)"
+
+msgid "Mode"
+msgstr "Mode"
+
+msgid "Bitrate (32–510 kbit/s)"
+msgstr "Taxa de bits (32–510 kbit/s)"
+
+msgid "Complexity (0–10)"
+msgstr "Complexitat (0–10)"
+
+msgid "Opus is a lossy codec: “maximum quality” uses the 510 kbit/s stereo transparent preset (VBR, complexity 10). There is no true lossless Opus."
+msgstr "Opus és un còdec amb pèrdues: «qualitat màxima» fa servir el preajust transparent de 510 kbit/s estèreo (VBR, complexitat 10). No existeix un Opus realment sense pèrdues."
+
+msgid "Error"
+msgstr "Error"
+
+msgid "Open"
+msgstr "Obre"
+
+msgid "Save As…"
+msgstr "Anomena i desa…"
+
+msgid "Delete"
+msgstr "Elimina"
+
+msgid "Delete “{name}”?"
+msgstr "Eliminar «{name}»?"
+
+msgid "This action cannot be undone."
+msgstr "Aquesta acció no es pot desfer."
+
+msgid "Could not open the file: {err}"
+msgstr "No s'ha pogut obrir el fitxer: {err}"
+
+msgid "Could not save the file: {err}"
+msgstr "No s'ha pogut desar el fitxer: {err}"
+
+msgid "Could not delete the file: {err}"
+msgstr "No s'ha pogut eliminar el fitxer: {err}"
+
+msgid "Initial setup"
+msgstr "Configuració inicial"
+
+msgid "Choose the default sources and folders. You can change them later from Settings."
+msgstr "Tria les fonts i carpetes predeterminades. Les pots canviar més endavant a Preferències."
+
+msgid "Start"
+msgstr "Comença"
+
+msgid "Show framerate"
+msgstr "Mostra la freqüència de fotogrames"
+
+msgid "General"
+msgstr "General"
+
+msgid "Codec"
+msgstr "Còdec"
+
+msgid "Device"
+msgstr "Dispositiu"
+
+msgid "Audio"
+msgstr "Àudio"

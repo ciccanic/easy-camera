@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easy-camera 0.1.0\n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: easyCamera translators\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: easy-camera\n"
+
+msgid "easyCamera"
+msgstr "easyCamera"
+
+msgid "Detecting devices…"
+msgstr "Обнаружение устройств…"
+
+msgid "Looking for cameras and microphones."
+msgstr "Поиск камер и микрофонов."
+
+msgid "File"
+msgstr "Файл"
+
+msgid "Quit"
+msgstr "Выход"
+
+msgid "Edit"
+msgstr "Правка"
+
+msgid "Settings…"
+msgstr "Настройки…"
+
+msgid "View"
+msgstr "Вид"
+
+msgid "Gallery"
+msgstr "Галерея"
+
+msgid "Fullscreen"
+msgstr "Полноэкранный режим"
+
+msgid "No camera detected"
+msgstr "Камера не найдена"
+
+msgid "Connect a webcam and restart the application, or press S (or open Settings from the menu bar) to configure a source."
+msgstr "Подключите веб-камеру и перезапустите приложение или нажмите S (либо откройте «Настройки» в строке меню), чтобы настроить источник."
+
+msgid "Could not prepare the preview"
+msgstr "Не удалось подготовить предпросмотр"
+
+msgid "Could not create folder"
+msgstr "Не удалось создать папку"
+
+msgid "No camera is available for recording."
+msgstr "Нет доступной камеры для записи."
+
+msgid "No microphone detected. Connect a microphone, select one in Settings, or record a video without audio."
+msgstr "Микрофон не найден. Подключите микрофон, выберите его в настройках или запишите видео без звука."
+
+msgid "Could not prepare the recording"
+msgstr "Не удалось подготовить запись"
+
+msgid "Could not start the recording."
+msgstr "Не удалось запустить запись."
+
+msgid "Recording interrupted before it started"
+msgstr "Запись прервана до начала"
+
+msgid "Video file not found ({path}): {err}"
+msgstr "Видеофайл не найден ({path}): {err}"
+
+msgid "The recording is empty: no frames received"
+msgstr "Запись пуста: не получено ни одного кадра"
+
+msgid "Could not save the settings"
+msgstr "Не удалось сохранить настройки"
+
+msgid "Photo capture failed"
+msgstr "Не удалось сделать снимок"
+
+msgid "Recording failed"
+msgstr "Не удалось выполнить запись"
+
+msgid "Webcam error"
+msgstr "Ошибка веб-камеры"
+
+msgid "Recording error"
+msgstr "Ошибка во время записи"
+
+msgid "Could not open “{name}”: {err}"
+msgstr "Не удалось открыть «{name}»: {err}"
+
+msgid "No photos or videos yet."
+msgstr "Фотографий и видео пока нет."
+
+msgid "Photo"
+msgstr "Фото"
+
+msgid "Video"
+msgstr "Видео"
+
+msgid "Frame without caps"
+msgstr "Кадр без caps"
+
+msgid "Invalid video caps: {err}"
+msgstr "Недопустимые video caps: {err}"
+
+msgid "Unexpected video format: {format:?} (expected RGB)"
+msgstr "Неожиданный формат видео: {format:?} (ожидался RGB)"
+
+msgid "Negative video stride not supported"
+msgstr "Отрицательный шаг видео не поддерживается"
+
+msgid "Video stride shorter than the row"
+msgstr "Шаг видео меньше строки"
+
+msgid "Frame without buffer"
+msgstr "Кадр без буфера"
+
+msgid "Could not map the video frame"
+msgstr "Не удалось отобразить видеокадр"
+
+msgid "RGB plane: {err}"
+msgstr "Плоскость RGB: {err}"
+
+msgid "Truncated RGB frame"
+msgstr "Усечённый кадр RGB"
+
+msgid "WebP encoding failed: {err}"
+msgstr "Ошибка кодирования WebP: {err}"
+
+msgid "Could not create {path}: {err}"
+msgstr "Не удалось создать {path}: {err}"
+
+msgid "Could not write {path}: {err}"
+msgstr "Не удалось записать {path}: {err}"
+
+msgid "Could not save {path}: {err}"
+msgstr "Не удалось сохранить {path}: {err}"
+
+msgid "No frame received from the webcam for the photo"
+msgstr "Веб-камера не прислала кадр для фото"
+
+msgid "GStreamer bus not available"
+msgstr "Шина GStreamer недоступна"
+
+msgid "Timeout while finalizing the video"
+msgstr "Тайм-аут при завершении видео"
+
+msgid "GStreamer element “{factory}” not available: {err}"
+msgstr "Элемент GStreamer «{factory}» недоступен: {err}"
+
+msgid "Could not add “{name}” to the pipeline: {err}"
+msgstr "Не удалось добавить «{name}» в конвейер: {err}"
+
+msgid "GStreamer link failed: {source} → {sink}"
+msgstr "Ошибка соединения GStreamer: {source} → {sink}"
+
+msgid "Could not add the video source: {err}"
+msgstr "Не удалось добавить источник видео: {err}"
+
+msgid "The GStreamer sink did not provide a GTK widget"
+msgstr "Приёмник GStreamer не предоставил виджет GTK"
+
+msgid "appsink not available: {err}"
+msgstr "appsink недоступен: {err}"
+
+msgid "Could not add appsink: {err}"
+msgstr "Не удалось добавить appsink: {err}"
+
+msgid "Invalid appsink"
+msgstr "Недопустимый appsink"
+
+msgid "webmmux did not provide the video pad"
+msgstr "webmmux не предоставил видеопад"
+
+msgid "Video queue has no src pad"
+msgstr "У видеоочереди нет src-пада"
+
+msgid "Could not link video to webmmux: {err}"
+msgstr "Не удалось подключить видео к webmmux: {err}"
+
+msgid "Could not add the audio source: {err}"
+msgstr "Не удалось добавить источник звука: {err}"
+
+msgid "webmmux did not provide the audio pad"
+msgstr "webmmux не предоставил аудиопад"
+
+msgid "Audio queue has no src pad"
+msgstr "У аудиоочереди нет src-пада"
+
+msgid "Could not link audio to webmmux: {err}"
+msgstr "Не удалось подключить звук к webmmux: {err}"
+
+msgid "Lossless"
+msgstr "Без потерь"
+
+msgid "Lossy"
+msgstr "С потерями"
+
+msgid "Choose folder…"
+msgstr "Выбрать папку…"
+
+msgid "Automatic (recommended)"
+msgstr "Автоматически (рекомендуется)"
+
+msgid "Preferences — easyCamera"
+msgstr "Настройки — easyCamera"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Save"
+msgstr "Сохранить"
+
+msgid "Sources"
+msgstr "Источники"
+
+msgid "Automatic detection"
+msgstr "Автоопределение"
+
+msgid "Camera"
+msgstr "Камера"
+
+msgid "Resolution"
+msgstr "Разрешение"
+
+msgid "Microphone"
+msgstr "Микрофон"
+
+msgid "Capture and saving"
+msgstr "Захват и сохранение"
+
+msgid "seconds (0 = no countdown)"
+msgstr "секунд (0 = без обратного отсчёта)"
+
+msgid "Photo countdown"
+msgstr "Обратный отсчёт для фото"
+
+msgid "Photos folder"
+msgstr "Папка для фото"
+
+msgid "Videos folder"
+msgstr "Папка для видео"
+
+msgid "WebP photos"
+msgstr "Фото WebP"
+
+msgid "Compression"
+msgstr "Сжатие"
+
+msgid "Quality (1–100)"
+msgstr "Качество (1–100)"
+
+msgid "Lossless uses WebP VP8L (bit-exact RGB). Lossy uses VP8 with the selected quality."
+msgstr "Без потерь использует WebP VP8L (побитово точный RGB). С потерями использует VP8 с выбранным качеством."
+
+msgid "AV1 video (WebM)"
+msgstr "Видео AV1 (WebM)"
+
+msgid "Level (quantizer 0–63)"
+msgstr "Уровень (квантователь 0–63)"
+
+msgid "0 = slower and better, 5 = faster"
+msgstr "0 = медленнее и лучше, 5 = быстрее"
+
+msgid "Encoding speed (0–5)"
+msgstr "Скорость кодирования (0–5)"
+
+msgid "Lossless sets the AV1 quantizer to 0 (mathematically lossless, much larger files). With lossy compression, lower levels mean higher quality; 30–35 is a good compromise."
+msgstr "Без потерь устанавливает квантователь AV1 в 0 (математически без потерь, файлы намного больше). При сжатии с потерями меньшие уровни означают более высокое качество; 30–35 — хороший компромисс."
+
+msgid "Opus audio (WebM)"
+msgstr "Аудио Opus (WebM)"
+
+msgid "Maximum quality (510 kbit/s)"
+msgstr "Максимальное качество (510 кбит/с)"
+
+msgid "Lossy (custom bitrate)"
+msgstr "С потерями (свой битрейт)"
+
+msgid "Mode"
+msgstr "Режим"
+
+msgid "Bitrate (32–510 kbit/s)"
+msgstr "Битрейт (32–510 кбит/с)"
+
+msgid "Complexity (0–10)"
+msgstr "Сложность (0–10)"
+
+msgid "Opus is a lossy codec: “maximum quality” uses the 510 kbit/s stereo transparent preset (VBR, complexity 10). There is no true lossless Opus."
+msgstr "Opus — кодек с потерями: «максимальное качество» использует прозрачный профиль 510 кбит/с стерео (VBR, сложность 10). По-настоящему без потерь Opus не существует."
+
+msgid "Error"
+msgstr "Ошибка"
+
+msgid "Open"
+msgstr "Открыть"
+
+msgid "Save As…"
+msgstr "Сохранить как…"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Delete “{name}”?"
+msgstr "Удалить «{name}»?"
+
+msgid "This action cannot be undone."
+msgstr "Это действие нельзя отменить."
+
+msgid "Could not open the file: {err}"
+msgstr "Не удалось открыть файл: {err}"
+
+msgid "Could not save the file: {err}"
+msgstr "Не удалось сохранить файл: {err}"
+
+msgid "Could not delete the file: {err}"
+msgstr "Не удалось удалить файл: {err}"
+
+msgid "Initial setup"
+msgstr "Первоначальная настройка"
+
+msgid "Choose the default sources and folders. You can change them later from Settings."
+msgstr "Выберите источники и папки по умолчанию. Вы сможете изменить их позже в настройках."
+
+msgid "Start"
+msgstr "Начать"
+
+msgid "Show framerate"
+msgstr "Показывать частоту кадров"
+
+msgid "General"
+msgstr "Общие"
+
+msgid "Codec"
+msgstr "Кодеки"
+
+msgid "Device"
+msgstr "Устройство"
+
+msgid "Audio"
+msgstr "Аудио"

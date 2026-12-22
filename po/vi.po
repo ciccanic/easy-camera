@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easy-camera 0.1.0\n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: easyCamera translators\n"
+"Language-Team: Vietnamese\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: easy-camera\n"
+
+msgid "easyCamera"
+msgstr "easyCamera"
+
+msgid "Detecting devices…"
+msgstr "Đang phát hiện thiết bị…"
+
+msgid "Looking for cameras and microphones."
+msgstr "Đang tìm camera và micrô."
+
+msgid "File"
+msgstr "Tệp"
+
+msgid "Quit"
+msgstr "Thoát"
+
+msgid "Edit"
+msgstr "Sửa"
+
+msgid "Settings…"
+msgstr "Cài đặt…"
+
+msgid "View"
+msgstr "Xem"
+
+msgid "Gallery"
+msgstr "Thư viện"
+
+msgid "Fullscreen"
+msgstr "Toàn màn hình"
+
+msgid "No camera detected"
+msgstr "Không phát hiện camera"
+
+msgid "Connect a webcam and restart the application, or press S (or open Settings from the menu bar) to configure a source."
+msgstr "Hãy kết nối webcam và khởi động lại ứng dụng, hoặc nhấn S (hoặc mở Cài đặt từ thanh menu) để cấu hình nguồn."
+
+msgid "Could not prepare the preview"
+msgstr "Không thể chuẩn bị xem trước"
+
+msgid "Could not create folder"
+msgstr "Không thể tạo thư mục"
+
+msgid "No camera is available for recording."
+msgstr "Không có camera khả dụng để ghi."
+
+msgid "No microphone detected. Connect a microphone, select one in Settings, or record a video without audio."
+msgstr "Không phát hiện micrô. Hãy kết nối micrô, chọn một micrô trong Cài đặt hoặc ghi video không có âm thanh."
+
+msgid "Could not prepare the recording"
+msgstr "Không thể chuẩn bị ghi"
+
+msgid "Could not start the recording."
+msgstr "Không thể bắt đầu ghi."
+
+msgid "Recording interrupted before it started"
+msgstr "Quá trình ghi bị ngắt trước khi bắt đầu"
+
+msgid "Video file not found ({path}): {err}"
+msgstr "Không tìm thấy tệp video ({path}): {err}"
+
+msgid "The recording is empty: no frames received"
+msgstr "Bản ghi trống: không nhận được khung hình nào"
+
+msgid "Could not save the settings"
+msgstr "Không thể lưu cài đặt"
+
+msgid "Photo capture failed"
+msgstr "Chụp ảnh thất bại"
+
+msgid "Recording failed"
+msgstr "Ghi thất bại"
+
+msgid "Webcam error"
+msgstr "Lỗi webcam"
+
+msgid "Recording error"
+msgstr "Lỗi khi ghi"
+
+msgid "Could not open “{name}”: {err}"
+msgstr "Không thể mở “{name}”: {err}"
+
+msgid "No photos or videos yet."
+msgstr "Chưa có ảnh hoặc video."
+
+msgid "Photo"
+msgstr "Ảnh"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Frame without caps"
+msgstr "Khung không có caps"
+
+msgid "Invalid video caps: {err}"
+msgstr "Caps video không hợp lệ: {err}"
+
+msgid "Unexpected video format: {format:?} (expected RGB)"
+msgstr "Định dạng video không mong đợi: {format:?} (mong đợi RGB)"
+
+msgid "Negative video stride not supported"
+msgstr "Không hỗ trợ stride video âm"
+
+msgid "Video stride shorter than the row"
+msgstr "Stride video ngắn hơn hàng"
+
+msgid "Frame without buffer"
+msgstr "Khung không có bộ đệm"
+
+msgid "Could not map the video frame"
+msgstr "Không thể ánh xạ khung video"
+
+msgid "RGB plane: {err}"
+msgstr "Mặt phẳng RGB: {err}"
+
+msgid "Truncated RGB frame"
+msgstr "Khung RGB bị cắt"
+
+msgid "WebP encoding failed: {err}"
+msgstr "Mã hóa WebP thất bại: {err}"
+
+msgid "Could not create {path}: {err}"
+msgstr "Không thể tạo {path}: {err}"
+
+msgid "Could not write {path}: {err}"
+msgstr "Không thể ghi vào {path}: {err}"
+
+msgid "Could not save {path}: {err}"
+msgstr "Không thể lưu {path}: {err}"
+
+msgid "No frame received from the webcam for the photo"
+msgstr "Không nhận được khung hình từ webcam để chụp ảnh"
+
+msgid "GStreamer bus not available"
+msgstr "Bus GStreamer không khả dụng"
+
+msgid "Timeout while finalizing the video"
+msgstr "Hết thời gian khi hoàn tất video"
+
+msgid "GStreamer element “{factory}” not available: {err}"
+msgstr "Không có phần tử GStreamer “{factory}”: {err}"
+
+msgid "Could not add “{name}” to the pipeline: {err}"
+msgstr "Không thể thêm “{name}” vào pipeline: {err}"
+
+msgid "GStreamer link failed: {source} → {sink}"
+msgstr "Liên kết GStreamer thất bại: {source} → {sink}"
+
+msgid "Could not add the video source: {err}"
+msgstr "Không thể thêm nguồn video: {err}"
+
+msgid "The GStreamer sink did not provide a GTK widget"
+msgstr "Sink GStreamer không cung cấp widget GTK"
+
+msgid "appsink not available: {err}"
+msgstr "appsink không khả dụng: {err}"
+
+msgid "Could not add appsink: {err}"
+msgstr "Không thể thêm appsink: {err}"
+
+msgid "Invalid appsink"
+msgstr "appsink không hợp lệ"
+
+msgid "webmmux did not provide the video pad"
+msgstr "webmmux không cung cấp pad video"
+
+msgid "Video queue has no src pad"
+msgstr "Hàng đợi video không có pad src"
+
+msgid "Could not link video to webmmux: {err}"
+msgstr "Không thể liên kết video với webmmux: {err}"
+
+msgid "Could not add the audio source: {err}"
+msgstr "Không thể thêm nguồn âm thanh: {err}"
+
+msgid "webmmux did not provide the audio pad"
+msgstr "webmmux không cung cấp pad âm thanh"
+
+msgid "Audio queue has no src pad"
+msgstr "Hàng đợi âm thanh không có pad src"
+
+msgid "Could not link audio to webmmux: {err}"
+msgstr "Không thể liên kết âm thanh với webmmux: {err}"
+
+msgid "Lossless"
+msgstr "Không mất dữ liệu"
+
+msgid "Lossy"
+msgstr "Có mất dữ liệu"
+
+msgid "Choose folder…"
+msgstr "Chọn thư mục…"
+
+msgid "Automatic (recommended)"
+msgstr "Tự động (khuyến nghị)"
+
+msgid "Preferences — easyCamera"
+msgstr "Cài đặt — easyCamera"
+
+msgid "Cancel"
+msgstr "Hủy"
+
+msgid "Save"
+msgstr "Lưu"
+
+msgid "Sources"
+msgstr "Nguồn"
+
+msgid "Automatic detection"
+msgstr "Phát hiện tự động"
+
+msgid "Camera"
+msgstr "Camera"
+
+msgid "Resolution"
+msgstr "Độ phân giải"
+
+msgid "Microphone"
+msgstr "Micrô"
+
+msgid "Capture and saving"
+msgstr "Chụp và lưu"
+
+msgid "seconds (0 = no countdown)"
+msgstr "giây (0 = không đếm ngược)"
+
+msgid "Photo countdown"
+msgstr "Đếm ngược ảnh"
+
+msgid "Photos folder"
+msgstr "Thư mục ảnh"
+
+msgid "Videos folder"
+msgstr "Thư mục video"
+
+msgid "WebP photos"
+msgstr "Ảnh WebP"
+
+msgid "Compression"
+msgstr "Nén"
+
+msgid "Quality (1–100)"
+msgstr "Chất lượng (1–100)"
+
+msgid "Lossless uses WebP VP8L (bit-exact RGB). Lossy uses VP8 with the selected quality."
+msgstr "Không mất dữ liệu dùng WebP VP8L (RGB chính xác từng bit). Có mất dữ liệu dùng VP8 với chất lượng đã chọn."
+
+msgid "AV1 video (WebM)"
+msgstr "Video AV1 (WebM)"
+
+msgid "Level (quantizer 0–63)"
+msgstr "Mức (bộ lượng tử 0–63)"
+
+msgid "0 = slower and better, 5 = faster"
+msgstr "0 = chậm và tốt hơn, 5 = nhanh hơn"
+
+msgid "Encoding speed (0–5)"
+msgstr "Tốc độ mã hóa (0–5)"
+
+msgid "Lossless sets the AV1 quantizer to 0 (mathematically lossless, much larger files). With lossy compression, lower levels mean higher quality; 30–35 is a good compromise."
+msgstr "Không mất dữ liệu đặt bộ lượng tử AV1 thành 0 (không mất dữ liệu về mặt toán học, tệp lớn hơn nhiều). Với nén có mất dữ liệu, mức thấp hơn nghĩa là chất lượng cao hơn; 30–35 là sự cân bằng tốt."
+
+msgid "Opus audio (WebM)"
+msgstr "Âm thanh Opus (WebM)"
+
+msgid "Maximum quality (510 kbit/s)"
+msgstr "Chất lượng tối đa (510 kbit/s)"
+
+msgid "Lossy (custom bitrate)"
+msgstr "Có mất dữ liệu (bitrate tùy chỉnh)"
+
+msgid "Mode"
+msgstr "Chế độ"
+
+msgid "Bitrate (32–510 kbit/s)"
+msgstr "Bitrate (32–510 kbit/s)"
+
+msgid "Complexity (0–10)"
+msgstr "Độ phức tạp (0–10)"
+
+msgid "Opus is a lossy codec: “maximum quality” uses the 510 kbit/s stereo transparent preset (VBR, complexity 10). There is no true lossless Opus."
+msgstr "Opus là codec có mất dữ liệu: “chất lượng tối đa” dùng cài đặt sẵn trong suốt 510 kbit/s stereo (VBR, độ phức tạp 10). Không có Opus thực sự không mất dữ liệu."
+
+msgid "Error"
+msgstr "Lỗi"
+
+msgid "Open"
+msgstr "Mở"
+
+msgid "Save As…"
+msgstr "Lưu thành…"
+
+msgid "Delete"
+msgstr "Xóa"
+
+msgid "Delete “{name}”?"
+msgstr "Xóa “{name}”?"
+
+msgid "This action cannot be undone."
+msgstr "Không thể hoàn tác thao tác này."
+
+msgid "Could not open the file: {err}"
+msgstr "Không thể mở tệp: {err}"
+
+msgid "Could not save the file: {err}"
+msgstr "Không thể lưu tệp: {err}"
+
+msgid "Could not delete the file: {err}"
+msgstr "Không thể xóa tệp: {err}"
+
+msgid "Initial setup"
+msgstr "Thiết lập ban đầu"
+
+msgid "Choose the default sources and folders. You can change them later from Settings."
+msgstr "Chọn nguồn và thư mục mặc định. Bạn có thể thay đổi chúng sau trong Cài đặt."
+
+msgid "Start"
+msgstr "Bắt đầu"
+
+msgid "Show framerate"
+msgstr "Hiển thị tốc độ khung hình"
+
+msgid "General"
+msgstr "Chung"
+
+msgid "Codec"
+msgstr "Bộ mã hóa"
+
+msgid "Device"
+msgstr "Thiết bị"
+
+msgid "Audio"
+msgstr "Âm thanh"

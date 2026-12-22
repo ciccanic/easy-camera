@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easy-camera 0.1.0\n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: easyCamera translators\n"
+"Language-Team: Korean\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: easy-camera\n"
+
+msgid "easyCamera"
+msgstr "easyCamera"
+
+msgid "Detecting devices…"
+msgstr "장치 감지 중…"
+
+msgid "Looking for cameras and microphones."
+msgstr "카메라와 마이크를 찾는 중입니다."
+
+msgid "File"
+msgstr "파일"
+
+msgid "Quit"
+msgstr "종료"
+
+msgid "Edit"
+msgstr "편집"
+
+msgid "Settings…"
+msgstr "설정…"
+
+msgid "View"
+msgstr "보기"
+
+msgid "Gallery"
+msgstr "갤러리"
+
+msgid "Fullscreen"
+msgstr "전체 화면"
+
+msgid "No camera detected"
+msgstr "카메라가 감지되지 않았습니다"
+
+msgid "Connect a webcam and restart the application, or press S (or open Settings from the menu bar) to configure a source."
+msgstr "웹캠을 연결하고 애플리케이션을 다시 시작하거나 S 키를 누르거나(또는 메뉴 막대에서 설정 열기) 소스를 구성하세요."
+
+msgid "Could not prepare the preview"
+msgstr "미리보기를 준비할 수 없습니다"
+
+msgid "Could not create folder"
+msgstr "폴더를 만들 수 없습니다"
+
+msgid "No camera is available for recording."
+msgstr "녹화에 사용할 수 있는 카메라가 없습니다."
+
+msgid "No microphone detected. Connect a microphone, select one in Settings, or record a video without audio."
+msgstr "마이크가 감지되지 않았습니다. 마이크를 연결하거나 설정에서 선택하거나 오디오 없이 동영상을 녹화하세요."
+
+msgid "Could not prepare the recording"
+msgstr "녹화를 준비할 수 없습니다"
+
+msgid "Could not start the recording."
+msgstr "녹화를 시작할 수 없습니다."
+
+msgid "Recording interrupted before it started"
+msgstr "녹화가 시작되기 전에 중단되었습니다"
+
+msgid "Video file not found ({path}): {err}"
+msgstr "동영상 파일을 찾을 수 없습니다({path}): {err}"
+
+msgid "The recording is empty: no frames received"
+msgstr "녹화가 비어 있습니다: 프레임이 수신되지 않았습니다"
+
+msgid "Could not save the settings"
+msgstr "설정을 저장할 수 없습니다"
+
+msgid "Photo capture failed"
+msgstr "사진 캡처 실패"
+
+msgid "Recording failed"
+msgstr "녹화 실패"
+
+msgid "Webcam error"
+msgstr "웹캠 오류"
+
+msgid "Recording error"
+msgstr "녹화 중 오류"
+
+msgid "Could not open “{name}”: {err}"
+msgstr "“{name}”을(를) 열 수 없습니다: {err}"
+
+msgid "No photos or videos yet."
+msgstr "아직 사진이나 동영상이 없습니다."
+
+msgid "Photo"
+msgstr "사진"
+
+msgid "Video"
+msgstr "동영상"
+
+msgid "Frame without caps"
+msgstr "caps가 없는 프레임"
+
+msgid "Invalid video caps: {err}"
+msgstr "잘못된 비디오 caps: {err}"
+
+msgid "Unexpected video format: {format:?} (expected RGB)"
+msgstr "예기치 않은 비디오 형식: {format:?} (RGB 예상)"
+
+msgid "Negative video stride not supported"
+msgstr "음수 비디오 stride는 지원되지 않습니다"
+
+msgid "Video stride shorter than the row"
+msgstr "비디오 stride가 행보다 짧습니다"
+
+msgid "Frame without buffer"
+msgstr "버퍼가 없는 프레임"
+
+msgid "Could not map the video frame"
+msgstr "비디오 프레임을 매핑할 수 없습니다"
+
+msgid "RGB plane: {err}"
+msgstr "RGB 평면: {err}"
+
+msgid "Truncated RGB frame"
+msgstr "잘린 RGB 프레임"
+
+msgid "WebP encoding failed: {err}"
+msgstr "WebP 인코딩 실패: {err}"
+
+msgid "Could not create {path}: {err}"
+msgstr "{path}을(를) 만들 수 없습니다: {err}"
+
+msgid "Could not write {path}: {err}"
+msgstr "{path}에 쓸 수 없습니다: {err}"
+
+msgid "Could not save {path}: {err}"
+msgstr "{path}을(를) 저장할 수 없습니다: {err}"
+
+msgid "No frame received from the webcam for the photo"
+msgstr "사진을 위해 웹캠에서 프레임을 받지 못했습니다"
+
+msgid "GStreamer bus not available"
+msgstr "GStreamer 버스를 사용할 수 없습니다"
+
+msgid "Timeout while finalizing the video"
+msgstr "동영상 마무리 중 시간 초과"
+
+msgid "GStreamer element “{factory}” not available: {err}"
+msgstr "GStreamer 요소 “{factory}”을(를) 사용할 수 없습니다: {err}"
+
+msgid "Could not add “{name}” to the pipeline: {err}"
+msgstr "“{name}”을(를) 파이프라인에 추가할 수 없습니다: {err}"
+
+msgid "GStreamer link failed: {source} → {sink}"
+msgstr "GStreamer 연결 실패: {source} → {sink}"
+
+msgid "Could not add the video source: {err}"
+msgstr "비디오 소스를 추가할 수 없습니다: {err}"
+
+msgid "The GStreamer sink did not provide a GTK widget"
+msgstr "GStreamer 싱크가 GTK 위젯을 제공하지 않았습니다"
+
+msgid "appsink not available: {err}"
+msgstr "appsink를 사용할 수 없습니다: {err}"
+
+msgid "Could not add appsink: {err}"
+msgstr "appsink를 추가할 수 없습니다: {err}"
+
+msgid "Invalid appsink"
+msgstr "잘못된 appsink"
+
+msgid "webmmux did not provide the video pad"
+msgstr "webmmux가 비디오 pad를 제공하지 않았습니다"
+
+msgid "Video queue has no src pad"
+msgstr "비디오 큐에 src pad가 없습니다"
+
+msgid "Could not link video to webmmux: {err}"
+msgstr "비디오를 webmmux에 연결할 수 없습니다: {err}"
+
+msgid "Could not add the audio source: {err}"
+msgstr "오디오 소스를 추가할 수 없습니다: {err}"
+
+msgid "webmmux did not provide the audio pad"
+msgstr "webmmux가 오디오 pad를 제공하지 않았습니다"
+
+msgid "Audio queue has no src pad"
+msgstr "오디오 큐에 src pad가 없습니다"
+
+msgid "Could not link audio to webmmux: {err}"
+msgstr "오디오를 webmmux에 연결할 수 없습니다: {err}"
+
+msgid "Lossless"
+msgstr "무손실"
+
+msgid "Lossy"
+msgstr "손실"
+
+msgid "Choose folder…"
+msgstr "폴더 선택…"
+
+msgid "Automatic (recommended)"
+msgstr "자동(권장)"
+
+msgid "Preferences — easyCamera"
+msgstr "설정 — easyCamera"
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Save"
+msgstr "저장"
+
+msgid "Sources"
+msgstr "소스"
+
+msgid "Automatic detection"
+msgstr "자동 감지"
+
+msgid "Camera"
+msgstr "카메라"
+
+msgid "Resolution"
+msgstr "해상도"
+
+msgid "Microphone"
+msgstr "마이크"
+
+msgid "Capture and saving"
+msgstr "캡처 및 저장"
+
+msgid "seconds (0 = no countdown)"
+msgstr "초(0 = 카운트다운 없음)"
+
+msgid "Photo countdown"
+msgstr "사진 카운트다운"
+
+msgid "Photos folder"
+msgstr "사진 폴더"
+
+msgid "Videos folder"
+msgstr "동영상 폴더"
+
+msgid "WebP photos"
+msgstr "WebP 사진"
+
+msgid "Compression"
+msgstr "압축"
+
+msgid "Quality (1–100)"
+msgstr "품질(1–100)"
+
+msgid "Lossless uses WebP VP8L (bit-exact RGB). Lossy uses VP8 with the selected quality."
+msgstr "무손실은 WebP VP8L을 사용합니다(비트 단위 정확한 RGB). 손실은 선택한 품질로 VP8을 사용합니다."
+
+msgid "AV1 video (WebM)"
+msgstr "AV1 동영상(WebM)"
+
+msgid "Level (quantizer 0–63)"
+msgstr "레벨(양자화기 0–63)"
+
+msgid "0 = slower and better, 5 = faster"
+msgstr "0 = 느리고 더 좋음, 5 = 빠름"
+
+msgid "Encoding speed (0–5)"
+msgstr "인코딩 속도(0–5)"
+
+msgid "Lossless sets the AV1 quantizer to 0 (mathematically lossless, much larger files). With lossy compression, lower levels mean higher quality; 30–35 is a good compromise."
+msgstr "무손실은 AV1 양자화기를 0으로 설정합니다(수학적 무손실, 훨씬 큰 파일). 손실 압축에서는 레벨이 낮을수록 품질이 높습니다. 30–35가 좋은 절충점입니다."
+
+msgid "Opus audio (WebM)"
+msgstr "Opus 오디오(WebM)"
+
+msgid "Maximum quality (510 kbit/s)"
+msgstr "최고 품질(510 kbit/s)"
+
+msgid "Lossy (custom bitrate)"
+msgstr "손실(사용자 지정 비트레이트)"
+
+msgid "Mode"
+msgstr "모드"
+
+msgid "Bitrate (32–510 kbit/s)"
+msgstr "비트레이트(32–510 kbit/s)"
+
+msgid "Complexity (0–10)"
+msgstr "복잡도(0–10)"
+
+msgid "Opus is a lossy codec: “maximum quality” uses the 510 kbit/s stereo transparent preset (VBR, complexity 10). There is no true lossless Opus."
+msgstr "Opus는 손실 코덱입니다. “최고 품질”은 510 kbit/s 스테레오 투명 프리셋(VBR, 복잡도 10)을 사용합니다. 진정한 무손실 Opus는 없습니다."
+
+msgid "Error"
+msgstr "오류"
+
+msgid "Open"
+msgstr "열기"
+
+msgid "Save As…"
+msgstr "다른 이름으로 저장…"
+
+msgid "Delete"
+msgstr "삭제"
+
+msgid "Delete “{name}”?"
+msgstr "“{name}”을(를) 삭제할까요?"
+
+msgid "This action cannot be undone."
+msgstr "이 작업은 실행 취소할 수 없습니다."
+
+msgid "Could not open the file: {err}"
+msgstr "파일을 열 수 없습니다: {err}"
+
+msgid "Could not save the file: {err}"
+msgstr "파일을 저장할 수 없습니다: {err}"
+
+msgid "Could not delete the file: {err}"
+msgstr "파일을 삭제할 수 없습니다: {err}"
+
+msgid "Initial setup"
+msgstr "초기 설정"
+
+msgid "Choose the default sources and folders. You can change them later from Settings."
+msgstr "기본 소스와 폴더를 선택하세요. 나중에 설정에서 변경할 수 있습니다."
+
+msgid "Start"
+msgstr "시작"
+
+msgid "Show framerate"
+msgstr "프레임 속도 표시"
+
+msgid "General"
+msgstr "일반"
+
+msgid "Codec"
+msgstr "코덱"
+
+msgid "Device"
+msgstr "장치"
+
+msgid "Audio"
+msgstr "오디오"

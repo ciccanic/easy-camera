@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=easyCamera
+GenericName=Webcam Recorder
+Comment=Take photos and record video from your webcam
+Exec=easy-camera
+Icon=easy-camera
+Terminal=false
+Categories=AudioVideo;Video;
+StartupNotify=true
+StartupWMClass=easy-camera

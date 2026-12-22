@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easy-camera 0.1.0\n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: easyCamera translators\n"
+"Language-Team: Swedish\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: easy-camera\n"
+
+msgid "easyCamera"
+msgstr "easyCamera"
+
+msgid "Detecting devices…"
+msgstr "Identifierar enheter…"
+
+msgid "Looking for cameras and microphones."
+msgstr "Söker efter kameror och mikrofoner."
+
+msgid "File"
+msgstr "Arkiv"
+
+msgid "Quit"
+msgstr "Avsluta"
+
+msgid "Edit"
+msgstr "Redigera"
+
+msgid "Settings…"
+msgstr "Inställningar…"
+
+msgid "View"
+msgstr "Visa"
+
+msgid "Gallery"
+msgstr "Galleri"
+
+msgid "Fullscreen"
+msgstr "Helskärm"
+
+msgid "No camera detected"
+msgstr "Ingen kamera hittades"
+
+msgid "Connect a webcam and restart the application, or press S (or open Settings from the menu bar) to configure a source."
+msgstr "Anslut en webbkamera och starta om programmet, eller tryck på S (eller öppna Inställningar i menyraden) för att konfigurera en källa."
+
+msgid "Could not prepare the preview"
+msgstr "Förhandsvisningen kunde inte förberedas"
+
+msgid "Could not create folder"
+msgstr "Mappen kunde inte skapas"
+
+msgid "No camera is available for recording."
+msgstr "Ingen kamera är tillgänglig för inspelning."
+
+msgid "No microphone detected. Connect a microphone, select one in Settings, or record a video without audio."
+msgstr "Ingen mikrofon hittades. Anslut en mikrofon, välj en i Inställningar eller spela in en video utan ljud."
+
+msgid "Could not prepare the recording"
+msgstr "Inspelningen kunde inte förberedas"
+
+msgid "Could not start the recording."
+msgstr "Inspelningen kunde inte startas."
+
+msgid "Recording interrupted before it started"
+msgstr "Inspelningen avbröts innan den startade"
+
+msgid "Video file not found ({path}): {err}"
+msgstr "Videofilen hittades inte ({path}): {err}"
+
+msgid "The recording is empty: no frames received"
+msgstr "Inspelningen är tom: inga bildrutor togs emot"
+
+msgid "Could not save the settings"
+msgstr "Inställningarna kunde inte sparas"
+
+msgid "Photo capture failed"
+msgstr "Foto taget misslyckades"
+
+msgid "Recording failed"
+msgstr "Inspelningen misslyckades"
+
+msgid "Webcam error"
+msgstr "Webbkamerafel"
+
+msgid "Recording error"
+msgstr "Fel under inspelning"
+
+msgid "Could not open “{name}”: {err}"
+msgstr "Kunde inte öppna ”{name}”: {err}"
+
+msgid "No photos or videos yet."
+msgstr "Inga foton eller videor ännu."
+
+msgid "Photo"
+msgstr "Foto"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Frame without caps"
+msgstr "Bildruta utan caps"
+
+msgid "Invalid video caps: {err}"
+msgstr "Ogiltiga video-caps: {err}"
+
+msgid "Unexpected video format: {format:?} (expected RGB)"
+msgstr "Oväntat videoformat: {format:?} (RGB förväntades)"
+
+msgid "Negative video stride not supported"
+msgstr "Negativ video-stride stöds inte"
+
+msgid "Video stride shorter than the row"
+msgstr "Video-stride kortare än raden"
+
+msgid "Frame without buffer"
+msgstr "Bildruta utan buffert"
+
+msgid "Could not map the video frame"
+msgstr "Kunde inte mappa videobildrutan"
+
+msgid "RGB plane: {err}"
+msgstr "RGB-plan: {err}"
+
+msgid "Truncated RGB frame"
+msgstr "Trunkerad RGB-bildruta"
+
+msgid "WebP encoding failed: {err}"
+msgstr "WebP-kodning misslyckades: {err}"
+
+msgid "Could not create {path}: {err}"
+msgstr "Kunde inte skapa {path}: {err}"
+
+msgid "Could not write {path}: {err}"
+msgstr "Kunde inte skriva {path}: {err}"
+
+msgid "Could not save {path}: {err}"
+msgstr "Kunde inte spara {path}: {err}"
+
+msgid "No frame received from the webcam for the photo"
+msgstr "Ingen bildruta mottogs från webbkameran för fotot"
+
+msgid "GStreamer bus not available"
+msgstr "GStreamer-bussen är inte tillgänglig"
+
+msgid "Timeout while finalizing the video"
+msgstr "Tidsgränsen överskreds vid slutförande av videon"
+
+msgid "GStreamer element “{factory}” not available: {err}"
+msgstr "GStreamer-elementet ”{factory}” är inte tillgängligt: {err}"
+
+msgid "Could not add “{name}” to the pipeline: {err}"
+msgstr "Kunde inte lägga till ”{name}” i pipeline: {err}"
+
+msgid "GStreamer link failed: {source} → {sink}"
+msgstr "GStreamer-länkning misslyckades: {source} → {sink}"
+
+msgid "Could not add the video source: {err}"
+msgstr "Kunde inte lägga till videokällan: {err}"
+
+msgid "The GStreamer sink did not provide a GTK widget"
+msgstr "GStreamer-sinken tillhandahöll ingen GTK-widget"
+
+msgid "appsink not available: {err}"
+msgstr "appsink är inte tillgänglig: {err}"
+
+msgid "Could not add appsink: {err}"
+msgstr "Kunde inte lägga till appsink: {err}"
+
+msgid "Invalid appsink"
+msgstr "Ogiltig appsink"
+
+msgid "webmmux did not provide the video pad"
+msgstr "webmmux tillhandahöll ingen videopad"
+
+msgid "Video queue has no src pad"
+msgstr "Videokön saknar src-pad"
+
+msgid "Could not link video to webmmux: {err}"
+msgstr "Kunde inte länka video till webmmux: {err}"
+
+msgid "Could not add the audio source: {err}"
+msgstr "Kunde inte lägga till ljudkällan: {err}"
+
+msgid "webmmux did not provide the audio pad"
+msgstr "webmmux tillhandahöll ingen ljudpad"
+
+msgid "Audio queue has no src pad"
+msgstr "Ljudkön saknar src-pad"
+
+msgid "Could not link audio to webmmux: {err}"
+msgstr "Kunde inte länka ljud till webmmux: {err}"
+
+msgid "Lossless"
+msgstr "Förlustfri"
+
+msgid "Lossy"
+msgstr "Förlustbehäftad"
+
+msgid "Choose folder…"
+msgstr "Välj mapp…"
+
+msgid "Automatic (recommended)"
+msgstr "Automatisk (rekommenderas)"
+
+msgid "Preferences — easyCamera"
+msgstr "Inställningar — easyCamera"
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Save"
+msgstr "Spara"
+
+msgid "Sources"
+msgstr "Källor"
+
+msgid "Automatic detection"
+msgstr "Automatisk identifiering"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Resolution"
+msgstr "Upplösning"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Capture and saving"
+msgstr "Fånga och spara"
+
+msgid "seconds (0 = no countdown)"
+msgstr "sekunder (0 = ingen nedräkning)"
+
+msgid "Photo countdown"
+msgstr "Nedräkning för foto"
+
+msgid "Photos folder"
+msgstr "Fotomapp"
+
+msgid "Videos folder"
+msgstr "Videomapp"
+
+msgid "WebP photos"
+msgstr "WebP-foton"
+
+msgid "Compression"
+msgstr "Komprimering"
+
+msgid "Quality (1–100)"
+msgstr "Kvalitet (1–100)"
+
+msgid "Lossless uses WebP VP8L (bit-exact RGB). Lossy uses VP8 with the selected quality."
+msgstr "Förlustfri använder WebP VP8L (bit-exakt RGB). Förlustbehäftad använder VP8 med vald kvalitet."
+
+msgid "AV1 video (WebM)"
+msgstr "AV1-video (WebM)"
+
+msgid "Level (quantizer 0–63)"
+msgstr "Nivå (kvantiserare 0–63)"
+
+msgid "0 = slower and better, 5 = faster"
+msgstr "0 = långsammare och bättre, 5 = snabbare"
+
+msgid "Encoding speed (0–5)"
+msgstr "Kodningshastighet (0–5)"
+
+msgid "Lossless sets the AV1 quantizer to 0 (mathematically lossless, much larger files). With lossy compression, lower levels mean higher quality; 30–35 is a good compromise."
+msgstr "Förlustfri sätter AV1-kvantiseraren till 0 (matematiskt förlustfri, mycket större filer). Vid förlustbehäftad komprimering innebär lägre nivåer högre kvalitet; 30–35 är en bra kompromiss."
+
+msgid "Opus audio (WebM)"
+msgstr "Opus-ljud (WebM)"
+
+msgid "Maximum quality (510 kbit/s)"
+msgstr "Maximal kvalitet (510 kbit/s)"
+
+msgid "Lossy (custom bitrate)"
+msgstr "Förlustbehäftad (anpassad bitrate)"
+
+msgid "Mode"
+msgstr "Läge"
+
+msgid "Bitrate (32–510 kbit/s)"
+msgstr "Bitrate (32–510 kbit/s)"
+
+msgid "Complexity (0–10)"
+msgstr "Komplexitet (0–10)"
+
+msgid "Opus is a lossy codec: “maximum quality” uses the 510 kbit/s stereo transparent preset (VBR, complexity 10). There is no true lossless Opus."
+msgstr "Opus är en förlustbehäftad codec: ”maximal kvalitet” använder den transparenta förinställningen 510 kbit/s stereo (VBR, komplexitet 10). Det finns ingen helt förlustfri Opus."
+
+msgid "Error"
+msgstr "Fel"
+
+msgid "Open"
+msgstr "Öppna"
+
+msgid "Save As…"
+msgstr "Spara som…"
+
+msgid "Delete"
+msgstr "Ta bort"
+
+msgid "Delete “{name}”?"
+msgstr "Ta bort ”{name}”?"
+
+msgid "This action cannot be undone."
+msgstr "Denna åtgärd kan inte ångras."
+
+msgid "Could not open the file: {err}"
+msgstr "Kunde inte öppna filen: {err}"
+
+msgid "Could not save the file: {err}"
+msgstr "Kunde inte spara filen: {err}"
+
+msgid "Could not delete the file: {err}"
+msgstr "Kunde inte ta bort filen: {err}"
+
+msgid "Initial setup"
+msgstr "Första inställningen"
+
+msgid "Choose the default sources and folders. You can change them later from Settings."
+msgstr "Välj standardkällor och -mappar. Du kan ändra dem senare i Inställningar."
+
+msgid "Start"
+msgstr "Starta"
+
+msgid "Show framerate"
+msgstr "Visa bildfrekvens"
+
+msgid "General"
+msgstr "Allmänt"
+
+msgid "Codec"
+msgstr "Codec"
+
+msgid "Device"
+msgstr "Enhet"
+
+msgid "Audio"
+msgstr "Ljud"

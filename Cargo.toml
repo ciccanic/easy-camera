@@ -1,0 +1,31 @@
+[package]
+name = "easy-camera"
+version = "0.1.0"
+edition = "2021"
+description = "easyCamera — webcam photo and video recorder for Linux (GTK3 + OpenGL + GStreamer + AV1/Opus/WebP)"
+license = "MIT"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+glib = "0.22"
+glow = "0.18"
+gtk = { version = "0.19", features = ["v3_24"] }
+gstreamer = { version = "0.25", features = ["v1_20"] }
+gstreamer-app = { version = "0.25", features = ["v1_20"] }
+gstreamer-video = { version = "0.25", features = ["v1_20"] }
+image-webp = "0.2.5"
+libc = "0.2"
+libloading = "0.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+gettext-rs = "0.9"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+
+# Keep debug builds responsive enough for realtime AV1 encoding and UI work.
+[profile.dev.package."*"]
+opt-level = 2

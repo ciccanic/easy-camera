@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easy-camera 0.1.0\n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: easyCamera translators\n"
+"Language-Team: Finnish\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: easy-camera\n"
+
+msgid "easyCamera"
+msgstr "easyCamera"
+
+msgid "Detecting devices…"
+msgstr "Tunnistetaan laitteita…"
+
+msgid "Looking for cameras and microphones."
+msgstr "Etsitään kameroita ja mikrofoneja."
+
+msgid "File"
+msgstr "Tiedosto"
+
+msgid "Quit"
+msgstr "Lopeta"
+
+msgid "Edit"
+msgstr "Muokkaa"
+
+msgid "Settings…"
+msgstr "Asetukset…"
+
+msgid "View"
+msgstr "Näytä"
+
+msgid "Gallery"
+msgstr "Galleria"
+
+msgid "Fullscreen"
+msgstr "Koko näyttö"
+
+msgid "No camera detected"
+msgstr "Kameraa ei löytynyt"
+
+msgid "Connect a webcam and restart the application, or press S (or open Settings from the menu bar) to configure a source."
+msgstr "Liitä verkkokamera ja käynnistä sovellus uudelleen tai paina S (tai avaa Asetukset valikkoriviltä) määrittääksesi lähteen."
+
+msgid "Could not prepare the preview"
+msgstr "Esikatselua ei voitu valmistella"
+
+msgid "Could not create folder"
+msgstr "Kansiota ei voitu luoda"
+
+msgid "No camera is available for recording."
+msgstr "Tallennukseen ei ole käytettävissä kameraa."
+
+msgid "No microphone detected. Connect a microphone, select one in Settings, or record a video without audio."
+msgstr "Äänitettä ei löytynyt. Liitä mikrofoni, valitse se Asetuksista tai tallenna video ilman ääntä."
+
+msgid "Could not prepare the recording"
+msgstr "Tallennusta ei voitu valmistella"
+
+msgid "Could not start the recording."
+msgstr "Tallennusta ei voitu aloittaa."
+
+msgid "Recording interrupted before it started"
+msgstr "Tallennus keskeytyi ennen alkua"
+
+msgid "Video file not found ({path}): {err}"
+msgstr "Videotiedostoa ei löytynyt ({path}): {err}"
+
+msgid "The recording is empty: no frames received"
+msgstr "Tallennus on tyhjä: kehyksiä ei vastaanotettu"
+
+msgid "Could not save the settings"
+msgstr "Asetuksia ei voitu tallentaa"
+
+msgid "Photo capture failed"
+msgstr "Kuvan ottaminen epäonnistui"
+
+msgid "Recording failed"
+msgstr "Tallennus epäonnistui"
+
+msgid "Webcam error"
+msgstr "Verkkokameravirhe"
+
+msgid "Recording error"
+msgstr "Virhe tallennuksen aikana"
+
+msgid "Could not open “{name}”: {err}"
+msgstr "Tiedostoa “{name}” ei voitu avata: {err}"
+
+msgid "No photos or videos yet."
+msgstr "Ei vielä kuvia tai videoita."
+
+msgid "Photo"
+msgstr "Kuva"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Frame without caps"
+msgstr "Kehys ilman caps-tietoja"
+
+msgid "Invalid video caps: {err}"
+msgstr "Virheelliset videocaps-tiedot: {err}"
+
+msgid "Unexpected video format: {format:?} (expected RGB)"
+msgstr "Odottamaton videoformaatti: {format:?} (RGB odotettiin)"
+
+msgid "Negative video stride not supported"
+msgstr "Negatiivista videostrideä ei tueta"
+
+msgid "Video stride shorter than the row"
+msgstr "Videostride on lyhyempi kuin rivi"
+
+msgid "Frame without buffer"
+msgstr "Kehys ilman puskuria"
+
+msgid "Could not map the video frame"
+msgstr "Videokehystä ei voitu kartoittaa"
+
+msgid "RGB plane: {err}"
+msgstr "RGB-taso: {err}"
+
+msgid "Truncated RGB frame"
+msgstr "Katkaistu RGB-kehys"
+
+msgid "WebP encoding failed: {err}"
+msgstr "WebP-koodaus epäonnistui: {err}"
+
+msgid "Could not create {path}: {err}"
+msgstr "Kohdetta {path} ei voitu luoda: {err}"
+
+msgid "Could not write {path}: {err}"
+msgstr "Kohteeseen {path} ei voitu kirjoittaa: {err}"
+
+msgid "Could not save {path}: {err}"
+msgstr "Kohdetta {path} ei voitu tallentaa: {err}"
+
+msgid "No frame received from the webcam for the photo"
+msgstr "Verkkokamerasta ei saatu kuvaa valokuvaa varten"
+
+msgid "GStreamer bus not available"
+msgstr "GStreamer-väylä ei ole käytettävissä"
+
+msgid "Timeout while finalizing the video"
+msgstr "Aikakatkaisu videon viimeistelyssä"
+
+msgid "GStreamer element “{factory}” not available: {err}"
+msgstr "GStreamer-elementti “{factory}” ei ole käytettävissä: {err}"
+
+msgid "Could not add “{name}” to the pipeline: {err}"
+msgstr "Kohdetta “{name}” ei voitu lisätä putkeen: {err}"
+
+msgid "GStreamer link failed: {source} → {sink}"
+msgstr "GStreamer-linkitys epäonnistui: {source} → {sink}"
+
+msgid "Could not add the video source: {err}"
+msgstr "Videolähdettä ei voitu lisätä: {err}"
+
+msgid "The GStreamer sink did not provide a GTK widget"
+msgstr "GStreamer-sink ei tarjonnut GTK-widgetiä"
+
+msgid "appsink not available: {err}"
+msgstr "appsink ei ole käytettävissä: {err}"
+
+msgid "Could not add appsink: {err}"
+msgstr "appsink-päätettä ei voitu lisätä: {err}"
+
+msgid "Invalid appsink"
+msgstr "Virheellinen appsink"
+
+msgid "webmmux did not provide the video pad"
+msgstr "webmmux ei tarjonnut videopadia"
+
+msgid "Video queue has no src pad"
+msgstr "Videojonossa ei ole src-padia"
+
+msgid "Could not link video to webmmux: {err}"
+msgstr "Videota ei voitu linkittää webmmux-piiriin: {err}"
+
+msgid "Could not add the audio source: {err}"
+msgstr "Äänilähdettä ei voitu lisätä: {err}"
+
+msgid "webmmux did not provide the audio pad"
+msgstr "webmmux ei tarjonnut äänipadia"
+
+msgid "Audio queue has no src pad"
+msgstr "Äänijonossa ei ole src-padia"
+
+msgid "Could not link audio to webmmux: {err}"
+msgstr "Ääntä ei voitu linkittää webmmux-piiriin: {err}"
+
+msgid "Lossless"
+msgstr "Häviötön"
+
+msgid "Lossy"
+msgstr "Häviöllinen"
+
+msgid "Choose folder…"
+msgstr "Valitse kansio…"
+
+msgid "Automatic (recommended)"
+msgstr "Automaattinen (suositeltu)"
+
+msgid "Preferences — easyCamera"
+msgstr "Asetukset — easyCamera"
+
+msgid "Cancel"
+msgstr "Peruuta"
+
+msgid "Save"
+msgstr "Tallenna"
+
+msgid "Sources"
+msgstr "Lähteet"
+
+msgid "Automatic detection"
+msgstr "Automaattinen tunnistus"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Resolution"
+msgstr "Tarkkuus"
+
+msgid "Microphone"
+msgstr "Mikrofoni"
+
+msgid "Capture and saving"
+msgstr "Kaappaus ja tallennus"
+
+msgid "seconds (0 = no countdown)"
+msgstr "sekuntia (0 = ei laskuria)"
+
+msgid "Photo countdown"
+msgstr "Kuvan lähtölasku"
+
+msgid "Photos folder"
+msgstr "Kuvakansio"
+
+msgid "Videos folder"
+msgstr "Videokansio"
+
+msgid "WebP photos"
+msgstr "WebP-kuvat"
+
+msgid "Compression"
+msgstr "Pakkaus"
+
+msgid "Quality (1–100)"
+msgstr "Laatu (1–100)"
+
+msgid "Lossless uses WebP VP8L (bit-exact RGB). Lossy uses VP8 with the selected quality."
+msgstr "Häviötön käyttää WebP VP8L -muotoa (bittitarkka RGB). Häviöllinen käyttää VP8-muotoa valitulla laadulla."
+
+msgid "AV1 video (WebM)"
+msgstr "AV1-video (WebM)"
+
+msgid "Level (quantizer 0–63)"
+msgstr "Taso (kvantisointi 0–63)"
+
+msgid "0 = slower and better, 5 = faster"
+msgstr "0 = hitaampi ja parempi, 5 = nopeampi"
+
+msgid "Encoding speed (0–5)"
+msgstr "Koodausnopeus (0–5)"
+
+msgid "Lossless sets the AV1 quantizer to 0 (mathematically lossless, much larger files). With lossy compression, lower levels mean higher quality; 30–35 is a good compromise."
+msgstr "Häviötön asettaa AV1-kvantisointiarvon 0:aan (matemaattisesti häviötön, paljon suuremmat tiedostot). Häviöllisessä pakkauksessa matalammat tasot tarkoittavat parempaa laatua; 30–35 on hyvä kompromissi."
+
+msgid "Opus audio (WebM)"
+msgstr "Opus-ääni (WebM)"
+
+msgid "Maximum quality (510 kbit/s)"
+msgstr "Paras laatu (510 kbit/s)"
+
+msgid "Lossy (custom bitrate)"
+msgstr "Häviöllinen (mukautettu bitrate)"
+
+msgid "Mode"
+msgstr "Tila"
+
+msgid "Bitrate (32–510 kbit/s)"
+msgstr "Bitrate (32–510 kbit/s)"
+
+msgid "Complexity (0–10)"
+msgstr "Monimutkaisuus (0–10)"
+
+msgid "Opus is a lossy codec: “maximum quality” uses the 510 kbit/s stereo transparent preset (VBR, complexity 10). There is no true lossless Opus."
+msgstr "Opus on häviöllinen koodekki: “paras laatu” käyttää 510 kbit/s stereo -läpinäkyvyysasetusta (VBR, monimutkaisuus 10). Täysin häviötöntä Opusta ei ole."
+
+msgid "Error"
+msgstr "Virhe"
+
+msgid "Open"
+msgstr "Avaa"
+
+msgid "Save As…"
+msgstr "Tallenna nimellä…"
+
+msgid "Delete"
+msgstr "Poista"
+
+msgid "Delete “{name}”?"
+msgstr "Poistetaanko “{name}”?"
+
+msgid "This action cannot be undone."
+msgstr "Tätä toimintoa ei voi kumota."
+
+msgid "Could not open the file: {err}"
+msgstr "Tiedostoa ei voitu avata: {err}"
+
+msgid "Could not save the file: {err}"
+msgstr "Tiedostoa ei voitu tallentaa: {err}"
+
+msgid "Could not delete the file: {err}"
+msgstr "Tiedostoa ei voitu poistaa: {err}"
+
+msgid "Initial setup"
+msgstr "Alkuasetukset"
+
+msgid "Choose the default sources and folders. You can change them later from Settings."
+msgstr "Valitse oletuslähteet ja -kansiot. Voit muuttaa niitä myöhemmin Asetuksista."
+
+msgid "Start"
+msgstr "Aloita"
+
+msgid "Show framerate"
+msgstr "Näytä kuvataajuus"
+
+msgid "General"
+msgstr "Yleiset"
+
+msgid "Codec"
+msgstr "Koodekit"
+
+msgid "Device"
+msgstr "Laite"
+
+msgid "Audio"
+msgstr "Ääni"

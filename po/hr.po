@@ -1,0 +1,345 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: easy-camera 0.1.0\n"
+"POT-Creation-Date: 2026-12-22 00:00+0000\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: easyCamera translators\n"
+"Language-Team: Croatian\n"
+"Language: hr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: easy-camera\n"
+
+msgid "easyCamera"
+msgstr "easyCamera"
+
+msgid "Detecting devices…"
+msgstr "Otkrivanje uređaja…"
+
+msgid "Looking for cameras and microphones."
+msgstr "Traženje kamera i mikrofona."
+
+msgid "File"
+msgstr "Datoteka"
+
+msgid "Quit"
+msgstr "Izlaz"
+
+msgid "Edit"
+msgstr "Uredi"
+
+msgid "Settings…"
+msgstr "Postavke…"
+
+msgid "View"
+msgstr "Prikaz"
+
+msgid "Gallery"
+msgstr "Galerija"
+
+msgid "Fullscreen"
+msgstr "Cijeli zaslon"
+
+msgid "No camera detected"
+msgstr "Nije pronađena kamera"
+
+msgid "Connect a webcam and restart the application, or press S (or open Settings from the menu bar) to configure a source."
+msgstr "Povežite web-kameru i ponovno pokrenite aplikaciju ili pritisnite S (ili otvorite Postavke na traci izbornika) za konfiguriranje izvora."
+
+msgid "Could not prepare the preview"
+msgstr "Pregled nije moguće pripremiti"
+
+msgid "Could not create folder"
+msgstr "Mapu nije moguće stvoriti"
+
+msgid "No camera is available for recording."
+msgstr "Nema dostupne kamere za snimanje."
+
+msgid "No microphone detected. Connect a microphone, select one in Settings, or record a video without audio."
+msgstr "Nije pronađen mikrofon. Povežite mikrofon, odaberite ga u Postavkama ili snimite video bez zvuka."
+
+msgid "Could not prepare the recording"
+msgstr "Snimanje nije moguće pripremiti"
+
+msgid "Could not start the recording."
+msgstr "Snimanje nije moguće pokrenuti."
+
+msgid "Recording interrupted before it started"
+msgstr "Snimanje je prekinuto prije početka"
+
+msgid "Video file not found ({path}): {err}"
+msgstr "Video datoteka nije pronađena ({path}): {err}"
+
+msgid "The recording is empty: no frames received"
+msgstr "Snimka je prazna: nisu primljeni kadrovi"
+
+msgid "Could not save the settings"
+msgstr "Postavke nije moguće spremiti"
+
+msgid "Photo capture failed"
+msgstr "Snimanje fotografije nije uspjelo"
+
+msgid "Recording failed"
+msgstr "Snimanje nije uspjelo"
+
+msgid "Webcam error"
+msgstr "Pogreška web-kamere"
+
+msgid "Recording error"
+msgstr "Pogreška tijekom snimanja"
+
+msgid "Could not open “{name}”: {err}"
+msgstr "Nije moguće otvoriti „{name}”: {err}"
+
+msgid "No photos or videos yet."
+msgstr "Još nema fotografija ni videozapisa."
+
+msgid "Photo"
+msgstr "Fotografija"
+
+msgid "Video"
+msgstr "Video"
+
+msgid "Frame without caps"
+msgstr "Kadar bez caps"
+
+msgid "Invalid video caps: {err}"
+msgstr "Nevažeći video caps: {err}"
+
+msgid "Unexpected video format: {format:?} (expected RGB)"
+msgstr "Neočekivani video format: {format:?} (očekivao se RGB)"
+
+msgid "Negative video stride not supported"
+msgstr "Negativan video korak nije podržan"
+
+msgid "Video stride shorter than the row"
+msgstr "Video korak kraći od retka"
+
+msgid "Frame without buffer"
+msgstr "Kadar bez međuspremnika"
+
+msgid "Could not map the video frame"
+msgstr "Nije moguće mapirati video kadar"
+
+msgid "RGB plane: {err}"
+msgstr "RGB ravnina: {err}"
+
+msgid "Truncated RGB frame"
+msgstr "Skraćeni RGB kadar"
+
+msgid "WebP encoding failed: {err}"
+msgstr "Kodiranje WebP nije uspjelo: {err}"
+
+msgid "Could not create {path}: {err}"
+msgstr "Nije moguće stvoriti {path}: {err}"
+
+msgid "Could not write {path}: {err}"
+msgstr "Nije moguće zapisati {path}: {err}"
+
+msgid "Could not save {path}: {err}"
+msgstr "Nije moguće spremiti {path}: {err}"
+
+msgid "No frame received from the webcam for the photo"
+msgstr "Nije primljen kadar s web-kamere za fotografiju"
+
+msgid "GStreamer bus not available"
+msgstr "GStreamer sabirnica nije dostupna"
+
+msgid "Timeout while finalizing the video"
+msgstr "Isteklo vrijeme tijekom finalizacije videa"
+
+msgid "GStreamer element “{factory}” not available: {err}"
+msgstr "GStreamer element „{factory}” nije dostupan: {err}"
+
+msgid "Could not add “{name}” to the pipeline: {err}"
+msgstr "Nije moguće dodati „{name}” u cjevovod: {err}"
+
+msgid "GStreamer link failed: {source} → {sink}"
+msgstr "GStreamer povezivanje nije uspjelo: {source} → {sink}"
+
+msgid "Could not add the video source: {err}"
+msgstr "Nije moguće dodati video izvor: {err}"
+
+msgid "The GStreamer sink did not provide a GTK widget"
+msgstr "GStreamer prilagodnik nije pružio GTK widget"
+
+msgid "appsink not available: {err}"
+msgstr "appsink nije dostupan: {err}"
+
+msgid "Could not add appsink: {err}"
+msgstr "Nije moguće dodati appsink: {err}"
+
+msgid "Invalid appsink"
+msgstr "Nevažeći appsink"
+
+msgid "webmmux did not provide the video pad"
+msgstr "webmmux nije pružio video pad"
+
+msgid "Video queue has no src pad"
+msgstr "Video red nema src pad"
+
+msgid "Could not link video to webmmux: {err}"
+msgstr "Nije moguće povezati video s webmmux: {err}"
+
+msgid "Could not add the audio source: {err}"
+msgstr "Nije moguće dodati audio izvor: {err}"
+
+msgid "webmmux did not provide the audio pad"
+msgstr "webmmux nije pružio audio pad"
+
+msgid "Audio queue has no src pad"
+msgstr "Audio red nema src pad"
+
+msgid "Could not link audio to webmmux: {err}"
+msgstr "Nije moguće povezati audio s webmmux: {err}"
+
+msgid "Lossless"
+msgstr "Bez gubitaka"
+
+msgid "Lossy"
+msgstr "S gubicima"
+
+msgid "Choose folder…"
+msgstr "Odaberi mapu…"
+
+msgid "Automatic (recommended)"
+msgstr "Automatski (preporučeno)"
+
+msgid "Preferences — easyCamera"
+msgstr "Postavke — easyCamera"
+
+msgid "Cancel"
+msgstr "Odustani"
+
+msgid "Save"
+msgstr "Spremi"
+
+msgid "Sources"
+msgstr "Izvori"
+
+msgid "Automatic detection"
+msgstr "Automatsko otkrivanje"
+
+msgid "Camera"
+msgstr "Kamera"
+
+msgid "Resolution"
+msgstr "Razlučivost"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "Capture and saving"
+msgstr "Snimanje i spremanje"
+
+msgid "seconds (0 = no countdown)"
+msgstr "sekundi (0 = bez odbrojavanja)"
+
+msgid "Photo countdown"
+msgstr "Odbrojavanje za fotografiju"
+
+msgid "Photos folder"
+msgstr "Mapa za fotografije"
+
+msgid "Videos folder"
+msgstr "Mapa za videozapise"
+
+msgid "WebP photos"
+msgstr "WebP fotografije"
+
+msgid "Compression"
+msgstr "Kompresija"
+
+msgid "Quality (1–100)"
+msgstr "Kvaliteta (1–100)"
+
+msgid "Lossless uses WebP VP8L (bit-exact RGB). Lossy uses VP8 with the selected quality."
+msgstr "Bez gubitaka koristi WebP VP8L (bitno točan RGB). S gubicima koristi VP8 s odabranom kvalitetom."
+
+msgid "AV1 video (WebM)"
+msgstr "AV1 video (WebM)"
+
+msgid "Level (quantizer 0–63)"
+msgstr "Razina (kvantizator 0–63)"
+
+msgid "0 = slower and better, 5 = faster"
+msgstr "0 = sporije i bolje, 5 = brže"
+
+msgid "Encoding speed (0–5)"
+msgstr "Brzina kodiranja (0–5)"
+
+msgid "Lossless sets the AV1 quantizer to 0 (mathematically lossless, much larger files). With lossy compression, lower levels mean higher quality; 30–35 is a good compromise."
+msgstr "Bez gubitaka postavlja AV1 kvantizator na 0 (matematički bez gubitaka, mnogo veće datoteke). Kod kompresije s gubicima niže razine znače višu kvalitetu; 30–35 je dobar kompromis."
+
+msgid "Opus audio (WebM)"
+msgstr "Opus audio (WebM)"
+
+msgid "Maximum quality (510 kbit/s)"
+msgstr "Maksimalna kvaliteta (510 kbit/s)"
+
+msgid "Lossy (custom bitrate)"
+msgstr "S gubicima (prilagođeni bitrate)"
+
+msgid "Mode"
+msgstr "Način rada"
+
+msgid "Bitrate (32–510 kbit/s)"
+msgstr "Bitrate (32–510 kbit/s)"
+
+msgid "Complexity (0–10)"
+msgstr "Složenost (0–10)"
+
+msgid "Opus is a lossy codec: “maximum quality” uses the 510 kbit/s stereo transparent preset (VBR, complexity 10). There is no true lossless Opus."
+msgstr "Opus je kodek s gubicima: „maksimalna kvaliteta” koristi prozirnu postavku 510 kbit/s stereo (VBR, složenost 10). Ne postoji istinski Opus bez gubitaka."
+
+msgid "Error"
+msgstr "Pogreška"
+
+msgid "Open"
+msgstr "Otvori"
+
+msgid "Save As…"
+msgstr "Spremi kao…"
+
+msgid "Delete"
+msgstr "Izbriši"
+
+msgid "Delete “{name}”?"
+msgstr "Izbrisati „{name}”?"
+
+msgid "This action cannot be undone."
+msgstr "Ova radnja se ne može poništiti."
+
+msgid "Could not open the file: {err}"
+msgstr "Nije moguće otvoriti datoteku: {err}"
+
+msgid "Could not save the file: {err}"
+msgstr "Nije moguće spremiti datoteku: {err}"
+
+msgid "Could not delete the file: {err}"
+msgstr "Nije moguće izbrisati datoteku: {err}"
+
+msgid "Initial setup"
+msgstr "Početno postavljanje"
+
+msgid "Choose the default sources and folders. You can change them later from Settings."
+msgstr "Odaberite zadane izvore i mape. Kasnije ih možete promijeniti u Postavkama."
+
+msgid "Start"
+msgstr "Započni"
+
+msgid "Show framerate"
+msgstr "Prikaži broj sličica u sekundi"
+
+msgid "General"
+msgstr "Općenito"
+
+msgid "Codec"
+msgstr "Kodeci"
+
+msgid "Device"
+msgstr "Uređaj"
+
+msgid "Audio"
+msgstr "Audio"
