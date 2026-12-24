@@ -85,18 +85,28 @@ impl Default for VideoSettings {
     }
 }
 
+#[derive(Clone, Copy, Debug, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum AudioCodec {
+    #[default]
+    Opus,
+    Vorbis,
+}
+
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 #[serde(default)]
 pub struct AudioSettings {
-    /// Opus target bitrate, in kbit/s (32..=510 for stereo).
+    pub codec: AudioCodec,
+    /// Audio target bitrate, in kbit/s (32..=510 for Opus, 32..=250 for Vorbis).
     pub bitrate_kbps: u32,
-    /// Opus complexity, 0..=10.
+    /// Opus complexity or Vorbis quality, 0..=10.
     pub level: u8,
 }
 
 impl Default for AudioSettings {
     fn default() -> Self {
         Self {
+            codec: AudioCodec::Opus,
             bitrate_kbps: 128,
             level: 10,
         }
@@ -203,7 +213,11 @@ impl Settings {
         self.webp.quality = self.webp.quality.clamp(1, 100);
         self.video.level = self.video.level.min(63);
         self.video.speed = self.video.speed.min(5);
-        self.audio.bitrate_kbps = self.audio.bitrate_kbps.clamp(32, 510);
+        let max_audio_bitrate = match self.audio.codec {
+            AudioCodec::Opus => 510,
+            AudioCodec::Vorbis => 250,
+        };
+        self.audio.bitrate_kbps = self.audio.bitrate_kbps.clamp(32, max_audio_bitrate);
         self.audio.level = self.audio.level.min(10);
         if let Some(res) = self.resolution {
             if res.width < 64 || res.height < 64 {

@@ -349,3 +349,12 @@ msgstr "Видео (WebM)"
 
 msgid "Lossless uses quantizer 0; in lossy mode lower levels mean higher quality."
 msgstr "Без губитака користи квантизатор 0; са губицима, нижи нивои значе виши квалитет."
+
+msgid "Audio (WebM)"
+msgstr "Аудио (WebM)"
+
+msgid "Bitrate (32–250 kbit/s)"
+msgstr "Битрејт (32–250 kbit/s)"
+
+msgid "Quality (0–10)"
+msgstr "Квалитет (0–10)"

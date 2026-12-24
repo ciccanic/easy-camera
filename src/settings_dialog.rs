@@ -8,8 +8,8 @@ use gtk::prelude::*;
 use crate::devices::{DeviceCatalog, MediaDevice};
 use crate::i18n::tr;
 use crate::settings::{
-    AudioSettings, QualityMode, Resolution, Settings, VideoCodec, VideoSettings, WebpSettings,
-    MAX_COUNTDOWN,
+    AudioCodec, AudioSettings, QualityMode, Resolution, Settings, VideoCodec, VideoSettings,
+    WebpSettings, MAX_COUNTDOWN,
 };
 
 pub(crate) const CAM_AUTO: &str = "__auto__";
@@ -183,7 +183,7 @@ pub fn show_settings_dialog<F, C>(
     dialog.set_title(&tr("Preferences — easyCamera"));
     dialog.set_transient_for(Some(parent));
     dialog.set_modal(true);
-    dialog.set_default_size(720, 600);
+    dialog.set_default_size(720, 680);
     dialog.add_button(&tr("Cancel"), gtk::ResponseType::Cancel);
     dialog.add_button(&tr("Save"), gtk::ResponseType::Ok);
     dialog.set_default_response(gtk::ResponseType::Ok);
@@ -400,24 +400,76 @@ pub fn show_settings_dialog<F, C>(
     let video_hint = hint_label(&tr("Lossless uses quantizer 0; in lossy mode lower levels mean higher quality."));
     video_grid.attach(&video_hint, 0, 4, 2, 1);
 
-    // Opus audio (lossy only: no mode selector)
-    codec_page.pack_start(&section_header(&tr("Opus audio (WebM)")), false, false, 0);
+    // Audio (WebM): Opus or Vorbis
+    codec_page.pack_start(&section_header(&tr("Audio (WebM)")), false, false, 0);
     let audio_grid = gtk::Grid::new();
     audio_grid.set_row_spacing(10);
     audio_grid.set_column_spacing(16);
     audio_grid.set_hexpand(true);
     codec_page.pack_start(&audio_grid, false, false, 0);
 
+    let audio_codec = combo();
+    audio_codec.append(Some("opus"), "Opus");
+    audio_codec.append(Some("vorbis"), "Vorbis");
+    let audio_codec_id = match current.audio.codec {
+        AudioCodec::Opus => "opus",
+        AudioCodec::Vorbis => "vorbis",
+    };
+    audio_codec.set_active_id(Some(audio_codec_id));
+    attach_row(&audio_grid, 0, &tr("Codec"), &audio_codec);
+
+    let initial_vorbis = current.audio.codec == AudioCodec::Vorbis;
+    let initial_bitrate_max = if initial_vorbis { 250.0 } else { 510.0 };
     let audio_bitrate = scale(
         32.0,
-        510.0,
+        initial_bitrate_max,
         1.0,
-        current.audio.bitrate_kbps.clamp(32, 510) as f64,
+        current
+            .audio
+            .bitrate_kbps
+            .clamp(32, initial_bitrate_max as u32) as f64,
     );
-    attach_row(&audio_grid, 0, &tr("Bitrate (32–510 kbit/s)"), &audio_bitrate);
+    let audio_bitrate_label = form_label(&tr(if initial_vorbis {
+        "Bitrate (32–250 kbit/s)"
+    } else {
+        "Bitrate (32–510 kbit/s)"
+    }));
+    audio_grid.attach(&audio_bitrate_label, 0, 1, 1, 1);
+    audio_grid.attach(&audio_bitrate, 1, 1, 1, 1);
 
     let audio_complexity = scale(0.0, 10.0, 1.0, current.audio.level.min(10) as f64);
-    attach_row(&audio_grid, 1, &tr("Complexity (0–10)"), &audio_complexity);
+    let audio_level_label = form_label(&tr(if initial_vorbis {
+        "Quality (0–10)"
+    } else {
+        "Complexity (0–10)"
+    }));
+    audio_grid.attach(&audio_level_label, 0, 2, 1, 1);
+    audio_grid.attach(&audio_complexity, 1, 2, 1, 1);
+
+    {
+        let bitrate = audio_bitrate.clone();
+        let bitrate_label = audio_bitrate_label.clone();
+        let level_label = audio_level_label.clone();
+        audio_codec.connect_changed(move |combo| {
+            let vorbis = combo.active_id().as_deref() == Some("vorbis");
+            let upper = if vorbis { 250.0 } else { 510.0 };
+            let adjustment = bitrate.adjustment();
+            adjustment.set_upper(upper);
+            if bitrate.value() > upper {
+                bitrate.set_value(upper);
+            }
+            bitrate_label.set_text(&tr(if vorbis {
+                "Bitrate (32–250 kbit/s)"
+            } else {
+                "Bitrate (32–510 kbit/s)"
+            }));
+            level_label.set_text(&tr(if vorbis {
+                "Quality (0–10)"
+            } else {
+                "Complexity (0–10)"
+            }));
+        });
+    }
 
     notebook.append_page(
         &codec_page,
@@ -497,8 +549,15 @@ pub fn show_settings_dialog<F, C>(
                 speed: scale_int(&video_speed).clamp(0, 5) as u8,
             };
 
+            let a_vorbis = audio_codec.active_id().as_deref() == Some("vorbis");
+            let max_audio_bitrate = if a_vorbis { 250 } else { 510 };
             new_settings.audio = AudioSettings {
-                bitrate_kbps: scale_int(&audio_bitrate).clamp(32, 510) as u32,
+                codec: if a_vorbis {
+                    AudioCodec::Vorbis
+                } else {
+                    AudioCodec::Opus
+                },
+                bitrate_kbps: scale_int(&audio_bitrate).clamp(32, max_audio_bitrate) as u32,
                 level: scale_int(&audio_complexity).clamp(0, 10) as u8,
             };
 

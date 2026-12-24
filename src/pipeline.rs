@@ -13,7 +13,7 @@ use crate::devices::MediaDevice;
 use crate::events::AppEvent;
 use crate::i18n::{tr, tr_args};
 use crate::media;
-use crate::settings::{AudioSettings, QualityMode, Resolution, VideoCodec, VideoSettings};
+use crate::settings::{AudioCodec, AudioSettings, QualityMode, Resolution, VideoCodec, VideoSettings};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SinkKind {
@@ -523,12 +523,28 @@ fn configure_vpx_encoder(
     Ok(())
 }
 
+fn configure_audio_encoder(element: &gst::Element, settings: &AudioSettings) -> Result<(), String> {
+    match settings.codec {
+        AudioCodec::Opus => configure_opus_encoder(element, settings),
+        AudioCodec::Vorbis => configure_vorbis_encoder(element, settings),
+    }
+}
+
 fn configure_opus_encoder(element: &gst::Element, settings: &AudioSettings) -> Result<(), String> {
     let bitrate_bps = settings.bitrate_kbps.clamp(32, 510) * 1000;
     let complexity = u32::from(settings.level.min(10));
     element.set_property_from_str("bitrate-type", "vbr");
     element.set_property("bitrate", bitrate_bps.clamp(4000, 650_000) as i32);
     element.set_property("complexity", complexity as i32);
+    Ok(())
+}
+
+fn configure_vorbis_encoder(element: &gst::Element, settings: &AudioSettings) -> Result<(), String> {
+    let bitrate_bps = (settings.bitrate_kbps.clamp(32, 250) * 1000).min(250_000) as i32;
+    let quality = (settings.level.min(10) as f32 / 10.0).clamp(0.0, 1.0);
+    element.set_property("managed", true);
+    element.set_property("bitrate", bitrate_bps);
+    element.set_property("quality", quality);
     Ok(())
 }
 
@@ -618,7 +634,7 @@ pub fn build_recording(
             )
         })?;
 
-    // --- Optional audio encoding branch: S16LE 48 kHz stereo -> Opus ---
+    // --- Optional audio encoding branch: 48 kHz stereo -> Opus or Vorbis ---
     let mut had_audio = false;
     if let Some(mic) = microphone {
         let asrc = mic.create_source()?;
@@ -631,27 +647,31 @@ pub fn build_recording(
                 &[("{err}", e.to_string())],
             )
         })?;
+        let (audio_format, audio_factory) = match audio_settings.codec {
+            AudioCodec::Opus => ("S16LE", "opusenc"),
+            AudioCodec::Vorbis => ("F32LE", "vorbisenc"),
+        };
         let aconv = add(&pipeline, "audioconvert", "audio_convert")?;
         let ares = add(&pipeline, "audioresample", "audio_resample")?;
         let acaps = add(&pipeline, "capsfilter", "audio_caps")?;
         acaps.set_property(
             "caps",
             gst::Caps::builder("audio/x-raw")
-                .field("format", "S16LE")
+                .field("format", audio_format)
                 .field("rate", 48_000i32)
                 .field("channels", 2i32)
                 .build(),
         );
-        let opus = add(&pipeline, "opusenc", "opus_encoder")?;
-        configure_opus_encoder(&opus, audio_settings)?;
-        let aqueue = add_queue(&pipeline, "opus_queue", false, 120)?;
-        link_chain(&[&asrc, &aconv, &ares, &acaps, &opus, &aqueue])?;
+        let audio_encoder = add(&pipeline, audio_factory, "audio_encoder")?;
+        configure_audio_encoder(&audio_encoder, audio_settings)?;
+        let aqueue = add_queue(&pipeline, "audio_queue", false, 120)?;
+        link_chain(&[&asrc, &aconv, &ares, &acaps, &audio_encoder, &aqueue])?;
 
         let audio_pad = mux
             .request_pad_simple("audio_0")
             .ok_or_else(|| tr("webmmux did not provide the audio pad"))?;
-        let opus_src = aqueue.static_pad("src").ok_or_else(|| tr("Audio queue has no src pad"))?;
-        opus_src
+        let audio_src = aqueue.static_pad("src").ok_or_else(|| tr("Audio queue has no src pad"))?;
+        audio_src
             .link(&audio_pad)
             .map_err(|e| {
             tr_args(

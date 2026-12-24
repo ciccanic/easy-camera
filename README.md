@@ -8,8 +8,7 @@ bottom, rendered entirely on the GPU through OpenGL:
 - **Photo** (camera icon): saves a WebP image with a configurable countdown.
 - **Video** (record icon): records a WebM video (AV1, VP9 or VP8; default VP9) without audio.
 - **Video + audio** (record + microphone icon): records a WebM video (AV1, VP9 or
-  VP8; default VP9) with
-  an Opus audio track.
+  VP8; default VP9) with an Opus (default) or Vorbis audio track.
 
 The application window has a menu bar with **File**, **Edit** (settings) and
 **View** (gallery and fullscreen). The preview keeps the video
@@ -129,8 +128,11 @@ XDG config directory). The preferences dialog is organized in three tabs:
     automatic threading and `row-mt`; VP9/VP8 use `vp9enc`/`vp8enc` with
     constrained-quality mode, a fixed quantizer, realtime deadline, automatic
     threading and (VP9) `row-mt`.
-  - **Opus audio (WebM)**: lossy codec with bitrate 32–510 kbit/s (default 128)
-    and complexity 0–10 (default 10), VBR. There is no mode selector.
+  - **Audio (WebM)**: selectable codec **Opus** (default) or **Vorbis**. Opus
+    uses VBR with bitrate 32–510 kbit/s (default 128) and complexity 0–10
+    (default 10). Vorbis uses managed bitrate 32–250 kbit/s (default 128) and
+    quality 0–10 (default 10, mapped to libvorbis quality 0.0–1.0). Losless
+    settings are not exposed for audio codecs.
 
 Every numeric range (quality, quantizer, speed, bitrate, complexity) uses a
 `GtkScale` slider; the photo countdown uses a numeric spin input (0–30 s).
@@ -166,8 +168,8 @@ validate with `msgfmt --check` (or simply `make test` / `make locale`).
   (`end-usage=q`), producing a mathematically lossless encode.
 - **VP9/VP8 lossless**: sets `min-quantizer` and `max-quantizer` (and `cq-level`)
   to 0, enabling libvpx lossless mode.
-- **Opus**: Opus is a lossy codec by design; audio quality is controlled by the
-  bitrate and complexity sliders (no lossless mode).
+- **Opus/Vorbis**: both are lossy codecs by design; audio quality is controlled
+  by the bitrate and complexity/quality sliders (no lossless mode).
 
 ## Architecture and performance
 

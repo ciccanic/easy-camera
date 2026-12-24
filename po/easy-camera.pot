@@ -350,3 +350,12 @@ msgstr ""
 
 msgid "Lossless uses quantizer 0; in lossy mode lower levels mean higher quality."
 msgstr ""
+
+msgid "Audio (WebM)"
+msgstr ""
+
+msgid "Bitrate (32–250 kbit/s)"
+msgstr ""
+
+msgid "Quality (0–10)"
+msgstr ""

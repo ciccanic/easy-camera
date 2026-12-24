@@ -349,3 +349,12 @@ msgstr "ویدیو (WebM)"
 
 msgid "Lossless uses quantizer 0; in lossy mode lower levels mean higher quality."
 msgstr "بدون اتلاف از کوانتایزر 0 استفاده می‌کند؛ در فشرده‌سازی با اتلاف، سطوح پایین‌تر یعنی کیفیت بالاتر."
+
+msgid "Audio (WebM)"
+msgstr "صدا (WebM)"
+
+msgid "Bitrate (32–250 kbit/s)"
+msgstr "نرخ بیت (32–250 kbit/s)"
+
+msgid "Quality (0–10)"
+msgstr "کیفیت (0–10)"
