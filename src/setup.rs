@@ -101,11 +101,11 @@ impl FirstRunSetup {
         attach_row(&grid, 1, &tr("Resolution"), &resolution_combo);
         attach_row(&grid, 2, &tr("Microphone"), &mic_combo);
 
-        let (photo_chooser, photo_changed) = folder_chooser(&defaults.photo_dir);
-        attach_row(&grid, 3, &tr("Photos folder"), &photo_chooser);
+        let photo_chooser = folder_chooser(&defaults.photo_dir);
+        attach_row(&grid, 3, &tr("Photos folder"), photo_chooser.widget());
 
-        let (video_chooser, video_changed) = folder_chooser(&defaults.video_dir);
-        attach_row(&grid, 4, &tr("Videos folder"), &video_chooser);
+        let video_chooser = folder_chooser(&defaults.video_dir);
+        attach_row(&grid, 4, &tr("Videos folder"), video_chooser.widget());
 
         let catalog_rc = Rc::new(RefCell::new(catalog.clone()));
         {
@@ -140,8 +140,6 @@ impl FirstRunSetup {
             let mic_combo = mic_combo.clone();
             let photo_chooser = photo_chooser.clone();
             let video_chooser = video_chooser.clone();
-            let photo_changed = photo_changed.clone();
-            let video_changed = video_changed.clone();
             start_button.connect_clicked(move |_| {
                 let mut new_settings = defaults.clone();
                 new_settings.camera_id = camera_combo
@@ -155,12 +153,12 @@ impl FirstRunSetup {
                     .active_id()
                     .map(|s| s.to_string())
                     .filter(|id| id != MIC_AUTO);
-                if photo_changed.get() {
+                if photo_chooser.changed() {
                     if let Some(path) = photo_chooser.file().and_then(|file| file.path()) {
                         new_settings.photo_dir = path;
                     }
                 }
-                if video_changed.get() {
+                if video_chooser.changed() {
                     if let Some(path) = video_chooser.file().and_then(|file| file.path()) {
                         new_settings.video_dir = path;
                     }

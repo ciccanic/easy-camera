@@ -121,19 +121,77 @@ fn existing_ancestor(path: &Path) -> PathBuf {
     existing
 }
 
-pub(crate) fn folder_chooser(current: &Path) -> (gtk::FileChooserButton, Rc<Cell<bool>>) {
+fn display_path(path: &Path) -> String {
+    let home = glib::home_dir();
+    if let Ok(relative) = path.strip_prefix(&home) {
+        if relative.as_os_str().is_empty() {
+            return "~".to_string();
+        }
+        return format!("~/{}", relative.display());
+    }
+    path.display().to_string()
+}
+
+#[derive(Clone)]
+pub(crate) struct FolderChooser {
+    widget: gtk::Box,
+    button: gtk::FileChooserButton,
+    changed: Rc<Cell<bool>>,
+}
+
+impl FolderChooser {
+    pub fn widget(&self) -> &gtk::Box {
+        &self.widget
+    }
+
+    pub fn file(&self) -> Option<gtk::gio::File> {
+        self.button.file()
+    }
+
+    pub fn changed(&self) -> bool {
+        self.changed.get()
+    }
+}
+
+pub(crate) fn folder_chooser(current: &Path) -> FolderChooser {
     let chooser = gtk::FileChooserButton::new(
         &tr("Choose folder…"),
         gtk::FileChooserAction::SelectFolder,
     );
     chooser.set_hexpand(true);
     chooser.set_current_folder(&existing_ancestor(current));
+
+    let path_label = gtk::Label::new(Some(&display_path(current)));
+    path_label.set_xalign(0.0);
+    path_label.set_hexpand(true);
+    path_label.set_ellipsize(gtk::pango::EllipsizeMode::Middle);
+    path_label.set_max_width_chars(52);
+    path_label.set_margin_start(4);
+    path_label.set_opacity(0.68);
+    path_label.set_tooltip_text(Some(&current.to_string_lossy()));
+
+    let widget = gtk::Box::new(gtk::Orientation::Vertical, 4);
+    widget.set_hexpand(true);
+    widget.pack_start(&chooser, false, false, 0);
+    widget.pack_start(&path_label, false, false, 0);
+
     let changed = Rc::new(Cell::new(false));
     {
         let changed = changed.clone();
-        chooser.connect_file_set(move |_| changed.set(true));
+        let path_label = path_label.clone();
+        chooser.connect_file_set(move |chooser| {
+            changed.set(true);
+            if let Some(path) = chooser.file().and_then(|file| file.path()) {
+                path_label.set_text(&display_path(&path));
+                path_label.set_tooltip_text(Some(&path.to_string_lossy()));
+            }
+        });
     }
-    (chooser, changed)
+    FolderChooser {
+        widget,
+        button: chooser,
+        changed,
+    }
 }
 
 pub(crate) fn populate_resolutions(
@@ -223,11 +281,11 @@ pub fn show_settings_dialog<F, C>(
     );
     attach_row(&general_grid, 0, &tr("Photo countdown"), &countdown_box);
 
-    let (photo_chooser, photo_changed) = folder_chooser(&current.photo_dir);
-    attach_row(&general_grid, 1, &tr("Photos folder"), &photo_chooser);
+    let photo_chooser = folder_chooser(&current.photo_dir);
+    attach_row(&general_grid, 1, &tr("Photos folder"), photo_chooser.widget());
 
-    let (video_chooser, video_changed) = folder_chooser(&current.video_dir);
-    attach_row(&general_grid, 2, &tr("Videos folder"), &video_chooser);
+    let video_chooser = folder_chooser(&current.video_dir);
+    attach_row(&general_grid, 2, &tr("Videos folder"), video_chooser.widget());
 
     notebook.append_page(
         &general_page,
@@ -502,7 +560,7 @@ pub fn show_settings_dialog<F, C>(
             new_settings.photo_countdown =
                 countdown_spin.value_as_int().clamp(0, MAX_COUNTDOWN as i32) as u32;
 
-            if photo_changed.get() {
+            if photo_chooser.changed() {
                 if let Some(path) = photo_chooser
                     .file()
                     .and_then(|file| file.path())
@@ -510,7 +568,7 @@ pub fn show_settings_dialog<F, C>(
                     new_settings.photo_dir = path;
                 }
             }
-            if video_changed.get() {
+            if video_chooser.changed() {
                 if let Some(path) = video_chooser
                     .file()
                     .and_then(|file| file.path())
