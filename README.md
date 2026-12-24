@@ -6,8 +6,9 @@ camera and shows it in the main window with three overlay buttons at the
 bottom, rendered entirely on the GPU through OpenGL:
 
 - **Photo** (camera icon): saves a WebP image with a configurable countdown.
-- **Video** (record icon): records an AV1 WebM video without audio.
-- **Video + audio** (record + microphone icon): records an AV1 WebM video with
+- **Video** (record icon): records a WebM video (AV1, VP9 or VP8; default VP9) without audio.
+- **Video + audio** (record + microphone icon): records a WebM video (AV1, VP9 or
+  VP8; default VP9) with
   an Opus audio track.
 
 The application window has a menu bar with **File**, **Edit** (settings) and
@@ -31,7 +32,7 @@ uncovered area.
 
 - `gstreamer1.0-plugins-base` (`videoconvert`, `videoscale`, `audioconvert`,
   `audioresample`, `opusenc`, `playback`)
-- `gstreamer1.0-plugins-good` (`v4l2`, `jpeg`, `webmmux`, `pulseaudio`)
+- `gstreamer1.0-plugins-good` (`v4l2`, `jpeg`, `webmmux`, `pulseaudio`, `vpx`)
 - `gstreamer1.0-gtk3` (`gtkglsink`, `gtksink`)
 - `gstreamer1.0-gl` (`glupload`, `glcolorconvert`)
 - `gstreamer1.0-plugins-bad` (`av1enc` / AOM plugin)
@@ -121,10 +122,13 @@ XDG config directory). The preferences dialog is organized in three tabs:
 - **Codec**:
   - **WebP photos**: lossy compression (VP8, quality 1–100, default 95) or
     lossless compression (VP8L, bit-exact RGB).
-  - **AV1 video (WebM)**: lossy compression (quantizer 0–63, default 32; lower
-    values mean higher quality) or lossless compression (quantizer 0). Defaults
-    are tuned for the fastest possible recording: `cpu-used` 5 (maximum),
-    automatic threading and `row-mt`.
+  - **Video (WebM)**: selectable codec **AV1**, **VP9** (default) or **VP8**,
+    lossy compression (quantizer 0–63, default 32; lower values mean higher
+    quality) or lossless compression (quantizer 0), and encoding speed 0–5
+    (default 5, the fastest). AV1 uses `av1enc` with AOM constant-quality mode,
+    automatic threading and `row-mt`; VP9/VP8 use `vp9enc`/`vp8enc` with
+    constrained-quality mode, a fixed quantizer, realtime deadline, automatic
+    threading and (VP9) `row-mt`.
   - **Opus audio (WebM)**: lossy codec with bitrate 32–510 kbit/s (default 128)
     and complexity 0–10 (default 10), VBR. There is no mode selector.
 
@@ -160,6 +164,8 @@ validate with `msgfmt --check` (or simply `make test` / `make locale`).
   captured pixels.
 - **AV1 lossless**: sets the AOM encoder minimum and maximum quantizers to 0
   (`end-usage=q`), producing a mathematically lossless encode.
+- **VP9/VP8 lossless**: sets `min-quantizer` and `max-quantizer` (and `cq-level`)
+  to 0, enabling libvpx lossless mode.
 - **Opus**: Opus is a lossy codec by design; audio quality is controlled by the
   bitrate and complexity sliders (no lossless mode).
 
@@ -187,7 +193,8 @@ validate with `msgfmt --check` (or simply `make test` / `make locale`).
   `videoconvert` (SIMD/ORC path) and the Rust side only copies RGB rows. WebP
   encoding runs on a worker thread through the pure-Rust `image-webp` crate.
 - **Recording branch**: during recording the preview keeps running in the same
-  pipeline; video is converted to I420 and encoded with `av1enc`, optional
+  pipeline; video is converted to I420 and encoded with the selected encoder
+  (`av1enc`, `vp9enc` or `vp8enc`), optional
   audio is converted to S16LE 48 kHz stereo and encoded with `opusenc`, and
   both are muxed into WebM with `webmmux`. Finalization (EOS and WebM index
   writing) runs on a worker thread so the UI stays responsive.
@@ -239,7 +246,7 @@ The assets installed by every package are:
 - `src/main.rs`: entry point and module declarations.
 - `src/app.rs`: main window, menu bar, preview/recording lifecycle, events,
   keyboard shortcuts, gallery toggling.
-- `src/pipeline.rs`: GStreamer preview and recording pipelines, AV1/Opus encoder
+- `src/pipeline.rs`: GStreamer preview and recording pipelines, video/Opus encoder
   configuration, photo capture.
 - `src/overlay.rs`: OpenGL overlay and pointer input handling.
 - `src/gallery.rs`: collapsible gallery panel and `gallery.json` index management.

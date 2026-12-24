@@ -343,3 +343,9 @@ msgstr "Apparaat"
 
 msgid "Audio"
 msgstr "Audio"
+
+msgid "Video (WebM)"
+msgstr "Video (WebM)"
+
+msgid "Lossless uses quantizer 0; in lossy mode lower levels mean higher quality."
+msgstr "Verliesloos gebruikt quantizer 0; bij compressie met verlies betekenen lagere niveaus hogere kwaliteit."

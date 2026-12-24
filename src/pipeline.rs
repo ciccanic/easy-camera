@@ -13,7 +13,7 @@ use crate::devices::MediaDevice;
 use crate::events::AppEvent;
 use crate::i18n::{tr, tr_args};
 use crate::media;
-use crate::settings::{AudioSettings, Resolution, VideoSettings};
+use crate::settings::{AudioSettings, QualityMode, Resolution, VideoCodec, VideoSettings};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SinkKind {
@@ -467,11 +467,23 @@ pub fn build_preview(
     ))
 }
 
+fn video_quantizer(settings: &VideoSettings) -> u32 {
+    match settings.mode {
+        QualityMode::Lossless => 0,
+        QualityMode::Lossy => u32::from(settings.level.clamp(1, 63)),
+    }
+}
+
+fn configure_video_encoder(element: &gst::Element, settings: &VideoSettings) -> Result<(), String> {
+    match settings.codec {
+        VideoCodec::Av1 => configure_av1_encoder(element, settings),
+        VideoCodec::Vp9 => configure_vpx_encoder(element, settings, true),
+        VideoCodec::Vp8 => configure_vpx_encoder(element, settings, false),
+    }
+}
+
 fn configure_av1_encoder(element: &gst::Element, settings: &VideoSettings) -> Result<(), String> {
-    let quantizer = match settings.mode {
-        crate::settings::QualityMode::Lossless => 0u32,
-        crate::settings::QualityMode::Lossy => u32::from(settings.level.clamp(1, 63)),
-    };
+    let quantizer = video_quantizer(settings);
     // Constant-quality mode with min == max quantizer is the portable way to
     // request mathematically lossless AV1 (quantizer 0) from GStreamer's aom
     // encoder: every block is coded with qindex 0 and no quantization loss.
@@ -483,6 +495,31 @@ fn configure_av1_encoder(element: &gst::Element, settings: &VideoSettings) -> Re
     element.set_property("cpu-used", i32::from(settings.speed.min(5)));
     element.set_property("threads", 0u32);
     element.set_property("row-mt", true);
+    Ok(())
+}
+
+fn configure_vpx_encoder(
+    element: &gst::Element,
+    settings: &VideoSettings,
+    vp9: bool,
+) -> Result<(), String> {
+    let quantizer = video_quantizer(settings) as i32;
+    // GstVPXEnc exposes only VBR, CBR and CQ. Constrained quality with the
+    // quantizer fixed to min == max gives a constant-quality encode, and
+    // quantizer 0 enables libvpx's lossless mode.
+    element.set_property_from_str("end-usage", "cq");
+    element.set_property("cq-level", quantizer);
+    element.set_property("min-quantizer", quantizer);
+    element.set_property("max-quantizer", quantizer);
+    // 0 lets libvpx derive the bitrate from resolution and bits-per-pixel.
+    element.set_property("target-bitrate", 0i32);
+    element.set_property("cpu-used", i32::from(settings.speed.min(5)));
+    // Realtime deadline; 0 = slower/better and 5 = faster still maps to cpu-used.
+    element.set_property("deadline", 1i64);
+    element.set_property("threads", 0i32);
+    if vp9 {
+        element.set_property("row-mt", true);
+    }
     Ok(())
 }
 
@@ -527,7 +564,7 @@ pub fn build_recording(
     let (preview_queue, widget, frames) = add_preview_branch(&pipeline, sink_kind)?;
     link(&tee, &preview_queue)?;
 
-    // --- Video encoding branch: I420 -> AV1 -> WebM ---
+    // --- Video encoding branch: I420 -> selected codec (AV1/VP9/VP8) -> WebM ---
     let record_queue = add_queue(&pipeline, "record_queue", false, 12)?;
     let vconvert = add(&pipeline, "videoconvert", "record_convert")?;
     let vscale = add(&pipeline, "videoscale", "record_scale")?;
@@ -544,8 +581,13 @@ pub fn build_recording(
             .field("framerate", gst::Fraction::new(30, 1))
             .build(),
     );
-    let av1 = add(&pipeline, "av1enc", "av1_encoder")?;
-    configure_av1_encoder(&av1, video_settings)?;
+    let encoder_factory = match video_settings.codec {
+        VideoCodec::Av1 => "av1enc",
+        VideoCodec::Vp9 => "vp9enc",
+        VideoCodec::Vp8 => "vp8enc",
+    };
+    let encoder = add(&pipeline, encoder_factory, "video_encoder")?;
+    configure_video_encoder(&encoder, video_settings)?;
     let encoded_queue = add_queue(&pipeline, "encoded_queue", false, 120)?;
 
     link(&tee, &record_queue)?;
@@ -555,7 +597,7 @@ pub fn build_recording(
         &vscale,
         &vrate,
         &vcaps,
-        &av1,
+        &encoder,
         &encoded_queue,
     ])?;
 

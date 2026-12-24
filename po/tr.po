@@ -343,3 +343,9 @@ msgstr "Aygıt"
 
 msgid "Audio"
 msgstr "Ses"
+
+msgid "Video (WebM)"
+msgstr "Video (WebM)"
+
+msgid "Lossless uses quantizer 0; in lossy mode lower levels mean higher quality."
+msgstr "Kayıpsız niceleyici 0 kullanır; kayıplı sıkıştırmada düşük düzeyler daha yüksek kalite anlamına gelir."

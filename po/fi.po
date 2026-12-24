@@ -343,3 +343,9 @@ msgstr "Laite"
 
 msgid "Audio"
 msgstr "Ääni"
+
+msgid "Video (WebM)"
+msgstr "Video (WebM)"
+
+msgid "Lossless uses quantizer 0; in lossy mode lower levels mean higher quality."
+msgstr "Häviötön käyttää kvantisointia 0; häviöllisessä pakkauksessa matalammat tasot tarkoittavat parempaa laatua."

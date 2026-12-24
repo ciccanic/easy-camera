@@ -343,3 +343,9 @@ msgstr "デバイス"
 
 msgid "Audio"
 msgstr "オーディオ"
+
+msgid "Video (WebM)"
+msgstr "動画（WebM）"
+
+msgid "Lossless uses quantizer 0; in lossy mode lower levels mean higher quality."
+msgstr "可逆は量子化器 0 を使用します。非可逆圧縮ではレベルが低いほど高品質です。"

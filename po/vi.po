@@ -343,3 +343,9 @@ msgstr "Thiết bị"
 
 msgid "Audio"
 msgstr "Âm thanh"
+
+msgid "Video (WebM)"
+msgstr "Video (WebM)"
+
+msgid "Lossless uses quantizer 0; in lossy mode lower levels mean higher quality."
+msgstr "Không mất dữ liệu dùng bộ lượng tử 0; khi nén có mất dữ liệu, mức thấp hơn nghĩa là chất lượng cao hơn."

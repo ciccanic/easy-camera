@@ -53,19 +53,31 @@ impl Default for WebpSettings {
     }
 }
 
+#[derive(Clone, Copy, Debug, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum VideoCodec {
+    Av1,
+    #[default]
+    Vp9,
+    Vp8,
+}
+
+
 #[derive(Clone, Debug, Serialize, Deserialize, PartialEq)]
 #[serde(default)]
 pub struct VideoSettings {
+    pub codec: VideoCodec,
     pub mode: QualityMode,
-    /// AV1 quantizer: 0 is mathematically lossless, 63 is the coarsest level.
+    /// Video quantizer: 0 is lossless, 63 is the coarsest level.
     pub level: u8,
-    /// libaom `cpu-used` value, 0 (slowest / best) ..= 5 (fastest).
+    /// Codec speed (0 = slowest / best quality, 5 = fastest).
     pub speed: u8,
 }
 
 impl Default for VideoSettings {
     fn default() -> Self {
         Self {
+            codec: VideoCodec::Vp9,
             mode: QualityMode::Lossy,
             level: 32,
             speed: 5,

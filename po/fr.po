@@ -343,3 +343,9 @@ msgstr "Périphérique"
 
 msgid "Audio"
 msgstr "Audio"
+
+msgid "Video (WebM)"
+msgstr "Vidéo (WebM)"
+
+msgid "Lossless uses quantizer 0; in lossy mode lower levels mean higher quality."
+msgstr "Sans perte utilise le quantificateur 0 ; avec perte, des niveaux plus bas donnent une meilleure qualité."

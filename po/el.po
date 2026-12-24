@@ -343,3 +343,9 @@ msgstr "Συσκευή"
 
 msgid "Audio"
 msgstr "Ήχος"
+
+msgid "Video (WebM)"
+msgstr "Βίντεο (WebM)"
+
+msgid "Lossless uses quantizer 0; in lossy mode lower levels mean higher quality."
+msgstr "Χωρίς απώλειες χρησιμοποιεί ποσοτικοποιητή 0· με απώλειες, χαμηλότερα επίπεδα σημαίνουν υψηλότερη ποιότητα."

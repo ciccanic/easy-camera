@@ -8,7 +8,8 @@ use gtk::prelude::*;
 use crate::devices::{DeviceCatalog, MediaDevice};
 use crate::i18n::tr;
 use crate::settings::{
-    AudioSettings, QualityMode, Resolution, Settings, VideoSettings, WebpSettings, MAX_COUNTDOWN,
+    AudioSettings, QualityMode, Resolution, Settings, VideoCodec, VideoSettings, WebpSettings,
+    MAX_COUNTDOWN,
 };
 
 pub(crate) const CAM_AUTO: &str = "__auto__";
@@ -338,13 +339,25 @@ pub fn show_settings_dialog<F, C>(
     let webp_hint = hint_label(&tr("Lossless uses WebP VP8L (bit-exact RGB). Lossy uses VP8 with the selected quality."));
     photo_grid.attach(&webp_hint, 0, 2, 2, 1);
 
-    // AV1 video
-    codec_page.pack_start(&section_header(&tr("AV1 video (WebM)")), false, false, 0);
+    // Video (WebM): AV1, VP9 or VP8
+    codec_page.pack_start(&section_header(&tr("Video (WebM)")), false, false, 0);
     let video_grid = gtk::Grid::new();
     video_grid.set_row_spacing(10);
     video_grid.set_column_spacing(16);
     video_grid.set_hexpand(true);
     codec_page.pack_start(&video_grid, false, false, 0);
+
+    let video_codec = combo();
+    video_codec.append(Some("av1"), "AV1");
+    video_codec.append(Some("vp9"), "VP9");
+    video_codec.append(Some("vp8"), "VP8");
+    let codec_id = match current.video.codec {
+        VideoCodec::Av1 => "av1",
+        VideoCodec::Vp9 => "vp9",
+        VideoCodec::Vp8 => "vp8",
+    };
+    video_codec.set_active_id(Some(codec_id));
+    attach_row(&video_grid, 0, &tr("Codec"), &video_codec);
 
     let video_mode = mode_combo();
     if current.video.mode.is_lossless() {
@@ -352,7 +365,7 @@ pub fn show_settings_dialog<F, C>(
     } else {
         video_mode.set_active_id(Some("lossy"));
     }
-    attach_row(&video_grid, 0, &tr("Compression"), &video_mode);
+    attach_row(&video_grid, 1, &tr("Compression"), &video_mode);
 
     let initial_level = if current.video.mode.is_lossless() {
         0
@@ -360,11 +373,11 @@ pub fn show_settings_dialog<F, C>(
         current.video.level.clamp(1, 63)
     };
     let video_level = scale(0.0, 63.0, 1.0, initial_level as f64);
-    attach_row(&video_grid, 1, &tr("Level (quantizer 0–63)"), &video_level);
+    attach_row(&video_grid, 2, &tr("Level (quantizer 0–63)"), &video_level);
 
     let video_speed = scale(0.0, 5.0, 1.0, current.video.speed.min(5) as f64);
     video_speed.set_tooltip_text(Some(&tr("0 = slower and better, 5 = faster")));
-    attach_row(&video_grid, 2, &tr("Encoding speed (0–5)"), &video_speed);
+    attach_row(&video_grid, 3, &tr("Encoding speed (0–5)"), &video_speed);
 
     {
         let level = video_level.clone();
@@ -384,8 +397,8 @@ pub fn show_settings_dialog<F, C>(
         let lossless = current.video.mode.is_lossless();
         video_level.set_sensitive(!lossless);
     }
-    let video_hint = hint_label(&tr("Lossless sets the AV1 quantizer to 0 (mathematically lossless, much larger files). With lossy compression, lower levels mean higher quality; 30–35 is a good compromise."));
-    video_grid.attach(&video_hint, 0, 3, 2, 1);
+    let video_hint = hint_label(&tr("Lossless uses quantizer 0; in lossy mode lower levels mean higher quality."));
+    video_grid.attach(&video_hint, 0, 4, 2, 1);
 
     // Opus audio (lossy only: no mode selector)
     codec_page.pack_start(&section_header(&tr("Opus audio (WebM)")), false, false, 0);
@@ -464,7 +477,13 @@ pub fn show_settings_dialog<F, C>(
             };
 
             let v_lossless = video_mode.active_id().as_deref() == Some("lossless");
+            let codec = match video_codec.active_id().as_deref() {
+                Some("av1") => VideoCodec::Av1,
+                Some("vp8") => VideoCodec::Vp8,
+                _ => VideoCodec::Vp9,
+            };
             new_settings.video = VideoSettings {
+                codec,
                 mode: if v_lossless {
                     QualityMode::Lossless
                 } else {

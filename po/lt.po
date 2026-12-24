@@ -343,3 +343,9 @@ msgstr "Įrenginys"
 
 msgid "Audio"
 msgstr "Garsas"
+
+msgid "Video (WebM)"
+msgstr "Vaizdo įrašas (WebM)"
+
+msgid "Lossless uses quantizer 0; in lossy mode lower levels mean higher quality."
+msgstr "Be nuostolių naudoja kvantizatorių 0; su nuostoliais žemesni lygiai reiškia aukštesnę kokybę."

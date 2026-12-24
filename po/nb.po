@@ -343,3 +343,9 @@ msgstr "Enhet"
 
 msgid "Audio"
 msgstr "Lyd"
+
+msgid "Video (WebM)"
+msgstr "Video (WebM)"
+
+msgid "Lossless uses quantizer 0; in lossy mode lower levels mean higher quality."
+msgstr "Tapfri bruker kvantiserer 0; ved komprimering med tap betyr lavere nivåer høyere kvalitet."

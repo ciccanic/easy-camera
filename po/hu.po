@@ -343,3 +343,9 @@ msgstr "Eszköz"
 
 msgid "Audio"
 msgstr "Hang"
+
+msgid "Video (WebM)"
+msgstr "Videó (WebM)"
+
+msgid "Lossless uses quantizer 0; in lossy mode lower levels mean higher quality."
+msgstr "A veszteségmentes mód 0 kvantizálót használ; veszteséges tömörítésnél az alacsonyabb szintek jobb minőséget jelentenek."

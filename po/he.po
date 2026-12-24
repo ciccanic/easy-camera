@@ -343,3 +343,9 @@ msgstr "התקן"
 
 msgid "Audio"
 msgstr "שמע"
+
+msgid "Video (WebM)"
+msgstr "וידאו (WebM)"
+
+msgid "Lossless uses quantizer 0; in lossy mode lower levels mean higher quality."
+msgstr "ללא אובדן משתמש במכמת 0; בדחיסה עם אובדן, רמות נמוכות יותר פירושן איכות גבוהה יותר."

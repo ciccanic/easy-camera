@@ -343,3 +343,9 @@ msgstr "Uređaj"
 
 msgid "Audio"
 msgstr "Audio"
+
+msgid "Video (WebM)"
+msgstr "Video (WebM)"
+
+msgid "Lossless uses quantizer 0; in lossy mode lower levels mean higher quality."
+msgstr "Bez gubitaka koristi kvantizator 0; kod kompresije s gubicima niže razine znače višu kvalitetu."
