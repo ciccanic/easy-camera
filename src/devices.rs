@@ -1,9 +1,10 @@
 use std::collections::HashSet;
-use std::ffi::CString;
 use std::time::Duration;
 
 use gstreamer as gst;
 use gst::prelude::*;
+use kodecs_v4l::framesize::FrameSizeEnum;
+use kodecs_v4l::Device;
 
 use crate::i18n::tr_args;
 use crate::settings::Resolution;
@@ -324,136 +325,40 @@ pub fn auto_resolution(device: &MediaDevice) -> Option<Resolution> {
 }
 
 // ---------------------------------------------------------------------------
-// V4L2 resolution enumeration
+// V4L2 resolution enumeration (via the safe `v4l` crate)
 // ---------------------------------------------------------------------------
 
-const V4L2_BUF_TYPE_VIDEO_CAPTURE: u32 = 1;
-const V4L2_FRMSIZE_TYPE_DISCRETE: u32 = 1;
-const V4L2_FRMSIZE_TYPE_STEPWISE: u32 = 2;
-
-#[repr(C)]
-struct V4l2FmtDesc {
-    index: u32,
-    type_: u32,
-    flags: u32,
-    description: [u8; 32],
-    pixelformat: u32,
-    mbus_code: u32,
-    reserved: [u32; 3],
-}
-
-#[repr(C)]
-#[derive(Clone, Copy)]
-struct FrmSizeDiscrete {
-    width: u32,
-    height: u32,
-}
-
-#[repr(C)]
-#[derive(Clone, Copy)]
-struct FrmSizeStepwise {
-    min_width: u32,
-    max_width: u32,
-    step_width: u32,
-    min_height: u32,
-    max_height: u32,
-    step_height: u32,
-}
-
-#[repr(C)]
-#[derive(Clone, Copy)]
-union FrmSizeUnion {
-    discrete: FrmSizeDiscrete,
-    stepwise: FrmSizeStepwise,
-    _pad: [u32; 6],
-}
-
-#[repr(C)]
-struct V4l2FrmSizeEnum {
-    index: u32,
-    pixel_format: u32,
-    type_: u32,
-    size: FrmSizeUnion,
-    reserved: [u32; 2],
-}
-
-const fn iowr(kind: u8, nr: u8, size: usize) -> libc::c_ulong {
-    ((3u64 << 30) | ((size as u64) << 16) | ((kind as u64) << 8) | nr as u64) as libc::c_ulong
-}
-
 fn query_v4l2_resolutions(path: &str) -> Vec<Resolution> {
-    let Ok(c_path) = CString::new(path) else {
+    let Ok(device) = Device::with_path(path) else {
         return Vec::new();
     };
-    let fd = unsafe {
-        libc::open(
-            c_path.as_ptr(),
-            libc::O_RDWR | libc::O_NONBLOCK | libc::O_CLOEXEC,
-        )
-    };
-    if fd < 0 {
-        return Vec::new();
-    }
 
     let mut found: HashSet<(u32, u32)> = HashSet::new();
-    let enum_fmt_req = iowr(b'V', 2, std::mem::size_of::<V4l2FmtDesc>());
-    let enum_size_req = iowr(b'V', 74, std::mem::size_of::<V4l2FrmSizeEnum>());
-
-    for fmt_index in 0..64u32 {
-        let mut fmt = V4l2FmtDesc {
-            index: fmt_index,
-            type_: V4L2_BUF_TYPE_VIDEO_CAPTURE,
-            flags: 0,
-            description: [0; 32],
-            pixelformat: 0,
-            mbus_code: 0,
-            reserved: [0; 3],
-        };
-        let rc = unsafe { libc::ioctl(fd, enum_fmt_req, &mut fmt as *mut _) };
-        if rc != 0 {
-            break;
-        }
-
-        for size_index in 0..128u32 {
-            let mut size = V4l2FrmSizeEnum {
-                index: size_index,
-                pixel_format: fmt.pixelformat,
-                type_: 0,
-                size: FrmSizeUnion {
-                    _pad: [0; 6],
-                },
-                reserved: [0; 2],
-            };
-            let rc = unsafe { libc::ioctl(fd, enum_size_req, &mut size as *mut _) };
-            if rc != 0 {
-                break;
-            }
-            if size.type_ == V4L2_FRMSIZE_TYPE_DISCRETE {
-                let d = unsafe { size.size.discrete };
-                if d.width >= 160 && d.height >= 120 {
-                    found.insert((d.width, d.height));
+    for format in device.formats().flatten() {
+        for size in device.frame_sizes(format.fourcc).flatten() {
+            match size {
+                FrameSizeEnum::Discrete(d) => {
+                    if d.width >= 160 && d.height >= 120 {
+                        found.insert((d.width, d.height));
+                    }
                 }
-            } else if size.type_ == V4L2_FRMSIZE_TYPE_STEPWISE {
-                let s = unsafe { size.size.stepwise };
-                for candidate in COMMON_RESOLUTIONS {
-                    let w_ok = candidate.width >= s.min_width
-                        && candidate.width <= s.max_width
-                        && (s.step_width == 0
-                            || (candidate.width - s.min_width) % s.step_width == 0);
-                    let h_ok = candidate.height >= s.min_height
-                        && candidate.height <= s.max_height
-                        && (s.step_height == 0
-                            || (candidate.height - s.min_height) % s.step_height == 0);
-                    if w_ok && h_ok {
-                        found.insert((candidate.width, candidate.height));
+                FrameSizeEnum::Stepwise(s) => {
+                    for candidate in COMMON_RESOLUTIONS {
+                        let w_ok = candidate.width >= s.min_width
+                            && candidate.width <= s.max_width
+                            && (s.step_width == 0
+                                || (candidate.width - s.min_width) % s.step_width == 0);
+                        let h_ok = candidate.height >= s.min_height
+                            && candidate.height <= s.max_height
+                            && (s.step_height == 0
+                                || (candidate.height - s.min_height) % s.step_height == 0);
+                        if w_ok && h_ok {
+                            found.insert((candidate.width, candidate.height));
+                        }
                     }
                 }
             }
         }
-    }
-
-    unsafe {
-        libc::close(fd);
     }
 
     let mut sizes: Vec<Resolution> = found
@@ -467,20 +372,6 @@ fn query_v4l2_resolutions(path: &str) -> Vec<Resolution> {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn v4l2_ioctl_layout_matches_kernel_headers() {
-        assert_eq!(std::mem::size_of::<V4l2FmtDesc>(), 64);
-        assert_eq!(std::mem::size_of::<V4l2FrmSizeEnum>(), 44);
-        assert_eq!(
-            iowr(b'V', 2, std::mem::size_of::<V4l2FmtDesc>()),
-            0xC040_5602
-        );
-        assert_eq!(
-            iowr(b'V', 74, std::mem::size_of::<V4l2FrmSizeEnum>()),
-            0xC02C_564A
-        );
-    }
 
     #[test]
     fn auto_resolution_prefers_720p() {
