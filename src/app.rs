@@ -324,6 +324,11 @@ fn install_css() {
         }
         #gallery_list row:hover { background-color: #202838; }
         #gallery_list row:selected { background-color: #2a3a55; }
+        #gallery_play {
+            background-color: rgba(0, 0, 0, 0.58);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            border-radius: 16px;
+        }
     "#;
     if let Err(err) = provider.load_from_data(css) {
         eprintln!("CSS non caricato: {err}");
@@ -1088,10 +1093,21 @@ fn stop_recording(app: &AppRef) {
             if meta.len() == 0 {
                 return Err(tr("The recording is empty: no frames received"));
             }
+            let thumbnail = match crate::media::save_video_thumbnail(&path) {
+                Ok(thumbnail) => Some(thumbnail),
+                Err(err) => {
+                    eprintln!(
+                        "Anteprima video non creata per {}: {err}",
+                        path.display()
+                    );
+                    None
+                }
+            };
             Ok(VideoResult {
                 path: path.clone(),
                 bytes: meta.len(),
                 had_audio,
+                thumbnail,
             })
         });
         let _ = tx.send(AppEvent::RecordingFinished { session, result });
@@ -1389,7 +1405,9 @@ fn drain_events(app: &AppRef, rx: &Receiver<AppEvent>) {
                             video.bytes,
                             if video.had_audio { "video + audio" } else { "solo video" }
                         );
-                        app.borrow().gallery.add_video(&video.path);
+                        app.borrow()
+                            .gallery
+                            .add_video(&video.path, video.thumbnail.as_deref());
                         if !pending_quit {
                             app.borrow().overlay.show_saved();
                             let settings = app.borrow().settings.clone();

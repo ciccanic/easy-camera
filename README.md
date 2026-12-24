@@ -79,7 +79,11 @@ cargo test
    application are not shown). Double-clicking an entry opens it with the
    system `xdg-open` command; right-clicking it opens a context menu with
    **Open**, **Save As…** (copies the file to a chosen location) and **Delete**
-   (removes the file after confirmation).
+   (removes the file after confirmation). When a recording is saved, its first
+   frame is extracted as a small WebP thumbnail in the XDG cache directory
+   (`$XDG_CACHE_HOME/easyCamera/thumbnails/`), referenced by `gallery.json` and
+   shown in the gallery with an overlaid play button to distinguish videos from
+   photos.
 5. Files are saved in the configured folders with unique names:
    - Photos: `photo_YYYYMMDD_HHMMSS.webp`
    - Videos: `video_YYYYMMDD_HHMMSS.webm`

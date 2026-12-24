@@ -34,6 +34,8 @@ enum EntryKind {
 struct StoredEntry {
     path: PathBuf,
     kind: EntryKind,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    thumbnail: Option<PathBuf>,
 }
 
 #[derive(Default, Serialize, Deserialize)]
@@ -46,6 +48,7 @@ struct Entry {
     path: PathBuf,
     kind: EntryKind,
     size: u64,
+    thumbnail: Option<PathBuf>,
 }
 
 fn gallery_file() -> PathBuf {
@@ -203,14 +206,16 @@ impl Gallery {
         }
     }
 
-    fn add_entry(&self, path: &Path, kind: EntryKind) {
+    fn add_entry(&self, path: &Path, kind: EntryKind, thumbnail: Option<&Path>) {
         let mut index = load_index();
         if let Some(existing) = index.entries.iter_mut().find(|entry| entry.path == path) {
             existing.kind = kind;
+            existing.thumbnail = thumbnail.map(Path::to_path_buf);
         } else {
             index.entries.push(StoredEntry {
                 path: path.to_path_buf(),
                 kind,
+                thumbnail: thumbnail.map(Path::to_path_buf),
             });
         }
         if let Err(err) = save_index(&index) {
@@ -219,18 +224,31 @@ impl Gallery {
     }
 
     pub fn add_photo(&self, path: &Path) {
-        self.add_entry(path, EntryKind::Photo);
+        self.add_entry(path, EntryKind::Photo, None);
     }
 
-    pub fn add_video(&self, path: &Path) {
-        self.add_entry(path, EntryKind::Video);
+    pub fn add_video(&self, path: &Path, thumbnail: Option<&Path>) {
+        self.add_entry(path, EntryKind::Video, thumbnail);
     }
 
     pub fn remove_entry(&self, path: &Path) {
         let mut index = load_index();
+        let mut thumbnails = Vec::new();
         let before = index.entries.len();
-        index.entries.retain(|entry| entry.path != path);
+        index.entries.retain(|entry| {
+            if entry.path == path {
+                if let Some(thumbnail) = &entry.thumbnail {
+                    thumbnails.push(thumbnail.clone());
+                }
+                false
+            } else {
+                true
+            }
+        });
         if index.entries.len() != before {
+            for thumbnail in thumbnails {
+                let _ = fs::remove_file(thumbnail);
+            }
             if let Err(err) = save_index(&index) {
                 eprintln!("Impossibile aggiornare {}: {err}", gallery_file().display());
             }
@@ -253,17 +271,29 @@ impl Gallery {
         let mut cleaned = GalleryIndex::default();
         let mut entries = Vec::new();
         let mut changed = false;
-        for stored in loaded.entries {
+        for mut stored in loaded.entries {
             match fs::metadata(&stored.path) {
                 Ok(metadata) if metadata.is_file() => {
+                    if let Some(thumbnail) = &stored.thumbnail {
+                        if !thumbnail.is_file() {
+                            stored.thumbnail = None;
+                            changed = true;
+                        }
+                    }
                     entries.push(Entry {
                         path: stored.path.clone(),
                         kind: stored.kind,
                         size: metadata.len(),
+                        thumbnail: stored.thumbnail.clone(),
                     });
                     cleaned.entries.push(stored);
                 }
-                _ => changed = true,
+                _ => {
+                    if let Some(thumbnail) = &stored.thumbnail {
+                        let _ = fs::remove_file(thumbnail);
+                    }
+                    changed = true;
+                }
             }
         }
         if changed {
@@ -495,17 +525,41 @@ fn show_error(parent: Option<&gtk::Window>, message: &str) {
     dialog.present();
 }
 
-fn thumbnail(entry: &Entry) -> gtk::Image {
+fn thumbnail(entry: &Entry) -> gtk::Widget {
     match entry.kind {
         EntryKind::Photo => {
             if let Ok(pixbuf) = gtk::gdk_pixbuf::Pixbuf::from_file_at_scale(&entry.path, 192, 128, true)
             {
-                return gtk::Image::from_pixbuf(Some(&pixbuf));
+                return gtk::Image::from_pixbuf(Some(&pixbuf)).upcast();
             }
-            gtk::Image::from_icon_name(Some("image-x-generic"), gtk::IconSize::LargeToolbar)
+            gtk::Image::from_icon_name(Some("image-x-generic"), gtk::IconSize::LargeToolbar).upcast()
         }
         EntryKind::Video => {
-            gtk::Image::from_icon_name(Some("video-x-generic"), gtk::IconSize::LargeToolbar)
+            let image = entry
+                .thumbnail
+                .as_ref()
+                .and_then(|thumbnail| {
+                    gtk::gdk_pixbuf::Pixbuf::from_file_at_scale(thumbnail, 192, 128, true).ok()
+                })
+                .map(|pixbuf| gtk::Image::from_pixbuf(Some(&pixbuf)))
+                .unwrap_or_else(|| {
+                    gtk::Image::from_icon_name(Some("video-x-generic"), gtk::IconSize::LargeToolbar)
+                });
+            let overlay = gtk::Overlay::new();
+            overlay.add(&image);
+            let play = gtk::EventBox::new();
+            play.set_widget_name("gallery_play");
+            play.set_size_request(32, 32);
+            play.set_halign(gtk::Align::Center);
+            play.set_valign(gtk::Align::Center);
+            let glyph = gtk::Label::new(None);
+            glyph.set_markup("<span foreground=\"#ffffff\" size=\"large\">▶</span>");
+            glyph.set_halign(gtk::Align::Center);
+            glyph.set_valign(gtk::Align::Center);
+            play.add(&glyph);
+            overlay.add_overlay(&play);
+            overlay.set_overlay_pass_through(&play, true);
+            overlay.upcast()
         }
     }
 }

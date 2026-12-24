@@ -32,4 +32,5 @@ pub struct VideoResult {
     pub path: PathBuf,
     pub bytes: u64,
     pub had_audio: bool,
+    pub thumbnail: Option<PathBuf>,
 }
