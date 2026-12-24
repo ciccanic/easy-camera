@@ -358,3 +358,9 @@ msgstr "ビットレート（32–250 kbit/s）"
 
 msgid "Quality (0–10)"
 msgstr "品質（0–10）"
+
+msgid "Format"
+msgstr "形式"
+
+msgid "Automatic"
+msgstr "自動"

@@ -358,3 +358,9 @@ msgstr "比特率（32–250 kbit/s）"
 
 msgid "Quality (0–10)"
 msgstr "质量（0–10）"
+
+msgid "Format"
+msgstr "格式"
+
+msgid "Automatic"
+msgstr "自动"

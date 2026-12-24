@@ -358,3 +358,9 @@ msgstr "Bitrate (32–250 kbit/s)"
 
 msgid "Quality (0–10)"
 msgstr "Kokybė (0–10)"
+
+msgid "Format"
+msgstr "Formatas"
+
+msgid "Automatic"
+msgstr "Automatinis"

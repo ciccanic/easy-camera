@@ -43,6 +43,23 @@ pub enum DeviceBackend {
     Synthetic(SyntheticSource),
 }
 
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct VideoFormat {
+    pub fourcc: String,
+    pub description: String,
+}
+
+impl VideoFormat {
+    pub fn label(&self) -> String {
+        let description = self.description.trim();
+        if description.is_empty() || description.eq_ignore_ascii_case(&self.fourcc) {
+            self.fourcc.clone()
+        } else {
+            format!("{} — {}", self.fourcc, description)
+        }
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct MediaDevice {
     pub id: String,
@@ -98,6 +115,18 @@ impl MediaDevice {
                     )
                 }),
         }
+    }
+
+    /// Lists the video pixel formats supported at `resolution`. For a `None`
+    /// resolution, lists every format exposed by the device.
+    pub fn formats_for_resolution(&self, resolution: Option<Resolution>) -> Vec<VideoFormat> {
+        if self.kind != MediaKind::Video || self.is_synthetic() || self.api != "v4l2" {
+            return Vec::new();
+        }
+        let Some(path) = &self.path else {
+            return Vec::new();
+        };
+        query_v4l2_formats(path, resolution)
     }
 
     pub fn resolutions(&self) -> Vec<Resolution> {
@@ -327,6 +356,136 @@ pub fn auto_resolution(device: &MediaDevice) -> Option<Resolution> {
 // ---------------------------------------------------------------------------
 // V4L2 resolution enumeration (via the safe `v4l` crate)
 // ---------------------------------------------------------------------------
+
+fn frame_size_supports(size: &FrameSizeEnum, resolution: Resolution) -> bool {
+    match size {
+        FrameSizeEnum::Discrete(d) => {
+            d.width == resolution.width && d.height == resolution.height
+        }
+        FrameSizeEnum::Stepwise(s) => {
+            let w_ok = resolution.width >= s.min_width
+                && resolution.width <= s.max_width
+                && (s.step_width == 0
+                    || (resolution.width - s.min_width) % s.step_width == 0);
+            let h_ok = resolution.height >= s.min_height
+                && resolution.height <= s.max_height
+                && (s.step_height == 0
+                    || (resolution.height - s.min_height) % s.step_height == 0);
+            w_ok && h_ok
+        }
+    }
+}
+
+fn query_v4l2_formats(path: &str, resolution: Option<Resolution>) -> Vec<VideoFormat> {
+    let Ok(device) = Device::with_path(path) else {
+        return Vec::new();
+    };
+    let mut seen = HashSet::new();
+    let mut formats = Vec::new();
+    for fmt in device.formats().flatten() {
+        let fourcc = String::from_utf8_lossy(&fmt.fourcc.repr).to_string();
+        if fourcc.is_empty() || !seen.insert(fourcc.clone()) {
+            continue;
+        }
+        if format_caps(&fourcc, resolution).is_none() {
+            continue;
+        }
+        let supported = match resolution {
+            Some(res) => device
+                .frame_sizes(fmt.fourcc)
+                .flatten()
+                .any(|size| frame_size_supports(&size, res)),
+            None => {
+                let mut sizes = device.frame_sizes(fmt.fourcc).flatten().peekable();
+                sizes.peek().is_some()
+            }
+        };
+        if supported {
+            formats.push(VideoFormat {
+                fourcc,
+                description: fmt.description,
+            });
+        }
+    }
+    formats
+}
+
+/// Maps a V4L2 FourCC to the GStreamer caps used by `v4l2src`.
+pub fn format_caps(fourcc: &str, resolution: Option<Resolution>) -> Option<gst::Caps> {
+    let raw_caps = |format: &str| -> gst::Caps {
+        let mut builder = gst::Caps::builder("video/x-raw").field("format", format);
+        if let Some(res) = resolution {
+            builder = builder
+                .field("width", res.width as i32)
+                .field("height", res.height as i32);
+        }
+        builder.build()
+    };
+    let compressed_caps = |name: &str| -> gst::Caps {
+        let mut builder = gst::Caps::builder(name);
+        if let Some(res) = resolution {
+            builder = builder
+                .field("width", res.width as i32)
+                .field("height", res.height as i32);
+        }
+        builder.build()
+    };
+    let mpeg_caps = |version: i32, systemstream: Option<bool>| -> gst::Caps {
+        let mut builder = gst::Caps::builder("video/mpeg").field("mpegversion", version);
+        if let Some(systemstream) = systemstream {
+            builder = builder.field("systemstream", systemstream);
+        }
+        if let Some(res) = resolution {
+            builder = builder
+                .field("width", res.width as i32)
+                .field("height", res.height as i32);
+        }
+        builder.build()
+    };
+    let upper = fourcc.to_ascii_uppercase();
+    let d = upper.as_str();
+    match d {
+        "MJPG" | "JPEG" => Some(compressed_caps("image/jpeg")),
+        "YUYV" | "YUY2" => Some(raw_caps("YUY2")),
+        "UYVY" => Some(raw_caps("UYVY")),
+        "YVYU" => Some(raw_caps("YVYU")),
+        "NV12" => Some(raw_caps("NV12")),
+        "NV21" => Some(raw_caps("NV21")),
+        "NV16" => Some(raw_caps("NV16")),
+        "NV61" => Some(raw_caps("NV61")),
+        "NV24" => Some(raw_caps("NV24")),
+        "YU12" | "I420" => Some(raw_caps("I420")),
+        "YV12" => Some(raw_caps("YV12")),
+        "Y42B" | "422P" => Some(raw_caps("Y42B")),
+        "Y41B" | "411P" => Some(raw_caps("Y41B")),
+        "YUV9" => Some(raw_caps("YUV9")),
+        "RGB3" => Some(raw_caps("RGB")),
+        "BGR3" => Some(raw_caps("BGR")),
+        "RGB4" => Some(raw_caps("xBGR")),
+        "BGR4" => Some(raw_caps("BGRx")),
+        "RGBP" | "RGB565" => Some(raw_caps("RGB16")),
+        "RGBO" | "RGB555" => Some(raw_caps("RGB15")),
+        "GREY" | "Y800" | "Y8" => Some(raw_caps("GRAY8")),
+        "MPG1" => Some(mpeg_caps(1, None)),
+        "MPG2" | "MPEG" => Some(mpeg_caps(2, None)),
+        "MPG4" => Some(mpeg_caps(4, Some(false))),
+        "H264" => {
+            let mut builder = gst::Caps::builder("video/x-h264")
+                .field("stream-format", "byte-stream")
+                .field("alignment", "au");
+            if let Some(res) = resolution {
+                builder = builder
+                    .field("width", res.width as i32)
+                    .field("height", res.height as i32);
+            }
+            Some(builder.build())
+        }
+        "H265" | "HEVC" => Some(compressed_caps("video/x-h265")),
+        "VP80" => Some(compressed_caps("video/x-vp8")),
+        "VP90" => Some(compressed_caps("video/x-vp9")),
+        _ => None,
+    }
+}
 
 fn query_v4l2_resolutions(path: &str) -> Vec<Resolution> {
     let Ok(device) = Device::with_path(path) else {

@@ -358,3 +358,9 @@ msgstr "Debit (32–250 kbit/s)"
 
 msgid "Quality (0–10)"
 msgstr "Calitate (0–10)"
+
+msgid "Format"
+msgstr "Format"
+
+msgid "Automatic"
+msgstr "Automat"

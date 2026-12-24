@@ -358,3 +358,9 @@ msgstr "Bitráta (32–250 kbit/s)"
 
 msgid "Quality (0–10)"
 msgstr "Minőség (0–10)"
+
+msgid "Format"
+msgstr "Formátum"
+
+msgid "Automatic"
+msgstr "Automatikus"

@@ -358,3 +358,9 @@ msgstr "बिटरेट (32–250 kbit/s)"
 
 msgid "Quality (0–10)"
 msgstr "गुणवत्ता (0–10)"
+
+msgid "Format"
+msgstr "प्रारूप"
+
+msgid "Automatic"
+msgstr "स्वचालित"

@@ -117,11 +117,14 @@ XDG config directory). The preferences dialog is organized in three tabs:
 
 - **General**: photo countdown (0–30 seconds, numeric input, default 3), photos folder and
   videos folder.
-- **Sources**: split into **Video** (device and resolution) and **Audio**
-  (device) subsections, with auto-detection. The available resolutions are
-  those exposed by the V4L2 device; for PipeWire/V4L2 cameras without an
-  enumeration, a common set of resolutions is used. Audio monitor sources are
-  filtered out.
+- **Sources**: split into **Video** (device, resolution and pixel format) and
+  **Audio** (device) subsections, with auto-detection. The available
+  resolutions are those exposed by the V4L2 device; for PipeWire/V4L2 cameras
+  without an enumeration, a common set of resolutions is used. The **Format**
+  option defaults to **Automatic**, which selects the first V4L2 format
+  supported at the current resolution; otherwise it lists the formats available
+  for that resolution (e.g. MJPG, YUYV). Changing resolution resets the format
+  to Automatic. Audio monitor sources are filtered out.
 - **Codec**:
   - **WebP photos**: lossy compression (VP8, quality 1–100, default 95) or
     lossless compression (VP8L, bit-exact RGB).

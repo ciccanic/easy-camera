@@ -651,10 +651,18 @@ fn start_preview(app: &AppRef) {
     };
 
     let kind = app.borrow().sink_kind;
+    let video_format = app.borrow().settings.video_format.clone();
     loop {
         let session = next_session();
         let tx = app.borrow().tx.clone();
-        match build_preview(&camera, resolution, kind, session, tx) {
+        match build_preview(
+            &camera,
+            resolution,
+            video_format.as_deref(),
+            kind,
+            session,
+            tx,
+        ) {
             Ok((pipeline, widget)) => {
                 // The sink widget must be mapped and realised before the
                 // pipeline goes to PLAYING: gtkglsink creates its GL context
@@ -921,7 +929,7 @@ fn start_recording(app: &AppRef, want_audio: bool) {
         None
     };
 
-    let (output_path, video_settings, audio_settings, tx, sink_kind) = {
+    let (output_path, video_format, video_settings, audio_settings, tx, sink_kind) = {
         let a = app.borrow();
         let output_dir = a.settings.video_dir.clone();
         if let Err(err) = std::fs::create_dir_all(&output_dir) {
@@ -936,6 +944,7 @@ fn start_recording(app: &AppRef, want_audio: bool) {
         let path = unique_capture_path(&output_dir, "video", "webm");
         (
             path,
+            a.settings.video_format.clone(),
             a.settings.video.clone(),
             a.settings.audio.clone(),
             a.tx.clone(),
@@ -950,6 +959,7 @@ fn start_recording(app: &AppRef, want_audio: bool) {
         build_recording(
             &camera,
             resolution,
+            video_format.as_deref(),
             microphone.as_ref(),
             &output_path,
             &video_settings,

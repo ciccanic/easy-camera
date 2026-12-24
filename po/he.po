@@ -358,3 +358,9 @@ msgstr "קצב סיביות (32–250 kbit/s)"
 
 msgid "Quality (0–10)"
 msgstr "איכות (0–10)"
+
+msgid "Format"
+msgstr "פורמט"
+
+msgid "Automatic"
+msgstr "אוטומטי"

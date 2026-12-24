@@ -5,7 +5,7 @@ use std::rc::Rc;
 use gtk::gio::prelude::*;
 use gtk::prelude::*;
 
-use crate::devices::{DeviceCatalog, MediaDevice};
+use crate::devices::{auto_resolution, DeviceCatalog, MediaDevice};
 use crate::i18n::tr;
 use crate::settings::{
     AudioCodec, AudioSettings, QualityMode, Resolution, Settings, VideoCodec, VideoSettings,
@@ -15,6 +15,7 @@ use crate::settings::{
 pub(crate) const CAM_AUTO: &str = "__auto__";
 pub(crate) const MIC_AUTO: &str = "__auto__";
 pub(crate) const RES_AUTO: &str = "__auto__";
+pub(crate) const FORMAT_AUTO: &str = "__auto__";
 
 fn section_header(text: &str) -> gtk::Label {
     let label = gtk::Label::new(None);
@@ -219,6 +220,36 @@ pub(crate) fn populate_resolutions(
     combo.set_active_id(Some(RES_AUTO));
 }
 
+pub(crate) fn populate_formats(
+    combo: &gtk::ComboBoxText,
+    catalog: &DeviceCatalog,
+    camera_id: Option<&str>,
+    resolution: Option<Resolution>,
+    keep: Option<&str>,
+) {
+    combo.remove_all();
+    combo.append(Some(FORMAT_AUTO), &tr("Automatic"));
+    let Some(camera) = catalog.camera_for(camera_id) else {
+        combo.set_active_id(Some(FORMAT_AUTO));
+        return;
+    };
+    let effective = resolution.or_else(|| auto_resolution(camera));
+    let formats = camera.formats_for_resolution(effective);
+    for format in &formats {
+        combo.append(Some(&format.fourcc), &format.label());
+    }
+    if let Some(keep) = keep {
+        if let Some(format) = formats
+            .iter()
+            .find(|format| format.fourcc.eq_ignore_ascii_case(keep))
+        {
+            combo.set_active_id(Some(&format.fourcc));
+            return;
+        }
+    }
+    combo.set_active_id(Some(FORMAT_AUTO));
+}
+
 pub(crate) fn attach_row(grid: &gtk::Grid, row: i32, label: &str, widget: &impl IsA<gtk::Widget>) {
     let label = form_label(label);
     grid.attach(&label, 0, row, 1, 1);
@@ -323,8 +354,22 @@ pub fn show_settings_dialog<F, C>(
     );
     attach_row(&source_video_grid, 1, &tr("Resolution"), &resolution_combo);
 
+    let format_combo = combo();
+    let initial_resolution = resolution_combo
+        .active_id()
+        .and_then(|id| parse_resolution(&id));
+    populate_formats(
+        &format_combo,
+        catalog,
+        camera_combo.active_id().as_deref(),
+        initial_resolution,
+        current.video_format.as_deref(),
+    );
+    attach_row(&source_video_grid, 2, &tr("Format"), &format_combo);
+
     {
         let resolution_combo = resolution_combo.clone();
+        let format_combo = format_combo.clone();
         let catalog_clone = catalog.clone();
         camera_combo.connect_changed(move |combo| {
             let id = combo.active_id();
@@ -332,6 +377,33 @@ pub fn show_settings_dialog<F, C>(
                 &resolution_combo.active_id().unwrap_or_default(),
             );
             populate_resolutions(&resolution_combo, &catalog_clone, id.as_deref(), keep);
+            let resolution = resolution_combo
+                .active_id()
+                .and_then(|id| parse_resolution(&id));
+            populate_formats(
+                &format_combo,
+                &catalog_clone,
+                id.as_deref(),
+                resolution,
+                None,
+            );
+        });
+    }
+    {
+        let camera_combo_for_formats = camera_combo.clone();
+        let format_combo = format_combo.clone();
+        let catalog_clone = catalog.clone();
+        resolution_combo.connect_changed(move |combo| {
+            let resolution = combo.active_id().and_then(|id| parse_resolution(&id));
+            let camera_id = camera_combo_for_formats.active_id();
+            // Changing resolution always resets the format to automatic.
+            populate_formats(
+                &format_combo,
+                &catalog_clone,
+                camera_id.as_deref(),
+                resolution,
+                None,
+            );
         });
     }
 
@@ -576,6 +648,11 @@ pub fn show_settings_dialog<F, C>(
                     new_settings.video_dir = path;
                 }
             }
+
+            new_settings.video_format = format_combo
+                .active_id()
+                .map(|id| id.to_string())
+                .filter(|id| id != FORMAT_AUTO);
 
             new_settings.webp = WebpSettings {
                 mode: if webp_mode.active_id().as_deref() == Some("lossless") {

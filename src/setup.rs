@@ -10,8 +10,8 @@ use crate::devices::{DeviceCatalog, MediaDevice};
 use crate::i18n::tr;
 use crate::settings::{Resolution, Settings};
 use crate::settings_dialog::{
-    attach_row, combo, device_label, folder_chooser, parse_resolution, populate_resolutions,
-    CAM_AUTO, MIC_AUTO,
+    attach_row, combo, device_label, folder_chooser, parse_resolution, populate_formats,
+    populate_resolutions, CAM_AUTO, FORMAT_AUTO, MIC_AUTO,
 };
 
 #[derive(Clone)]
@@ -20,6 +20,7 @@ pub struct FirstRunSetup {
     catalog: Rc<RefCell<DeviceCatalog>>,
     camera_combo: gtk::ComboBoxText,
     resolution_combo: gtk::ComboBoxText,
+    format_combo: gtk::ComboBoxText,
     mic_combo: gtk::ComboBoxText,
 }
 
@@ -84,6 +85,7 @@ impl FirstRunSetup {
 
         let camera_combo = combo();
         let resolution_combo = combo();
+        let format_combo = combo();
         let mic_combo = combo();
 
         let initial_camera = defaults.camera_id.as_deref().unwrap_or(CAM_AUTO);
@@ -96,20 +98,32 @@ impl FirstRunSetup {
             camera_combo.active_id().as_deref(),
             defaults.resolution,
         );
+        let initial_resolution = resolution_combo
+            .active_id()
+            .and_then(|id| parse_resolution(&id));
+        populate_formats(
+            &format_combo,
+            catalog,
+            camera_combo.active_id().as_deref(),
+            initial_resolution,
+            defaults.video_format.as_deref(),
+        );
 
         attach_row(&grid, 0, &tr("Camera"), &camera_combo);
         attach_row(&grid, 1, &tr("Resolution"), &resolution_combo);
-        attach_row(&grid, 2, &tr("Microphone"), &mic_combo);
+        attach_row(&grid, 2, &tr("Format"), &format_combo);
+        attach_row(&grid, 3, &tr("Microphone"), &mic_combo);
 
         let photo_chooser = folder_chooser(&defaults.photo_dir);
-        attach_row(&grid, 3, &tr("Photos folder"), photo_chooser.widget());
+        attach_row(&grid, 4, &tr("Photos folder"), photo_chooser.widget());
 
         let video_chooser = folder_chooser(&defaults.video_dir);
-        attach_row(&grid, 4, &tr("Videos folder"), video_chooser.widget());
+        attach_row(&grid, 5, &tr("Videos folder"), video_chooser.widget());
 
         let catalog_rc = Rc::new(RefCell::new(catalog.clone()));
         {
             let resolution = resolution_combo.clone();
+            let format = format_combo.clone();
             let catalog = catalog_rc.clone();
             camera_combo.connect_changed(move |combo| {
                 let keep = resolution
@@ -120,6 +134,32 @@ impl FirstRunSetup {
                     &catalog.borrow(),
                     combo.active_id().as_deref(),
                     keep,
+                );
+                let current_res = resolution
+                    .active_id()
+                    .and_then(|id| parse_resolution(&id));
+                populate_formats(
+                    &format,
+                    &catalog.borrow(),
+                    combo.active_id().as_deref(),
+                    current_res,
+                    None,
+                );
+            });
+        }
+        {
+            let camera = camera_combo.clone();
+            let format = format_combo.clone();
+            let catalog = catalog_rc.clone();
+            resolution_combo.connect_changed(move |combo| {
+                let current_res = combo.active_id().and_then(|id| parse_resolution(&id));
+                let camera_id = camera.active_id();
+                populate_formats(
+                    &format,
+                    &catalog.borrow(),
+                    camera_id.as_deref(),
+                    current_res,
+                    None,
                 );
             });
         }
@@ -137,6 +177,7 @@ impl FirstRunSetup {
         {
             let camera_combo = camera_combo.clone();
             let resolution_combo = resolution_combo.clone();
+            let format_combo = format_combo.clone();
             let mic_combo = mic_combo.clone();
             let photo_chooser = photo_chooser.clone();
             let video_chooser = video_chooser.clone();
@@ -149,6 +190,10 @@ impl FirstRunSetup {
                 new_settings.resolution = resolution_combo
                     .active_id()
                     .and_then(|id| parse_resolution(&id));
+                new_settings.video_format = format_combo
+                    .active_id()
+                    .map(|s| s.to_string())
+                    .filter(|id| id != FORMAT_AUTO);
                 new_settings.microphone_id = mic_combo
                     .active_id()
                     .map(|s| s.to_string())
@@ -173,6 +218,7 @@ impl FirstRunSetup {
             catalog: catalog_rc,
             camera_combo,
             resolution_combo,
+            format_combo,
             mic_combo,
         }
     }
@@ -190,6 +236,7 @@ impl FirstRunSetup {
             .and_then(|id| parse_resolution(&id));
         let selected_camera = self.camera_combo.active_id().map(|s| s.to_string());
         let selected_mic = self.mic_combo.active_id().map(|s| s.to_string());
+        let selected_format = self.format_combo.active_id().map(|s| s.to_string());
 
         *self.catalog.borrow_mut() = catalog.clone();
         fill_device_combo(
@@ -207,6 +254,17 @@ impl FirstRunSetup {
             catalog,
             self.camera_combo.active_id().as_deref(),
             keep_resolution,
+        );
+        let current_resolution = self
+            .resolution_combo
+            .active_id()
+            .and_then(|id| parse_resolution(&id));
+        populate_formats(
+            &self.format_combo,
+            catalog,
+            self.camera_combo.active_id().as_deref(),
+            current_resolution,
+            selected_format.as_deref(),
         );
     }
 }

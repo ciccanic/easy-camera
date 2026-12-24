@@ -358,3 +358,9 @@ msgstr "Bit hızı (32–250 kbit/s)"
 
 msgid "Quality (0–10)"
 msgstr "Kalite (0–10)"
+
+msgid "Format"
+msgstr "Biçim"
+
+msgid "Automatic"
+msgstr "Otomatik"

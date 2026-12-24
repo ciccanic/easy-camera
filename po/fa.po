@@ -358,3 +358,9 @@ msgstr "نرخ بیت (32–250 kbit/s)"
 
 msgid "Quality (0–10)"
 msgstr "کیفیت (0–10)"
+
+msgid "Format"
+msgstr "قالب"
+
+msgid "Automatic"
+msgstr "خودکار"

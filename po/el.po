@@ -358,3 +358,9 @@ msgstr "Ρυθμός μετάδοσης (32–250 kbit/s)"
 
 msgid "Quality (0–10)"
 msgstr "Ποιότητα (0–10)"
+
+msgid "Format"
+msgstr "Μορφότυπος"
+
+msgid "Automatic"
+msgstr "Αυτόματο"

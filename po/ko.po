@@ -358,3 +358,9 @@ msgstr "비트레이트(32–250 kbit/s)"
 
 msgid "Quality (0–10)"
 msgstr "품질(0–10)"
+
+msgid "Format"
+msgstr "형식"
+
+msgid "Automatic"
+msgstr "자동"

@@ -9,7 +9,7 @@ use gstreamer as gst;
 use gstreamer_app as gst_app;
 use gst::prelude::*;
 
-use crate::devices::MediaDevice;
+use crate::devices::{format_caps, MediaDevice};
 use crate::events::AppEvent;
 use crate::i18n::{tr, tr_args};
 use crate::media;
@@ -223,7 +223,11 @@ fn add_queue(
     Ok(queue)
 }
 
-fn video_source_caps(camera: &MediaDevice, resolution: Option<Resolution>) -> gst::Caps {
+fn video_source_caps(
+    camera: &MediaDevice,
+    resolution: Option<Resolution>,
+    video_format: Option<&str>,
+) -> gst::Caps {
     if camera.is_synthetic() {
         let mut builder = gst::Caps::builder("video/x-raw");
         if let Some(res) = resolution {
@@ -236,8 +240,26 @@ fn video_source_caps(camera: &MediaDevice, resolution: Option<Resolution>) -> gs
             .build();
     }
 
-    // Many USB webcams only expose their higher resolutions as Motion JPEG.
-    // Advertise both raw and JPEG caps and let `decodebin` adapt at runtime.
+    if camera.api == "v4l2" {
+        let formats = camera.formats_for_resolution(resolution);
+        if !formats.is_empty() {
+            let selected = video_format
+                .and_then(|requested| {
+                    formats
+                        .iter()
+                        .find(|format| format.fourcc.eq_ignore_ascii_case(requested))
+                })
+                .or_else(|| formats.first());
+            if let Some(format) = selected {
+                if let Some(caps) = format_caps(&format.fourcc, resolution) {
+                    return caps;
+                }
+            }
+        }
+    }
+
+    // Fallback for non-V4L2 sources (or when enumeration is unavailable):
+    // advertise both raw and JPEG caps and let `decodebin` adapt at runtime.
     let build = |format: &str| {
         let mut builder = gst::Caps::builder(format);
         if let Some(res) = resolution {
@@ -259,6 +281,7 @@ fn add_video_source_to_tee(
     pipeline: &gst::Pipeline,
     camera: &MediaDevice,
     resolution: Option<Resolution>,
+    video_format: Option<&str>,
     tee: &gst::Element,
 ) -> Result<(), String> {
     let src = camera.create_source()?;
@@ -272,7 +295,7 @@ fn add_video_source_to_tee(
             )
         })?;
     let caps_filter = add(pipeline, "capsfilter", "source_caps")?;
-    caps_filter.set_property("caps", video_source_caps(camera, resolution));
+    caps_filter.set_property("caps", video_source_caps(camera, resolution, video_format));
     link(&src, &caps_filter)?;
 
     if camera.is_synthetic() {
@@ -387,6 +410,7 @@ fn format_bus_error(msg: &gst::Message, err: &gst::message::Error) -> String {
 pub fn build_preview(
     camera: &MediaDevice,
     resolution: Option<Resolution>,
+    video_format: Option<&str>,
     sink_kind: SinkKind,
     session: u64,
     tx: Sender<AppEvent>,
@@ -394,7 +418,7 @@ pub fn build_preview(
     let pipeline = gst::Pipeline::new();
 
     let tee = add(&pipeline, "tee", "t")?;
-    add_video_source_to_tee(&pipeline, camera, resolution, &tee)?;
+    add_video_source_to_tee(&pipeline, camera, resolution, video_format, &tee)?;
 
     let (preview_queue, widget, frames) = add_preview_branch(&pipeline, sink_kind)?;
     link(&tee, &preview_queue)?;
@@ -554,6 +578,7 @@ fn configure_vorbis_encoder(element: &gst::Element, settings: &AudioSettings) ->
 pub fn build_recording(
     camera: &MediaDevice,
     resolution: Option<Resolution>,
+    video_format: Option<&str>,
     microphone: Option<&MediaDevice>,
     output_path: &Path,
     video_settings: &VideoSettings,
@@ -575,7 +600,7 @@ pub fn build_recording(
     let pipeline = gst::Pipeline::new();
 
     let tee = add(&pipeline, "tee", "t")?;
-    add_video_source_to_tee(&pipeline, camera, resolution, &tee)?;
+    add_video_source_to_tee(&pipeline, camera, resolution, video_format, &tee)?;
 
     let (preview_queue, widget, frames) = add_preview_branch(&pipeline, sink_kind)?;
     link(&tee, &preview_queue)?;

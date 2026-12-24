@@ -120,6 +120,8 @@ pub struct Settings {
     pub camera_id: Option<String>,
     /// `None` lets the application choose a good resolution for the camera.
     pub resolution: Option<Resolution>,
+    /// Selected V4L2 pixel format (FourCC), or `None` for automatic.
+    pub video_format: Option<String>,
     /// `None` auto-detects the default microphone whenever audio is recorded.
     pub microphone_id: Option<String>,
     pub photo_countdown: u32,
@@ -137,6 +139,7 @@ impl Default for Settings {
         Self {
             camera_id: None,
             resolution: None,
+            video_format: None,
             microphone_id: None,
             photo_countdown: 3,
             photo_dir: default_photo_dir(),
@@ -224,6 +227,11 @@ impl Settings {
                 self.resolution = None;
             }
         }
+        self.video_format = self
+            .video_format
+            .take()
+            .map(|format| format.trim().to_string())
+            .filter(|format| !format.is_empty());
     }
 }
 

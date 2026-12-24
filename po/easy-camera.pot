@@ -359,3 +359,9 @@ msgstr ""
 
 msgid "Quality (0–10)"
 msgstr ""
+
+msgid "Format"
+msgstr ""
+
+msgid "Automatic"
+msgstr ""

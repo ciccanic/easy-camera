@@ -358,3 +358,9 @@ msgstr "Tasa de bits (32–250 kbit/s)"
 
 msgid "Quality (0–10)"
 msgstr "Calidad (0–10)"
+
+msgid "Format"
+msgstr "Formato"
+
+msgid "Automatic"
+msgstr "Automático"

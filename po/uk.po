@@ -358,3 +358,9 @@ msgstr "Бітрейт (32–250 кбіт/с)"
 
 msgid "Quality (0–10)"
 msgstr "Якість (0–10)"
+
+msgid "Format"
+msgstr "Формат"
+
+msgid "Automatic"
+msgstr "Автоматично"
