@@ -250,28 +250,27 @@ The assets installed by every package are:
 - `data/easy-camera.desktop`
 - `data/icons/easy-camera.svg`
 
-## Project layout
+### Automatic release packages
 
-- `src/main.rs`: entry point and module declarations.
-- `src/app.rs`: main window, menu bar, preview/recording lifecycle, events,
-  keyboard shortcuts, gallery toggling.
-- `src/pipeline.rs`: GStreamer preview and recording pipelines, video/Opus encoder
-  configuration, photo capture.
-- `src/overlay.rs`: OpenGL overlay and pointer input handling.
-- `src/gallery.rs`: collapsible gallery panel and `gallery.json` index management.
-- `src/devices.rs`: GStreamer device detection, synthetic sources, V4L2
-  resolutions.
-- `src/media.rs`: RGB frame extraction and WebP encoding/saving.
-- `src/settings.rs`: settings schema, JSON load/save, unique file name
-  generation.
-- `src/settings_dialog.rs`: settings window and error dialogs.
-- `src/setup.rs`: first-run setup page shown in the main window.
-- `src/events.rs`: messages between worker/GStreamer threads and the UI.
-- `src/i18n.rs`: gettext initialization and translation helpers.
-- `build.rs`: compiles `po/*.po` to `.mo` files during the build.
-- `po/`: translation template (`easy-camera.pot`) and catalogues for all
-  supported languages.
-- `data/`: desktop entry and application icon.
-- `packaging/`: Debian/RPM/AppImage packaging helpers.
-- `snap/`: Snapcraft manifest and desktop/icon assets.
-- `Makefile`: build, install and packaging targets.
+`.github/workflows/release.yml` builds and uploads the packages whenever a
+GitHub release is published:
+
+- the version is derived from the release tag (an optional leading `v` is
+  stripped, e.g. tag `v1.2.3` becomes version `1.2.3`);
+- the workflow updates `Cargo.toml`, `Cargo.lock` and `snap/snapcraft.yaml`
+  before building, so the binary and every package (deb, rpm, snap, AppImage)
+  carry the released version;
+- it runs the tests, builds the Debian package, RPM, Snap and AppImage on
+  Ubuntu 24.04, and attaches all artifacts to the GitHub release using the
+  built-in `GITHUB_TOKEN` (no additional secrets are required).
+
+## License
+
+easyCamera is free software licensed under the GNU General Public License
+v3 (or, at your option, any later version). See [`LICENSE`](LICENSE) for the
+full text.
+
+## Credits
+
+Created by _Claudio Ciccani_ with the help of _DeepSeek 4.1-Flash 1214_.
+

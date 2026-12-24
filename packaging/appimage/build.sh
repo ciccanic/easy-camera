@@ -16,6 +16,7 @@ rm -rf "$APPDIR"
 install -Dm755 "$ROOT/target/release/$APP" "$APPDIR/usr/bin/$APP"
 install -Dm644 "$ROOT/data/$APP.desktop" "$APPDIR/usr/share/applications/$APP.desktop"
 install -Dm644 "$ROOT/data/icons/$APP.svg" "$APPDIR/usr/share/icons/hicolor/scalable/apps/$APP.svg"
+install -Dm644 "$ROOT/LICENSE" "$APPDIR/usr/share/doc/$APP/LICENSE"
 if [ -d "$OUT/locale" ]; then
     cp -R "$OUT/locale" "$APPDIR/usr/share/locale"
 else

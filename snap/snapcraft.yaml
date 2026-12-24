@@ -1,10 +1,11 @@
 name: easy-camera
+version: "0.1.0"
 title: easyCamera
 summary: Webcam photo and video recorder
 description: |
   easyCamera takes photos as WebP and records AV1/Opus WebM videos from a
   webcam, with a GPU-rendered overlay, a media gallery and a settings dialog.
-license: MIT
+license: GPL-3.0-or-later
 base: core24
 grade: stable
 confinement: strict
@@ -30,9 +31,9 @@ parts:
   easy-camera:
     plugin: nil
     source: .
+    build-snaps:
+      - rustup
     build-packages:
-      - cargo
-      - rustc
       - pkg-config
       - libgtk-3-dev
       - libgstreamer1.0-dev
@@ -51,6 +52,7 @@ parts:
       - libgl1
       - libegl1
     override-build: |
+      rustup default stable
       cargo build --release --locked
       install -Dm755 target/release/easy-camera "$SNAPCRAFT_PART_INSTALL/bin/easy-camera"
       install -Dm644 data/easy-camera.desktop "$SNAPCRAFT_PART_INSTALL/usr/share/applications/easy-camera.desktop"

@@ -29,6 +29,7 @@ install: build locale
 	install -Dm644 data/$(APP).desktop $(DESTDIR)$(PREFIX)/share/applications/$(APP).desktop
 	install -Dm644 data/icons/$(APP).svg $(DESTDIR)$(PREFIX)/share/icons/hicolor/scalable/apps/$(APP).svg
 	install -Dm644 README.md $(DESTDIR)$(PREFIX)/share/doc/$(APP)/README.md
+	install -Dm644 LICENSE $(DESTDIR)$(PREFIX)/share/licenses/$(APP)/LICENSE
 	cp -R $(BUILD_DIR)/locale/. $(DESTDIR)$(PREFIX)/share/locale/
 
 # ---------------------------------------------------------------------------
@@ -40,6 +41,7 @@ deb: build locale
 	install -Dm644 data/$(APP).desktop $(BUILD_DIR)/deb/$(APP)_$(VERSION)_$(ARCH)/usr/share/applications/$(APP).desktop
 	install -Dm644 data/icons/$(APP).svg $(BUILD_DIR)/deb/$(APP)_$(VERSION)_$(ARCH)/usr/share/icons/hicolor/scalable/apps/$(APP).svg
 	install -Dm644 README.md $(BUILD_DIR)/deb/$(APP)_$(VERSION)_$(ARCH)/usr/share/doc/$(APP)/README.md
+	install -Dm644 LICENSE $(BUILD_DIR)/deb/$(APP)_$(VERSION)_$(ARCH)/usr/share/doc/$(APP)/LICENSE
 	cp -R $(BUILD_DIR)/locale/. $(BUILD_DIR)/deb/$(APP)_$(VERSION)_$(ARCH)/usr/share/locale/
 	mkdir -p $(BUILD_DIR)/deb/$(APP)_$(VERSION)_$(ARCH)/DEBIAN
 	printf '%s\n' \
@@ -67,6 +69,7 @@ rpm: build locale
 	install -m644 data/$(APP).desktop $(BUILD_DIR)/rpm/SOURCES/$(APP).desktop
 	install -m644 data/icons/$(APP).svg $(BUILD_DIR)/rpm/SOURCES/$(APP).svg
 	install -m644 README.md $(BUILD_DIR)/rpm/SOURCES/README.md
+	install -m644 LICENSE $(BUILD_DIR)/rpm/SOURCES/LICENSE
 	tar -czf $(BUILD_DIR)/rpm/SOURCES/locales.tar.gz -C $(BUILD_DIR)/locale .
 	rpmbuild -bb --define '_topdir $(CURDIR)/$(BUILD_DIR)/rpm' \
 		--define 'app_version $(VERSION)' packaging/rpm/$(APP).spec
