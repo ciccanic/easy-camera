@@ -230,7 +230,7 @@ driven by the `Makefile`:
 
 ```bash
 make deb       # build/easy-camera_<version>_<arch>.deb
-make rpm       # build/rpm/RPMS/<arch>/easy-camera-<version>-1.<dist>.rpm
+make rpm       # build/easy-camera-<version>-1.<arch>.rpm
 make snap      # easy-camera_<version>_<arch>.snap
 make appimage  # build/easy-camera-<version>-<arch>.AppImage
 ```

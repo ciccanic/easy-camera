@@ -73,6 +73,7 @@ rpm: build locale
 	tar -czf $(BUILD_DIR)/rpm/SOURCES/locales.tar.gz -C $(BUILD_DIR)/locale .
 	rpmbuild -bb --define '_topdir $(CURDIR)/$(BUILD_DIR)/rpm' \
 		--define 'app_version $(VERSION)' packaging/rpm/$(APP).spec
+	cp "$$(find $(BUILD_DIR)/rpm/RPMS -name '*.rpm' -print -quit)" $(BUILD_DIR)/
 
 # ---------------------------------------------------------------------------
 # Snap package
