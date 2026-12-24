@@ -83,7 +83,7 @@ fn save_index(index: &GalleryIndex) -> Result<(), String> {
 
 #[derive(Clone)]
 pub struct Gallery {
-    revealer: gtk::Revealer,
+    panel: gtk::Box,
     title: gtk::Label,
     empty: gtk::Label,
     list: gtk::ListBox,
@@ -138,14 +138,10 @@ impl Gallery {
         panel.pack_start(&empty, false, false, 0);
         panel.pack_start(&scrolled, true, true, 0);
 
-        let revealer = gtk::Revealer::new();
-        revealer.set_transition_type(gtk::RevealerTransitionType::SlideLeft);
-        revealer.set_transition_duration(180);
-        revealer.set_reveal_child(false);
-        revealer.add(&panel);
+        panel.hide();
 
         let gallery = Self {
-            revealer,
+            panel,
             title,
             empty,
             list,
@@ -192,19 +188,18 @@ impl Gallery {
         gallery
     }
 
-    pub fn widget(&self) -> &gtk::Revealer {
-        &self.revealer
+    pub fn widget(&self) -> &gtk::Box {
+        &self.panel
     }
 
     pub fn set_visible(&self, visible: bool) {
+        // Show/hide instantly instead of animating the width: a sliding
+        // transition resizes the GL video sink every frame and leaves visual
+        // artifacts along the gallery edge.
         if visible {
-            self.revealer.show_all();
-            self.revealer.set_reveal_child(true);
+            self.panel.show_all();
         } else {
-            // Hide the revealer itself when closed so it does not reserve
-            // space next to the video area.
-            self.revealer.set_reveal_child(false);
-            self.revealer.hide();
+            self.panel.hide();
         }
     }
 

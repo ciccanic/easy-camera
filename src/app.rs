@@ -125,7 +125,11 @@ pub fn run() {
     content_box.pack_start(&overlay_root, true, true, 0);
 
     let gallery = Gallery::new();
-    content_box.pack_start(gallery.widget(), false, false, 0);
+    gallery.widget().set_hexpand(false);
+    gallery.widget().set_vexpand(true);
+    gallery.widget().set_halign(gtk::Align::Fill);
+    gallery.widget().set_valign(gtk::Align::Fill);
+    content_box.pack_start(gallery.widget(), false, true, 0);
 
     let status_label = gtk::Label::new(None);
     status_label.set_halign(gtk::Align::Center);
@@ -1145,6 +1149,10 @@ fn confirm_initial_setup(app: &AppRef, new_settings: Settings) {
         root_box.remove(&widget);
     }
     content_box.show_all();
+    {
+        let a = app.borrow();
+        a.gallery.set_visible(a.gallery_visible);
+    }
     app.borrow().gallery.refresh(&new_settings);
     if devices_loaded {
         start_preview(app);
