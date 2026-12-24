@@ -1,5 +1,7 @@
 # easyCamera
 
+![screenshot.webp](screenshot.webp)
+
 A Rust + GTK3 desktop application for Linux that takes photos and records
 video (with or without audio) from a webcam. On launch it auto-detects the
 camera and shows it in the main window with three overlay buttons at the
