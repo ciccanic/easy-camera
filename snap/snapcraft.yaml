@@ -74,7 +74,6 @@ parts:
       chmod 755 "$SNAPCRAFT_PART_INSTALL/bin/easy-camera"
       install -Dm644 data/easy-camera.desktop "$SNAPCRAFT_PART_INSTALL/usr/share/applications/easy-camera.desktop"
       install -Dm644 data/icons/easy-camera.svg "$SNAPCRAFT_PART_INSTALL/usr/share/icons/hicolor/scalable/apps/easy-camera.svg"
-      install -Dm644 data/test-video.webm "$SNAPCRAFT_PART_INSTALL/usr/share/easy-camera/test-video.webm"
       for po in po/*.po; do
         lang=$(basename "$po" .po)
         mkdir -p "$SNAPCRAFT_PART_INSTALL/usr/share/locale/$lang/LC_MESSAGES"
