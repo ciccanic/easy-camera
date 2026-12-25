@@ -365,3 +365,15 @@ msgstr ""
 
 msgid "Automatic"
 msgstr ""
+
+msgid "Open gallery after saving"
+msgstr ""
+
+msgid "Check for new versions at startup"
+msgstr ""
+
+msgid "New version available: {version}"
+msgstr ""
+
+msgid "Could not open the release page: {err}"
+msgstr ""

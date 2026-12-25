@@ -364,3 +364,15 @@ msgstr "Μορφότυπος"
 
 msgid "Automatic"
 msgstr "Αυτόματο"
+
+msgid "Open gallery after saving"
+msgstr "Άνοιγμα της γκαλερί μετά την αποθήκευση"
+
+msgid "Check for new versions at startup"
+msgstr "Έλεγχος για νέες εκδόσεις κατά την εκκίνηση"
+
+msgid "New version available: {version}"
+msgstr "Διαθέσιμη νέα έκδοση: {version}"
+
+msgid "Could not open the release page: {err}"
+msgstr "Δεν ήταν δυνατό το άνοιγμα της σελίδας έκδοσης: {err}"

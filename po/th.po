@@ -364,3 +364,15 @@ msgstr "รูปแบบ"
 
 msgid "Automatic"
 msgstr "อัตโนมัติ"
+
+msgid "Open gallery after saving"
+msgstr "เปิดแกลเลอรีหลังบันทึก"
+
+msgid "Check for new versions at startup"
+msgstr "ตรวจสอบเวอร์ชันใหม่เมื่อเริ่มต้น"
+
+msgid "New version available: {version}"
+msgstr "มีเวอร์ชันใหม่: {version}"
+
+msgid "Could not open the release page: {err}"
+msgstr "ไม่สามารถเปิดหน้าเผยแพร่ได้: {err}"

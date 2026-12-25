@@ -364,3 +364,15 @@ msgstr "Formátum"
 
 msgid "Automatic"
 msgstr "Automatikus"
+
+msgid "Open gallery after saving"
+msgstr "Galéria megnyitása mentés után"
+
+msgid "Check for new versions at startup"
+msgstr "Új verziók keresése indításkor"
+
+msgid "New version available: {version}"
+msgstr "Új verzió érhető el: {version}"
+
+msgid "Could not open the release page: {err}"
+msgstr "Nem sikerült megnyitni a kiadás oldalát: {err}"

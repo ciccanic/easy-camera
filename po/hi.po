@@ -364,3 +364,15 @@ msgstr "प्रारूप"
 
 msgid "Automatic"
 msgstr "स्वचालित"
+
+msgid "Open gallery after saving"
+msgstr "सहेजने के बाद गैलरी खोलें"
+
+msgid "Check for new versions at startup"
+msgstr "शुरू होने पर नए संस्करणों की जाँच करें"
+
+msgid "New version available: {version}"
+msgstr "नया संस्करण उपलब्ध है: {version}"
+
+msgid "Could not open the release page: {err}"
+msgstr "रिलीज़ पृष्ठ नहीं खोल सका: {err}"

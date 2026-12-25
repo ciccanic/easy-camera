@@ -364,3 +364,15 @@ msgstr "التنسيق"
 
 msgid "Automatic"
 msgstr "تلقائي"
+
+msgid "Open gallery after saving"
+msgstr "فتح المعرض بعد الحفظ"
+
+msgid "Check for new versions at startup"
+msgstr "التحقق من وجود إصدارات جديدة عند بدء التشغيل"
+
+msgid "New version available: {version}"
+msgstr "إصدار جديد متاح: {version}"
+
+msgid "Could not open the release page: {err}"
+msgstr "تعذّر فتح صفحة الإصدار: {err}"

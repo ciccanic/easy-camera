@@ -364,3 +364,15 @@ msgstr "Muoto"
 
 msgid "Automatic"
 msgstr "Automaattinen"
+
+msgid "Open gallery after saving"
+msgstr "Avaa galleria tallentamisen jälkeen"
+
+msgid "Check for new versions at startup"
+msgstr "Tarkista uudet versiot käynnistyksen yhteydessä"
+
+msgid "New version available: {version}"
+msgstr "Uusi versio saatavilla: {version}"
+
+msgid "Could not open the release page: {err}"
+msgstr "Julkaisusivua ei voitu avata: {err}"

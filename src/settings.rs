@@ -125,6 +125,10 @@ pub struct Settings {
     /// `None` auto-detects the default microphone whenever audio is recorded.
     pub microphone_id: Option<String>,
     pub photo_countdown: u32,
+    /// Open the gallery automatically after saving a photo or video.
+    pub open_gallery_on_save: bool,
+    /// Check GitHub for a newer release at startup.
+    pub check_updates_on_startup: bool,
     /// Where new photos are written.
     pub photo_dir: PathBuf,
     /// Where new videos are written.
@@ -142,6 +146,8 @@ impl Default for Settings {
             video_format: None,
             microphone_id: None,
             photo_countdown: 3,
+            open_gallery_on_save: true,
+            check_updates_on_startup: true,
             photo_dir: default_photo_dir(),
             video_dir: default_video_dir(),
             webp: WebpSettings::default(),

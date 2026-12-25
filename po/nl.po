@@ -364,3 +364,15 @@ msgstr "Formaat"
 
 msgid "Automatic"
 msgstr "Automatisch"
+
+msgid "Open gallery after saving"
+msgstr "Galerij openen na opslaan"
+
+msgid "Check for new versions at startup"
+msgstr "Bij opstarten controleren op nieuwe versies"
+
+msgid "New version available: {version}"
+msgstr "Nieuwe versie beschikbaar: {version}"
+
+msgid "Could not open the release page: {err}"
+msgstr "Kan de releasepagina niet openen: {err}"

@@ -9,6 +9,7 @@ mod pipeline;
 mod settings;
 mod settings_dialog;
 mod setup;
+mod updates;
 
 fn main() {
     app::run();

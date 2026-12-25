@@ -364,3 +364,15 @@ msgstr "Định dạng"
 
 msgid "Automatic"
 msgstr "Tự động"
+
+msgid "Open gallery after saving"
+msgstr "Mở thư viện sau khi lưu"
+
+msgid "Check for new versions at startup"
+msgstr "Kiểm tra phiên bản mới khi khởi động"
+
+msgid "New version available: {version}"
+msgstr "Đã có phiên bản mới: {version}"
+
+msgid "Could not open the release page: {err}"
+msgstr "Không thể mở trang phát hành: {err}"

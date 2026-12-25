@@ -364,3 +364,15 @@ msgstr "Format"
 
 msgid "Automatic"
 msgstr "Samodejno"
+
+msgid "Open gallery after saving"
+msgstr "Odpri galerijo po shranjevanju"
+
+msgid "Check for new versions at startup"
+msgstr "Ob zagonu preveri nove različice"
+
+msgid "New version available: {version}"
+msgstr "Na voljo je nova različica: {version}"
+
+msgid "Could not open the release page: {err}"
+msgstr "Strani izdaje ni bilo mogoče odpreti: {err}"

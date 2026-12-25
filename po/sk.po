@@ -364,3 +364,15 @@ msgstr "Formát"
 
 msgid "Automatic"
 msgstr "Automaticky"
+
+msgid "Open gallery after saving"
+msgstr "Otvoriť galériu po uložení"
+
+msgid "Check for new versions at startup"
+msgstr "Pri spustení kontrolovať nové verzie"
+
+msgid "New version available: {version}"
+msgstr "Dostupná je nová verzia: {version}"
+
+msgid "Could not open the release page: {err}"
+msgstr "Nepodarilo sa otvoriť stránku vydania: {err}"

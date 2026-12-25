@@ -364,3 +364,15 @@ msgstr "Формат"
 
 msgid "Automatic"
 msgstr "Автоматически"
+
+msgid "Open gallery after saving"
+msgstr "Открывать галерею после сохранения"
+
+msgid "Check for new versions at startup"
+msgstr "Проверять новые версии при запуске"
+
+msgid "New version available: {version}"
+msgstr "Доступна новая версия: {version}"
+
+msgid "Could not open the release page: {err}"
+msgstr "Не удалось открыть страницу выпуска: {err}"

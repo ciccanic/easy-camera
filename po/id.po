@@ -364,3 +364,15 @@ msgstr "Format"
 
 msgid "Automatic"
 msgstr "Otomatis"
+
+msgid "Open gallery after saving"
+msgstr "Buka galeri setelah menyimpan"
+
+msgid "Check for new versions at startup"
+msgstr "Periksa versi baru saat mulai"
+
+msgid "New version available: {version}"
+msgstr "Versi baru tersedia: {version}"
+
+msgid "Could not open the release page: {err}"
+msgstr "Tidak dapat membuka halaman rilis: {err}"

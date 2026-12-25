@@ -11,6 +11,9 @@ pub enum AppEvent {
         session: u64,
         message: String,
     },
+    UpdateAvailable {
+        version: String,
+    },
     PhotoDone {
         session: u64,
         result: Result<PhotoResult, String>,

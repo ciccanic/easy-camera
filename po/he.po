@@ -364,3 +364,15 @@ msgstr "פורמט"
 
 msgid "Automatic"
 msgstr "אוטומטי"
+
+msgid "Open gallery after saving"
+msgstr "פתיחת הגלריה לאחר השמירה"
+
+msgid "Check for new versions at startup"
+msgstr "בדיקת גרסאות חדשות בעת ההפעלה"
+
+msgid "New version available: {version}"
+msgstr "גרסה חדשה זמינה: {version}"
+
+msgid "Could not open the release page: {err}"
+msgstr "לא ניתן לפתוח את דף הגרסה: {err}"

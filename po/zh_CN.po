@@ -364,3 +364,15 @@ msgstr "格式"
 
 msgid "Automatic"
 msgstr "自动"
+
+msgid "Open gallery after saving"
+msgstr "保存后打开图库"
+
+msgid "Check for new versions at startup"
+msgstr "启动时检查新版本"
+
+msgid "New version available: {version}"
+msgstr "有新版本可用：{version}"
+
+msgid "Could not open the release page: {err}"
+msgstr "无法打开发布页面：{err}"

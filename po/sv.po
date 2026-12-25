@@ -364,3 +364,15 @@ msgstr "Format"
 
 msgid "Automatic"
 msgstr "Automatisk"
+
+msgid "Open gallery after saving"
+msgstr "Öppna galleriet efter sparande"
+
+msgid "Check for new versions at startup"
+msgstr "Sök efter nya versioner vid start"
+
+msgid "New version available: {version}"
+msgstr "Ny version tillgänglig: {version}"
+
+msgid "Could not open the release page: {err}"
+msgstr "Kunde inte öppna versionssidan: {err}"

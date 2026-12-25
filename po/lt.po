@@ -364,3 +364,15 @@ msgstr "Formatas"
 
 msgid "Automatic"
 msgstr "Automatinis"
+
+msgid "Open gallery after saving"
+msgstr "Atidaryti galeriją po išsaugojimo"
+
+msgid "Check for new versions at startup"
+msgstr "Tikrinti naujas versijas paleidžiant"
+
+msgid "New version available: {version}"
+msgstr "Pasiekiama nauja versija: {version}"
+
+msgid "Could not open the release page: {err}"
+msgstr "Nepavyko atidaryti leidimo puslapio: {err}"

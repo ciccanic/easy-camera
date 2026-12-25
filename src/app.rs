@@ -1,4 +1,5 @@
 use std::cell::RefCell;
+use std::process::{Command, Stdio};
 use std::rc::Rc;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::mpsc::{self, Receiver, Sender};
@@ -56,6 +57,8 @@ struct App {
     gallery_visible: bool,
     gallery_menu_item: Option<gtk::CheckMenuItem>,
     framerate_menu_item: Option<gtk::CheckMenuItem>,
+    update_button: Option<gtk::Button>,
+    update_check_started: bool,
     show_framerate: bool,
     overlay_visible: bool,
     overlay_ready: bool,
@@ -112,7 +115,7 @@ pub fn run() {
     let root_box = gtk::Box::new(gtk::Orientation::Vertical, 0);
     window.add(&root_box);
 
-    let menubar_slot = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    let menubar_slot = gtk::Box::new(gtk::Orientation::Horizontal, 0);
     root_box.pack_start(&menubar_slot, false, false, 0);
 
     let content_box = gtk::Box::new(gtk::Orientation::Horizontal, 0);
@@ -158,6 +161,8 @@ pub fn run() {
         gallery_visible: false,
         gallery_menu_item: None,
         framerate_menu_item: None,
+        update_button: None,
+        update_check_started: false,
         show_framerate: false,
         overlay_visible: false,
         overlay_ready: false,
@@ -459,12 +464,31 @@ fn rebuild_menu(app: &AppRef) {
     view_item.set_submenu(Some(&view_menu));
     menubar.append(&view_item);
 
-    slot.pack_start(&menubar, false, false, 0);
+    slot.pack_start(&menubar, true, true, 0);
+
+    let update_button = gtk::Button::new();
+    update_button.set_relief(gtk::ReliefStyle::None);
+    update_button.set_focus_on_click(false);
+    update_button.set_valign(gtk::Align::Center);
+    update_button.set_margin_end(6);
+    update_button.add(&gtk::Image::from_icon_name(
+        Some("software-update-available-symbolic"),
+        gtk::IconSize::Button,
+    ));
+    update_button.set_no_show_all(true);
+    update_button.hide();
+    {
+        let app = app.clone();
+        update_button.connect_clicked(move |_| open_release_page(&app));
+    }
+    slot.pack_end(&update_button, false, false, 0);
+
     menubar.show_all();
     {
         let mut a = app.borrow_mut();
         a.gallery_menu_item = Some(gallery_item);
         a.framerate_menu_item = Some(framerate_item);
+        a.update_button = Some(update_button);
     }
 }
 
@@ -518,6 +542,58 @@ fn set_gallery_visible(app: &AppRef, visible: bool) {
         if item.is_active() != visible {
             item.set_active(visible);
         }
+    }
+}
+
+fn maybe_check_updates(app: &AppRef) {
+    let tx = {
+        let mut a = app.borrow_mut();
+        if !a.settings.check_updates_on_startup || a.update_check_started {
+            return;
+        }
+        a.update_check_started = true;
+        a.tx.clone()
+    };
+    std::thread::spawn(move || match crate::updates::check_for_update() {
+        Ok(Some(version)) => {
+            let _ = tx.send(AppEvent::UpdateAvailable { version });
+        }
+        Ok(None) => {}
+        Err(err) => eprintln!("Controllo aggiornamenti non riuscito: {err}"),
+    });
+}
+
+fn show_update_notification(app: &AppRef, version: &str) {
+    let button = app.borrow().update_button.clone();
+    if let Some(button) = button {
+        let text = tr_args(
+            "New version available: {version}",
+            &[("{version}", version.to_string())],
+        );
+        button.set_tooltip_text(Some(&text));
+        if let Some(accessible) = button.accessible() {
+            accessible.set_name(&text);
+        }
+        button.show_all();
+    }
+}
+
+fn open_release_page(app: &AppRef) {
+    let parent = app.borrow().window.clone();
+    let result = Command::new("xdg-open")
+        .arg(crate::updates::RELEASES_URL)
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .spawn();
+    if let Err(err) = result {
+        show_error(
+            &parent,
+            &tr_args(
+                "Could not open the release page: {err}",
+                &[("{err}", err.to_string())],
+            ),
+        );
     }
 }
 
@@ -1317,6 +1393,7 @@ fn open_settings(app: &AppRef) {
             return;
         }
         app_ref.borrow().gallery.refresh(&new_settings);
+        maybe_check_updates(&app_ref);
         if changed_camera {
             start_preview(&app_ref);
         }
@@ -1362,6 +1439,9 @@ fn drain_events(app: &AppRef, rx: &Receiver<AppEvent>) {
             AppEvent::PipelineError { session, message } => {
                 handle_pipeline_error(app, session, message);
             }
+            AppEvent::UpdateAvailable { version } => {
+                show_update_notification(app, &version);
+            }
             AppEvent::PhotoDone { session, result } => {
                 let expected = {
                     let mut a = app.borrow_mut();
@@ -1384,8 +1464,13 @@ fn drain_events(app: &AppRef, rx: &Receiver<AppEvent>) {
                         );
                         overlay.show_saved();
                         app.borrow().gallery.add_photo(&photo.path);
-                        let settings = app.borrow().settings.clone();
-                        app.borrow().gallery.refresh(&settings);
+                        let open_gallery = app.borrow().settings.open_gallery_on_save;
+                        if open_gallery {
+                            set_gallery_visible(app, true);
+                        } else {
+                            let settings = app.borrow().settings.clone();
+                            app.borrow().gallery.refresh(&settings);
+                        }
                     }
                     Err(err) => {
                         let settings = app.borrow().settings.clone();
@@ -1420,8 +1505,13 @@ fn drain_events(app: &AppRef, rx: &Receiver<AppEvent>) {
                             .add_video(&video.path, video.thumbnail.as_deref());
                         if !pending_quit {
                             app.borrow().overlay.show_saved();
-                            let settings = app.borrow().settings.clone();
-                            app.borrow().gallery.refresh(&settings);
+                            let open_gallery = app.borrow().settings.open_gallery_on_save;
+                            if open_gallery {
+                                set_gallery_visible(app, true);
+                            } else {
+                                let settings = app.borrow().settings.clone();
+                                app.borrow().gallery.refresh(&settings);
+                            }
                         }
                     }
                     Err(err) => {

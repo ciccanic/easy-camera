@@ -364,3 +364,15 @@ msgstr "形式"
 
 msgid "Automatic"
 msgstr "自動"
+
+msgid "Open gallery after saving"
+msgstr "保存後にギャラリーを開く"
+
+msgid "Check for new versions at startup"
+msgstr "起動時に新しいバージョンを確認する"
+
+msgid "New version available: {version}"
+msgstr "新しいバージョンが利用可能です: {version}"
+
+msgid "Could not open the release page: {err}"
+msgstr "リリースページを開けませんでした: {err}"

@@ -364,3 +364,15 @@ msgstr "قالب"
 
 msgid "Automatic"
 msgstr "خودکار"
+
+msgid "Open gallery after saving"
+msgstr "باز کردن گالری پس از ذخیره"
+
+msgid "Check for new versions at startup"
+msgstr "بررسی نسخه‌های جدید هنگام راه‌اندازی"
+
+msgid "New version available: {version}"
+msgstr "نسخه جدید در دسترس است: {version}"
+
+msgid "Could not open the release page: {err}"
+msgstr "صفحه انتشار باز نشد: {err}"

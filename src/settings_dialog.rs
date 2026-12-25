@@ -318,6 +318,15 @@ pub fn show_settings_dialog<F, C>(
     let video_chooser = folder_chooser(&current.video_dir);
     attach_row(&general_grid, 2, &tr("Videos folder"), video_chooser.widget());
 
+    let open_gallery_check = gtk::CheckButton::with_label(&tr("Open gallery after saving"));
+    open_gallery_check.set_active(current.open_gallery_on_save);
+    general_grid.attach(&open_gallery_check, 0, 3, 2, 1);
+
+    let check_updates_check =
+        gtk::CheckButton::with_label(&tr("Check for new versions at startup"));
+    check_updates_check.set_active(current.check_updates_on_startup);
+    general_grid.attach(&check_updates_check, 0, 4, 2, 1);
+
     notebook.append_page(
         &general_page,
         Some(&gtk::Label::new(Some(&tr("General")))),
@@ -631,6 +640,8 @@ pub fn show_settings_dialog<F, C>(
                 .filter(|id| id != MIC_AUTO);
             new_settings.photo_countdown =
                 countdown_spin.value_as_int().clamp(0, MAX_COUNTDOWN as i32) as u32;
+            new_settings.open_gallery_on_save = open_gallery_check.is_active();
+            new_settings.check_updates_on_startup = check_updates_check.is_active();
 
             if photo_chooser.changed() {
                 if let Some(path) = photo_chooser

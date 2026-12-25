@@ -364,3 +364,15 @@ msgstr "Biçim"
 
 msgid "Automatic"
 msgstr "Otomatik"
+
+msgid "Open gallery after saving"
+msgstr "Kaydettikten sonra galeriyi aç"
+
+msgid "Check for new versions at startup"
+msgstr "Başlangıçta yeni sürümleri denetle"
+
+msgid "New version available: {version}"
+msgstr "Yeni sürüm mevcut: {version}"
+
+msgid "Could not open the release page: {err}"
+msgstr "Sürüm sayfası açılamadı: {err}"
