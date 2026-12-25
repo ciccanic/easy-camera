@@ -26,6 +26,7 @@ uncovered area.
 - GNU gettext (`msgfmt`) — used at build time to compile the translations
 - GTK3 and GStreamer development headers:
   - `libgtk-3-dev`
+  - `libnotify-dev`
   - `libgstreamer1.0-dev`
   - `libgstreamer-plugins-base1.0-dev`
 
