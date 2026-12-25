@@ -252,20 +252,6 @@ The assets installed by every package are:
 - `data/easy-camera.desktop`
 - `data/icons/easy-camera.svg`
 
-### Automatic release packages
-
-`.github/workflows/release.yml` builds and uploads the packages whenever a
-GitHub release is published:
-
-- the version is derived from the release tag (an optional leading `v` is
-  stripped, e.g. tag `v1.2.3` becomes version `1.2.3`);
-- the workflow updates `Cargo.toml`, `Cargo.lock` and `snap/snapcraft.yaml`
-  before building, so the binary and every package (deb, rpm, snap, AppImage)
-  carry the released version;
-- it runs the tests, builds the Debian package, RPM, Snap and AppImage on
-  Ubuntu 24.04, and attaches all artifacts to the GitHub release using the
-  built-in `GITHUB_TOKEN` (no additional secrets are required).
-
 ## License
 
 easyCamera is free software licensed under the GNU General Public License

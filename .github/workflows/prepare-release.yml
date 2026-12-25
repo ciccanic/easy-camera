@@ -1,0 +1,118 @@
+name: Prepare release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (e.g. 0.2.0 or v0.2.0)"
+        required: true
+        type: string
+      prerelease:
+        description: "Mark the GitHub release as a pre-release"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  prepare:
+    name: Update version, tag and create release
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Update version, commit, tag and create release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INPUT_VERSION: ${{ inputs.version }}
+          PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          set -euo pipefail
+
+          VERSION="${INPUT_VERSION#v}"
+          VERSION="${VERSION#V}"
+          if [ -z "$VERSION" ]; then
+            echo "Empty release version from input '$INPUT_VERSION'" >&2
+            exit 1
+          fi
+
+          TAG="v$VERSION"
+          if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            echo "Tag $TAG already exists" >&2
+            exit 1
+          fi
+
+          python3 - "$VERSION" <<'PY'
+          import pathlib, re, sys
+          version = sys.argv[1]
+
+          cargo_toml = pathlib.Path("Cargo.toml")
+          text = cargo_toml.read_text()
+          text, count = re.subn(
+              r'(?m)^version = ".*"$',
+              f'version = "{version}"',
+              text,
+              count=1,
+          )
+          if count != 1:
+              raise SystemExit("Could not update version in Cargo.toml")
+          cargo_toml.write_text(text)
+
+          cargo_lock = pathlib.Path("Cargo.lock")
+          text = cargo_lock.read_text()
+          pattern = re.compile(
+              r'(\[\[package\]\]\nname = "easy-camera"\nversion = ")[^"]*(")'
+          )
+          text, count = pattern.subn(rf'\g<1>{version}\g<2>', text, count=1)
+          if count != 1:
+              raise SystemExit("Could not update version in Cargo.lock")
+          cargo_lock.write_text(text)
+
+          snapcraft = pathlib.Path("snap/snapcraft.yaml")
+          text = snapcraft.read_text()
+          if re.search(r'(?m)^version:', text):
+              text = re.sub(
+                  r'(?m)^version:.*$',
+                  f'version: "{version}"',
+                  text,
+                  count=1,
+              )
+          else:
+              text = text.replace(
+                  "name: easy-camera\n",
+                  f'name: easy-camera\nversion: "{version}"\n',
+                  1,
+              )
+          snapcraft.write_text(text)
+          PY
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if ! git diff --quiet -- Cargo.toml Cargo.lock snap/snapcraft.yaml; then
+            git add Cargo.toml Cargo.lock snap/snapcraft.yaml
+            git commit -m "Release $TAG"
+            git push origin master
+          fi
+
+          git tag -a "$TAG" -m "Release $TAG"
+          git push origin "$TAG"
+
+          if [ "$PRERELEASE" = "true" ]; then
+            gh release create "$TAG" --title "$TAG" --generate-notes --prerelease
+          else
+            gh release create "$TAG" --title "$TAG" --generate-notes
+          fi
+
+          # Releases created with GITHUB_TOKEN do not trigger other workflows,
+          # so explicitly start the package build for the new release.
+          gh workflow run release.yml --ref master -f "tag=$TAG"
