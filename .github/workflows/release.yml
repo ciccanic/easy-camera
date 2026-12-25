@@ -15,7 +15,7 @@ permissions:
 
 jobs:
   packages:
-    name: Build deb, rpm, snap and AppImage
+    name: Build deb, rpm and AppImage
     runs-on: ubuntu-22.04
 
     steps:
@@ -63,22 +63,23 @@ jobs:
               raise SystemExit("Could not update version in Cargo.lock")
           cargo_lock.write_text(text)
 
-          snapcraft = pathlib.Path("snap/snapcraft.yaml")
-          text = snapcraft.read_text()
-          if re.search(r'(?m)^version:', text):
-              text = re.sub(
-                  r'(?m)^version:.*$',
-                  f'version: "{version}"',
-                  text,
-                  count=1,
-              )
-          else:
-              text = text.replace(
-                  "name: easy-camera\n",
-                  f'name: easy-camera\nversion: "{version}"\n',
-                  1,
-              )
-          snapcraft.write_text(text)
+          # Snap package build is temporarily disabled in this workflow.
+          # snapcraft = pathlib.Path("snap/snapcraft.yaml")
+          # text = snapcraft.read_text()
+          # if re.search(r'(?m)^version:', text):
+          #     text = re.sub(
+          #         r'(?m)^version:.*$',
+          #         f'version: "{version}"',
+          #         text,
+          #         count=1,
+          #     )
+          # else:
+          #     text = text.replace(
+          #         "name: easy-camera\n",
+          #         f'name: easy-camera\nversion: "{version}"\n',
+          #         1,
+          #     )
+          # snapcraft.write_text(text)
           PY
 
       - name: Install Rust toolchain
@@ -113,17 +114,18 @@ jobs:
           make deb rpm appimage \
             APPIMAGETOOL="$PWD/build/appimagetool/squashfs-root/AppRun"
 
-      - name: Build snap
-        id: snapcraft
-        uses: snapcore/action-build@v1
+      # Snap package build is temporarily disabled.
+      # - name: Build snap
+      #   id: snapcraft
+      #   uses: snapcore/action-build@v1
 
       - name: Collect release artifacts
         shell: bash
         run: |
-          cp "${{ steps.snapcraft.outputs.snap }}" build/
-          ls -l build/*.deb build/*.rpm build/*.snap build/*.AppImage
+          # cp "${{ steps.snapcraft.outputs.snap }}" build/
+          ls -l build/*.deb build/*.rpm build/*.AppImage
           {
-            for file in build/*.deb build/*.rpm build/*.snap build/*.AppImage; do
+            for file in build/*.deb build/*.rpm build/*.AppImage; do
               echo "$file"
             done
           } > build/release-files.txt
