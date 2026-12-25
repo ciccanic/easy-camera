@@ -1,6 +1,6 @@
 [package]
 name = "easy-camera"
-version = "0.1.6"
+version = "1.0.0"
 edition = "2021"
 description = "easyCamera — webcam photo and video recorder for Linux (GTK3 + OpenGL + GStreamer + AV1/Opus/WebP)"
 license = "GPL-3.0-or-later"
