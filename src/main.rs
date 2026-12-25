@@ -4,6 +4,7 @@ mod events;
 mod gallery;
 mod i18n;
 mod media;
+mod notifications;
 mod overlay;
 mod pipeline;
 mod settings;

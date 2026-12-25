@@ -18,9 +18,14 @@ struct LatestRelease {
 /// is newer than the running version. Network or parsing errors are returned
 /// so the caller can log them without disturbing the UI.
 pub fn check_for_update() -> Result<Option<String>, String> {
+    let current = env!("CARGO_PKG_VERSION");
+    eprintln!(
+        "Controllo aggiornamenti: versione corrente {current}, richiesta {LATEST_RELEASE_API}"
+    );
+
     #[allow(deprecated)]
     let provider = Arc::new(rustls::crypto::ring::default_provider());
-    let mut response = ureq::get(LATEST_RELEASE_API)
+    let mut response = match ureq::get(LATEST_RELEASE_API)
         .header(
             "User-Agent",
             concat!("easyCamera/", env!("CARGO_PKG_VERSION")),
@@ -36,15 +41,45 @@ pub fn check_for_update() -> Result<Option<String>, String> {
         )
         .build()
         .call()
-        .map_err(|err| err.to_string())?;
-    let body = response
-        .body_mut()
-        .read_to_string()
-        .map_err(|err| err.to_string())?;
-    let release: LatestRelease =
-        serde_json::from_str(&body).map_err(|err| err.to_string())?;
+    {
+        Ok(response) => response,
+        Err(err) => {
+            let message = err.to_string();
+            eprintln!("Controllo aggiornamenti: richiesta fallita: {message}");
+            return Err(message);
+        }
+    };
+
+    eprintln!(
+        "Controllo aggiornamenti: risposta HTTP {}",
+        response.status().as_u16()
+    );
+    let body = match response.body_mut().read_to_string() {
+        Ok(body) => body,
+        Err(err) => {
+            let message = err.to_string();
+            eprintln!("Controllo aggiornamenti: lettura risposta fallita: {message}");
+            return Err(message);
+        }
+    };
+    eprintln!(
+        "Controllo aggiornamenti: corpo risposta ({} byte)",
+        body.len()
+    );
+    let release: LatestRelease = match serde_json::from_str(&body) {
+        Ok(release) => release,
+        Err(err) => {
+            let message = err.to_string();
+            eprintln!("Controllo aggiornamenti: analisi JSON fallita: {message}");
+            return Err(message);
+        }
+    };
     let latest = release.tag_name.trim();
-    if is_newer_version(env!("CARGO_PKG_VERSION"), latest) {
+    let newer = is_newer_version(current, latest);
+    eprintln!(
+        "Controllo aggiornamenti: ultima versione GitHub {latest}, aggiornamento disponibile: {newer}"
+    );
+    if newer {
         Ok(Some(latest.to_string()))
     } else {
         Ok(None)
@@ -86,5 +121,6 @@ mod tests {
         assert!(!is_newer_version("0.1.2", "v0.1.2"));
         assert!(!is_newer_version("0.1.2", "0.1.1"));
         assert!(!is_newer_version("0.1.2", "v0.1.2-beta.1"));
+        assert!(is_newer_version("0.1.6", "v1.0.0"));
     }
 }

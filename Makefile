@@ -50,7 +50,7 @@ deb: build locale
 		'Section: video' \
 		'Priority: optional' \
 		'Architecture: $(ARCH)' \
-		'Depends: libgtk-3-0, libgstreamer1.0-0, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gstreamer1.0-plugins-bad, gstreamer1.0-gtk3, gstreamer1.0-gl, gstreamer1.0-pulseaudio | gstreamer1.0-alsa | gstreamer1.0-pipewire' \
+		'Depends: libgtk-3-0, libnotify4, libgstreamer1.0-0, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gstreamer1.0-plugins-bad, gstreamer1.0-gtk3, gstreamer1.0-gl, gstreamer1.0-pulseaudio | gstreamer1.0-alsa | gstreamer1.0-pipewire' \
 		'Maintainer: easyCamera <noreply@example.com>' \
 		'Description: easyCamera — webcam photo and video recorder' \
 		' Capture photos as WebP and record AV1/Opus WebM videos from a webcam,' \

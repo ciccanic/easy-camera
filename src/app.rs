@@ -1,5 +1,4 @@
 use std::cell::RefCell;
-use std::process::{Command, Stdio};
 use std::rc::Rc;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::mpsc::{self, Receiver, Sender};
@@ -57,7 +56,6 @@ struct App {
     gallery_visible: bool,
     gallery_menu_item: Option<gtk::CheckMenuItem>,
     framerate_menu_item: Option<gtk::CheckMenuItem>,
-    update_button: Option<gtk::Button>,
     update_check_started: bool,
     show_framerate: bool,
     overlay_visible: bool,
@@ -161,7 +159,6 @@ pub fn run() {
         gallery_visible: false,
         gallery_menu_item: None,
         framerate_menu_item: None,
-        update_button: None,
         update_check_started: false,
         show_framerate: false,
         overlay_visible: false,
@@ -262,6 +259,8 @@ pub fn run() {
     }
     window.present();
     window.grab_focus();
+
+    maybe_check_updates(&app);
 
     // Device detection off the GTK thread.
     {
@@ -466,29 +465,11 @@ fn rebuild_menu(app: &AppRef) {
 
     slot.pack_start(&menubar, true, true, 0);
 
-    let update_button = gtk::Button::new();
-    update_button.set_relief(gtk::ReliefStyle::None);
-    update_button.set_focus_on_click(false);
-    update_button.set_valign(gtk::Align::Center);
-    update_button.set_margin_end(6);
-    update_button.add(&gtk::Image::from_icon_name(
-        Some("software-update-available-symbolic"),
-        gtk::IconSize::Button,
-    ));
-    update_button.set_no_show_all(true);
-    update_button.hide();
-    {
-        let app = app.clone();
-        update_button.connect_clicked(move |_| open_release_page(&app));
-    }
-    slot.pack_end(&update_button, false, false, 0);
-
     menubar.show_all();
     {
         let mut a = app.borrow_mut();
         a.gallery_menu_item = Some(gallery_item);
         a.framerate_menu_item = Some(framerate_item);
-        a.update_button = Some(update_button);
     }
 }
 
@@ -561,40 +542,6 @@ fn maybe_check_updates(app: &AppRef) {
         Ok(None) => {}
         Err(err) => eprintln!("Controllo aggiornamenti non riuscito: {err}"),
     });
-}
-
-fn show_update_notification(app: &AppRef, version: &str) {
-    let button = app.borrow().update_button.clone();
-    if let Some(button) = button {
-        let text = tr_args(
-            "New version available: {version}",
-            &[("{version}", version.to_string())],
-        );
-        button.set_tooltip_text(Some(&text));
-        if let Some(accessible) = button.accessible() {
-            accessible.set_name(&text);
-        }
-        button.show_all();
-    }
-}
-
-fn open_release_page(app: &AppRef) {
-    let parent = app.borrow().window.clone();
-    let result = Command::new("xdg-open")
-        .arg(crate::updates::RELEASES_URL)
-        .stdin(Stdio::null())
-        .stdout(Stdio::null())
-        .stderr(Stdio::null())
-        .spawn();
-    if let Err(err) = result {
-        show_error(
-            &parent,
-            &tr_args(
-                "Could not open the release page: {err}",
-                &[("{err}", err.to_string())],
-            ),
-        );
-    }
 }
 
 fn toggle_fullscreen(app: &AppRef) {
@@ -1440,7 +1387,7 @@ fn drain_events(app: &AppRef, rx: &Receiver<AppEvent>) {
                 handle_pipeline_error(app, session, message);
             }
             AppEvent::UpdateAvailable { version } => {
-                show_update_notification(app, &version);
+                crate::notifications::show_update_notification(&version);
             }
             AppEvent::PhotoDone { session, result } => {
                 let expected = {

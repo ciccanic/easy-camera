@@ -13,6 +13,7 @@ Source5:        LICENSE
 AutoReqProv:    no
 
 Requires:       gtk3
+Requires:       libnotify
 Requires:       gstreamer1
 Requires:       gstreamer1-plugins-base
 Requires:       gstreamer1-plugins-good

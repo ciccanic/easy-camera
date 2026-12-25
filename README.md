@@ -121,9 +121,10 @@ XDG config directory). The preferences dialog is organized in three tabs:
   videos folder, **Open gallery after saving** (default on) and **Check for new
   versions at startup** (default on). When update checking is enabled, the app
   queries the GitHub `releases/latest` API asynchronously at startup and, if a
-  newer version is available, shows a notification button in the window bar
-  that opens `https://github.com/ciccanic/easy-camera/releases/latest` with
-  `xdg-open`. These two checkboxes are not shown in the first-run setup.
+  newer version is available, shows a desktop notification through the
+  `libnotify` crate containing the direct link
+  `https://github.com/ciccanic/easy-camera/releases/latest`. These two
+  checkboxes are not shown in the first-run setup.
 - **Sources**: split into **Video** (device, resolution and pixel format) and
   **Audio** (device) subsections, with auto-detection. The available
   resolutions are those exposed by the V4L2 device; for PipeWire/V4L2 cameras
