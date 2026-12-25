@@ -90,6 +90,9 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update
+          # The runner ships a slotted libunwind (e.g. libunwind-14) that
+          # conflicts with libunwind-dev required by libgstreamer1.0-dev.
+          sudo apt-get remove -y 'libunwind-*' || true
           sudo apt-get install -y --no-install-recommends \
             build-essential pkg-config gettext \
             dpkg-dev rpm \
